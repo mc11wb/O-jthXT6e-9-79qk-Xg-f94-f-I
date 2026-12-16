@@ -73,7 +73,7 @@ pays:
 textes:
   fr:
     title: "Partenaire local : lancez BoosterStop dans votre pays | BoosterStop"
-    description: "BoosterStop cherche des partenaires locaux pour ouvrir son réseau de distributeurs de cartes TCG en Allemagne, Autriche, Espagne, Italie, Portugal, aux Pays-Bas, en Europe du Nord et au Moyen-Orient."
+    description: "BoosterStop cherche des partenaires locaux pour ses distributeurs TCG : Allemagne, Autriche, Espagne, Italie, Portugal, Pays-Bas, Europe du Nord, Moyen-Orient."
     og_title: "BoosterStop cherche un partenaire local dans votre pays"
     h1: ["Nous cherchons", "un partenaire local", "dans votre pays"]
     lede: "BoosterStop veut s'implanter dans de nouveaux pays. Dans chacun, nous cherchons une entreprise sur place pour installer et exploiter nos distributeurs de cartes TCG."
@@ -139,7 +139,7 @@ textes:
 
   en:
     title: "Local partner wanted: bring BoosterStop to your country | BoosterStop"
-    description: "BoosterStop is looking for local partners to open its TCG vending machine network in Germany, Austria, Spain, Italy, Portugal, the Netherlands, the Nordics and the Middle East."
+    description: "BoosterStop seeks local partners for its TCG vending machines in Germany, Austria, Spain, Italy, Portugal, the Netherlands, the Nordics and the Middle East."
     og_title: "BoosterStop is looking for a local partner in your country"
     h1: ["We're looking for", "a local partner", "in your country"]
     lede: "BoosterStop is expanding into new countries. In each one, we're looking for a local company to install and run our TCG vending machines."
@@ -205,7 +205,7 @@ textes:
 
   nl:
     title: "Lokale partner gezocht: breng BoosterStop naar uw land | BoosterStop"
-    description: "BoosterStop zoekt lokale partners om zijn netwerk van TCG-automaten te openen in Duitsland, Oostenrijk, Spanje, Italië, Portugal, Nederland, Noord-Europa en het Midden-Oosten."
+    description: "BoosterStop zoekt lokale partners voor zijn TCG-automaten in Duitsland, Oostenrijk, Spanje, Italië, Portugal, Nederland, Noord-Europa en het Midden-Oosten."
     og_title: "BoosterStop zoekt een lokale partner in uw land"
     h1: ["Wij zoeken", "een lokale partner", "in uw land"]
     lede: "BoosterStop breidt uit naar nieuwe landen. In elk land zoeken we een lokaal bedrijf dat onze TCG-automaten plaatst en exploiteert."
@@ -271,7 +271,7 @@ textes:
 
   de:
     title: "Lokaler Partner gesucht: BoosterStop in Ihr Land bringen | BoosterStop"
-    description: "BoosterStop sucht lokale Partner, um sein Netz von TCG-Verkaufsautomaten in Deutschland, Österreich, Spanien, Italien, Portugal, den Niederlanden, Nordeuropa und im Nahen Osten zu eröffnen."
+    description: "BoosterStop sucht lokale Partner für TCG-Automaten in Deutschland, Österreich, Spanien, Italien, Portugal, den Niederlanden, Nordeuropa und im Nahen Osten."
     og_title: "BoosterStop sucht einen lokalen Partner in Ihrem Land"
     h1: ["Wir suchen", "einen lokalen Partner", "in Ihrem Land"]
     lede: "BoosterStop expandiert in neue Länder. In jedem Land suchen wir ein Unternehmen vor Ort, das unsere TCG-Verkaufsautomaten aufstellt und betreibt."
@@ -337,7 +337,7 @@ textes:
 
   es:
     title: "Buscamos socio local: lleve BoosterStop a su país | BoosterStop"
-    description: "BoosterStop busca socios locales para abrir su red de máquinas expendedoras de cartas TCG en Alemania, Austria, España, Italia, Portugal, los Países Bajos, el norte de Europa y Oriente Medio."
+    description: "BoosterStop busca socios locales para sus máquinas de cartas TCG en Alemania, Austria, España, Italia, Portugal, Países Bajos, norte de Europa y Oriente Medio."
     og_title: "BoosterStop busca un socio local en su país"
     h1: ["Buscamos", "un socio local", "en su país"]
     lede: "BoosterStop se expande a nuevos países. En cada uno buscamos una empresa local que instale y explote nuestras máquinas expendedoras de cartas TCG."
@@ -403,7 +403,7 @@ textes:
 
   it:
     title: "Cerchiamo un partner locale per portare BoosterStop nel suo Paese | BoosterStop"
-    description: "BoosterStop cerca partner locali per aprire la sua rete di distributori automatici di carte TCG in Germania, Austria, Spagna, Italia, Portogallo, Paesi Bassi, Nord Europa e Medio Oriente."
+    description: "BoosterStop cerca partner locali per i suoi distributori TCG in Germania, Austria, Spagna, Italia, Portogallo, Paesi Bassi, Nord Europa e Medio Oriente."
     og_title: "BoosterStop cerca un partner locale nel suo Paese"
     h1: ["Cerchiamo", "un partner locale", "nel suo Paese"]
     lede: "BoosterStop si espande in nuovi Paesi. In ognuno cerchiamo un'azienda del posto che installi e gestisca i nostri distributori automatici di carte TCG."
@@ -469,7 +469,7 @@ textes:
 
   pt:
     title: "Procuramos um parceiro local: leve a BoosterStop ao seu país | BoosterStop"
-    description: "A BoosterStop procura parceiros locais para abrir a sua rede de máquinas de venda automática de cartas TCG na Alemanha, Áustria, Espanha, Itália, Portugal, Países Baixos, Norte da Europa e Médio Oriente."
+    description: "A BoosterStop procura parceiros locais para máquinas TCG na Alemanha, Áustria, Espanha, Itália, Portugal, Países Baixos, Norte da Europa e Médio Oriente."
     og_title: "A BoosterStop procura um parceiro local no seu país"
     h1: ["Procuramos", "um parceiro local", "no seu país"]
     lede: "A BoosterStop está a expandir-se para novos países. Em cada um, procuramos uma empresa local que instale e explore as nossas máquinas de venda automática de cartas TCG."
@@ -601,7 +601,7 @@ textes:
 
   sv:
     title: "Lokal partner sökes: ta BoosterStop till ditt land | BoosterStop"
-    description: "BoosterStop söker lokala partner för att öppna sitt nätverk av TCG-automater i Tyskland, Österrike, Spanien, Italien, Portugal, Nederländerna, Norden och Mellanöstern."
+    description: "BoosterStop söker lokala partner för sina TCG-automater i Tyskland, Österrike, Spanien, Italien, Portugal, Nederländerna, Norden och Mellanöstern."
     og_title: "BoosterStop söker en lokal partner i ditt land"
     h1: ["Vi söker", "en lokal partner", "i ditt land"]
     lede: "BoosterStop expanderar till nya länder. I varje land söker vi ett lokalt företag som installerar och driver våra TCG-automater."
@@ -799,7 +799,7 @@ textes:
 
   fi:
     title: "Etsimme paikallista kumppania: tuo BoosterStop maahasi | BoosterStop"
-    description: "BoosterStop etsii paikallisia kumppaneita TCG-automaattiverkostonsa avaamiseen Saksassa, Itävallassa, Espanjassa, Italiassa, Portugalissa, Alankomaissa, Pohjoismaissa ja Lähi-idässä."
+    description: "BoosterStop etsii kumppaneita TCG-automaateilleen Saksassa, Itävallassa, Espanjassa, Italiassa, Portugalissa, Alankomaissa, Pohjoismaissa ja Lähi-idässä."
     og_title: "BoosterStop etsii paikallista kumppania maahasi"
     h1: ["Etsimme", "paikallista kumppania", "maahasi"]
     lede: "BoosterStop laajenee uusiin maihin. Jokaisessa maassa etsimme paikallista yritystä, joka asentaa ja ylläpitää TCG-automaattejamme."

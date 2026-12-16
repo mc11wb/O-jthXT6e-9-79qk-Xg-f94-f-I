@@ -1,0 +1,50 @@
+{%- comment -%}
+  PHRASES QUI DÉCRIVENT LE RÉSEAU SUISSE, écrites à partir des machines de
+  _data/machines.yml (variables de reseau.html). Textes : _data/suisse.yml.
+  Paramètre p :
+    ge       « Sept machines dans le canton de Genève, six dans des filiales La Poste et une chez King Jouet Carouge. »
+    hors     « Ailleurs en Suisse romande, une machine se trouve chez King Jouet Ecublens. »
+    annonce  « Cinq nouvelles machines entrent en service le 1er janvier 2027 chez King Jouet : … » (vide s'il n'y en a pas)
+    romande  « Hors du canton de Genève, cinq machines sont en service : Ecublens, Lausanne, … » (vide s'il n'y en a aucune)
+{%- endcomment -%}
+{%- assign rp_t = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en -%}
+{%- if include.p == "ge" -%}
+  {%- capture rp_N -%}{%- include nb.html n=rs_ge.size maj=true -%}{%- endcapture -%}
+  {%- capture rp_poste -%}{%- include nb.html n=rs_ge_poste.size nu=true -%}{%- endcapture -%}
+  {%- if rs_ge_kj.size == 1 -%}
+    {{- rp_t.ge_kj1 | replace: "%N%", rp_N | replace: "%poste%", rp_poste | replace: "%nom%", rs_ge_kj[0].nom -}}
+  {%- else -%}
+    {%- capture rp_kj -%}{%- include nb.html n=rs_ge_kj.size nu=true -%}{%- endcapture -%}
+    {{- rp_t.ge_n | replace: "%N%", rp_N | replace: "%poste%", rp_poste | replace: "%kj%", rp_kj -}}
+  {%- endif -%}
+{%- elsif include.p == "hors" -%}
+  {%- if rs_hors.size == 1 -%}
+    {{- rp_t.hors_1 | replace: "%nom%", rs_hors[0].nom -}}
+  {%- elsif rs_hors.size > 1 -%}
+    {%- capture rp_n -%}{%- include nb.html n=rs_hors.size -%}{%- endcapture -%}
+    {%- assign rp_noms = rs_hors | map: "lieu" -%}
+    {%- capture rp_lieux -%}{%- include liste.html items=rp_noms -%}{%- endcapture -%}
+    {%- assign rp_kjs = rs_hors | where: "hote", "king-jouet" -%}
+    {%- if rp_kjs.size == rs_hors.size -%}{%- assign rp_s = rp_t.hors_n -%}{%- else -%}{%- assign rp_s = rp_t.hors_n_divers -%}{%- endif -%}
+    {{- rp_s | replace: "%n%", rp_n | replace: "%lieux%", rp_lieux -}}
+  {%- endif -%}
+{%- elsif include.p == "romande" -%}
+  {%- if rs_hors.size > 0 -%}
+    {%- capture rp_n -%}{%- include nb.html n=rs_hors.size -%}{%- endcapture -%}
+    {%- assign rp_noms = rs_hors | map: "lieu" -%}
+    {%- capture rp_lieux -%}{%- include liste.html items=rp_noms -%}{%- endcapture -%}
+    {{- rp_t.romande_n | replace: "%n%", rp_n | replace: "%lieux%", rp_lieux -}}
+  {%- endif -%}
+{%- elsif include.p == "annonce" -%}
+  {%- if rs_prochaines.size == 1 -%}
+    {{- rp_t.annonce_1 | replace: "%date%", rs_avenir_date | replace: "%nom%", rs_prochaines[0].nom -}}
+  {%- elsif rs_prochaines.size > 1 -%}
+    {%- capture rp_N -%}{%- include nb.html n=rs_prochaines.size maj=true -%}{%- endcapture -%}
+    {%- capture rp_n -%}{%- include nb.html n=rs_prochaines.size -%}{%- endcapture -%}
+    {%- assign rp_noms = rs_prochaines | map: "lieu" -%}
+    {%- capture rp_lieux -%}{%- include liste.html items=rp_noms -%}{%- endcapture -%}
+    {%- assign rp_kjs = rs_prochaines | where: "hote", "king-jouet" -%}
+    {%- if rp_kjs.size == rs_prochaines.size -%}{%- assign rp_s = rp_t.annonce_n -%}{%- else -%}{%- assign rp_s = rp_t.annonce_n_divers -%}{%- endif -%}
+    {{- rp_s | replace: "%N%", rp_N | replace: "%n%", rp_n | replace: "%date%", rs_avenir_date | replace: "%lieux%", rp_lieux -}}
+  {%- endif -%}
+{%- endif -%}

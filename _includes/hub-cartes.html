@@ -1,0 +1,37 @@
+{%- comment -%}
+  PAGE DISTRIBUTEURS : les cartes des machines, depuis _data/machines.yml.
+  Paramètre groupe :
+    ge    machines du canton de Genève
+    hors  machines suisses hors canton de Genève
+    be    machines belges
+  Chaque carte : nom, adresse, horaires résumés (_includes/horaires.html) et
+  l'état : stock en direct, stock live bientôt, ou date de mise en service.
+  Une machine sans page propre mène à sa vue Stock Live.
+{%- endcomment -%}
+{%- assign hc_t = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en -%}
+{%- if page.lang == "nl" -%}{%- assign hc_sx = "_nl" -%}{%- elsif page.lang == "fr" -%}{%- assign hc_sx = "" -%}{%- else -%}{%- assign hc_sx = "_en" -%}{%- endif -%}
+{%- capture hc_kc -%}court{{ hc_sx }}{%- endcapture -%}{%- capture hc_ka -%}adresse{{ hc_sx }}{%- endcapture -%}
+{%- capture hc_stock -%}{% include lien.html f="stock.html" %}{%- endcapture -%}
+{%- assign hc_garde = mx.id -%}
+{%- for m in site.data.machines -%}
+  {%- assign hc_ok = false -%}
+  {%- if include.groupe == "be" and m.pays == "be" -%}{%- assign hc_ok = true -%}
+  {%- elsif include.groupe == "ge" and m.pays == "ch" and m.canton == "ge" -%}{%- assign hc_ok = true -%}
+  {%- elsif include.groupe == "hors" and m.pays == "ch" and m.canton != "ge" -%}{%- assign hc_ok = true -%}{%- endif -%}
+  {%- if hc_ok -%}
+    {%- assign hc_soon = false -%}
+    {%- if m.mise_en_service -%}{%- assign hc_d = m.mise_en_service | date: "%Y%m%d" | plus: 0 -%}{%- if hc_d > rs_auj -%}{%- assign hc_soon = true -%}{%- endif -%}{%- endif -%}
+    {%- capture hc_etat -%}
+      {%- if hc_soon -%}{%- capture hc_date -%}{% include date.html d=m.mise_en_service %}{%- endcapture -%}{{ hc_t.mise_en_service | replace: "%date%", hc_date }}
+      {%- elsif m.worker -%}{{ hc_t.stock_direct }}
+      {%- else -%}{{ hc_t.stock_bientot }}{%- endif -%}
+    {%- endcapture -%}
+    {%- if m.pays == "be" %}
+    <li><a class="bsm-card" href="{% include lien.html f=m.fichier %}"><b>{{ m[hc_kc] | default: m.court }}</b><span>{{ m.nom }}<br>{{ m[hc_ka] | default: m.adresse }}<br>{% include horaires.html o=m.ouverture style="carte" %}</span><em>{{ hc_etat }}</em></a></li>
+    {%- else -%}
+    {%- include machine.html id=m.id %}
+    <li><a class="bsm-card" href="{% if m.fichier %}{% include lien.html f=m.fichier %}{% else %}{{ hc_stock }}?machine={{ m.id }}{% endif %}"><b>{{ mx_court }}</b><span>{{ mx_rue }}<br>{{ mx_cp }} {{ mx_ville }}<br>{% include horaires.html o=mx_ouv style="carte" %}{% if mx_temp %}<br>{{ mx_bref }}{% endif %}</span><em>{{ hc_etat }}</em></a></li>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if hc_garde %}{% include machine.html id=hc_garde %}{% endif %}

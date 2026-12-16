@@ -36,7 +36,7 @@ page: stock       ← index | stock | licences-geneve | expansion | newsletter |
 <head>
 {% include head.html %}
 <title>…</title>            ← SEO propre à la page : title, description, canonical, hreflang, OG, JSON-LD
-<style> … CSS propre à la page … </style>
+<link rel="stylesheet" href="/assets/xxx.css?v=…">   ← CSS propre à la famille de pages (voir « Feuilles de style »)
 </head>
 <body>
 {% include nav.html %}
@@ -57,33 +57,87 @@ Les 4 premières lignes (`---` … `---`) sont **obligatoires** et doivent reste
 
 ## Ajouter / connecter une machine
 
-Tout part du tableau `MACHINES` en haut du `<script>` de `stock.html` (et `fr/stock.html`) :
+Depuis décembre 2026, tout part de `_data/machines.yml`. Une machine suisse = **une entrée dans ce fichier + deux petites pages** (EN et FR). Tout le reste se met à jour tout seul : accueil (carte, liste, compteurs), Stock Live (onglets, cantons), page Distributeurs, pages licences, page presse, Expansion, pied de page, encart du blog, `llms.txt`, textes « sept machines… ».
 
-```js
-{ name: 'La Poste de Carouge', addr: '…', lat: 46.1835, lng: 6.1375, worker: null }
-```
+1. **Ajouter l'entrée** dans `_data/machines.yml` (copier une entrée King Jouet récente) : `id`, `pays`, `canton`, `hote` (`la-poste`, `king-jouet`, `carrefour`), `nom`, `court`, `lieu`, `adresse`, `rue`, `cp`, `ville`, `lat`, `lng`, `ouverture` (un horaire par jour, jour absent = fermé), `fichier`, `worker`, `live`, et les textes propres au lieu : `titre`, `h1`, `intro`, `pres`, `faq_ou` (en `fr` et `en`). Facultatifs : `lieu_long` (nom long du fil d'Ariane), `atout` (la phrase qui distingue le lieu), `faq_ou_a` (réponse sur mesure à « où est la machine »), `enseigne` (nom du magasin s'il diffère), `zones` (villes desservies, pour les données structurées).
+2. **Créer les deux pages** `distributeur-xxx.html` et `fr/distributeur-xxx.html`. Elles tiennent en six lignes, le gabarit `_layouts/machine-ch.html` écrit la page :
 
-`worker` est l'index appelé sur le Cloudflare Worker :
+   ```
+   ---
+   layout: machine-ch
+   lang: fr
+   page: distributeur-lausanne
+   machine: king-jouet-lausanne
+   ---
+   ```
+3. **Ajouter les deux URL** dans `sitemap.xml`.
 
-- `worker: 0` à `7` → la machine est connectée, le stock live s'affiche
-- `worker: null` → la machine est installée mais pas encore branchée : le site affiche « Stock live bientôt » à la place des étages, et l'onglet porte un liseré jaune
+**Annoncer une machine avant son installation** : `mise_en_service: 2027-01-01`. Avant cette date, la machine est annoncée partout (« Mise en service le 1er janvier 2027 », « dès le 1er janvier ») mais elle n'est pas comptée dans les chiffres. Le jour venu, tout bascule sans intervention : le site est republié chaque matin par le relevé du stock, et le JavaScript de l'accueil et de Stock Live bascule à minuit, heure de Zurich.
+
+**Stock live** : `worker:` vide = « Stock live bientôt ». Pour brancher une machine : ajouter son id zhongdacloud à la fin de `MACHINE_IDS` dans le Worker, puis écrire l'index obtenu dans `worker:` et passer `live: true`. Depuis décembre 2026, les sept anciennes pages machines (Rive, Charmilles, Petit-Lancy, Plainpalais, Thônex, Carouge, Ecublens) et la page King Jouet Carouge passent par le même gabarit : plus aucun `WORKER_INDEX` à tenir dans les pages, tout est lu dans `machines.yml`.
+
+**Selon l'hôte.** Le gabarit adapte ses phrases à `hote` (`la-poste` ou `king-jouet`) : les variantes sont dans `_data/suisse.yml`, bloc `hotes`. Pour un nouvel hôte, y ajouter un bloc ; sans bloc, les phrases King Jouet servent par défaut.
+
+**Jours fériés.** Aucune machine n'est affichée « ouverte » un jour férié de son canton. Une filiale La Poste, ou une machine marquée `ferie: ferme` dans `machines.yml` (King Jouet Le Croset à Ecublens), est annoncée « Fermé (jour férié) », avec la phrase du canton sous ses horaires ; les autres affichent « Jour férié : horaires à vérifier ». `_data/cantons.yml` porte pour Genève et Vaud cette phrase (`feries_txt`) et les dates des jours fériés à venir (`fermetures`, 2026 à 2028), déclarées à Google dans les données structurées. À prolonger d'une année chaque hiver.
 
 Index actuels du Worker : `0` Rive (4017), `1` Charmilles (3996), `2` Petit-Lancy (3995), `3` King Jouet Carouge (4260), `4` La Poste de Carouge (4259), `5` Plainpalais (4261), `6` King Jouet Ecublens (4262, l'ancienne machine de Meyrin), `7` Thônex (4258) — ordre de `MACHINE_IDS` dans le Worker : toujours ajouter à la fin, ne jamais réordonner.
 
-Les huit machines suisses sont branchées (sept à Genève, une à Ecublens). **Pour en brancher une nouvelle** : ajouter son id zhongdacloud à la fin de `MACHINE_IDS` dans le Worker, puis remplacer `null` par ce nouvel index dans `stock.html`, `fr/stock.html` et ses pages distributeur (`WORKER_INDEX`). Passer aussi `live: true` dans `_data/machines.yml`.
+Les huit machines suisses installées avant 2027 sont branchées. Les cinq King Jouet du 1er janvier 2027 (Vernier, Lausanne, Etoy, Fribourg, Marin) n'ont pas encore d'index : leur `worker:` est vide.
 
-Ajouter une machine = une ligne dans `MACHINES` + un `<button class="machine-tab">` dans le panneau `#panel-ch`, + un bloc `Store` dans le JSON-LD de `index.html` pour le SEO local.
+**Où sont les réglages**
+
+| Fichier | Rôle |
+|---|---|
+| `_data/machines.yml` | les machines : adresses, horaires, dates, textes propres au lieu |
+| `_data/cantons.yml` | jours fériés par canton (Genève, Vaud, Fribourg, Neuchâtel) |
+| `_data/suisse.yml` | textes partagés des machines suisses, par langue |
+| `_data/jours.yml`, `_data/nombres.yml` | noms des jours, nombres en toutes lettres, mois |
+| `_includes/reseau.html` | calcule les chiffres du réseau (`rs_ge`, `rs_ch`, `rs_m_ge`…), appelé par `head.html` donc disponible partout |
+| `_includes/reseau-phrase.html` | les phrases « Sept machines dans le canton de Genève… », « Cinq nouvelles machines entrent en service… » |
+| `_includes/horaires.html`, `date.html`, `nb.html`, `liste.html` | mise en forme des horaires, dates, nombres, énumérations |
+| `_includes/ch-ouverture.html` | ouvert / fermé / férié / à venir, en direct, heure de Zurich |
+| `_includes/accueil-ch-*.html`, `stock-ch-*.html`, `ch-villes.html` | accueil et Stock Live |
+| `_includes/hub-cartes.html`, `licence-machines.html`, `presse-machines.html`, `ld-machines-ch.html` | page Distributeurs, pages licences, presse, données structurées |
+| `_layouts/machine-ch.html`, `assets/machine.css` | la page d'une machine suisse et son habillage |
+| `_includes/titre.html` | règle des titres : « \| BoosterStop » seulement si le titre tient en 65 caractères |
+
+Dans un texte, écrire `{{ rs_m_ge }}` plutôt que « sept » : le nombre suit les machines en service.
 
 ## Déplacement temporaire d'une machine (travaux, fermeture)
 
 Exemple en cours : en novembre 2026, la machine de La Poste de Thônex est installée à La Poste des Eaux-Vives pendant les travaux de Thônex.
 
 - Tout se règle dans `_data/machines.yml`, bloc `temporaire` de la machine : `actif: true`, puis le nom, l'adresse, les coordonnées et les horaires de l'emplacement provisoire, et `retour` (le texte affiché après « Retour à Thônex prévu »).
-- **Retour à la normale : passer `actif: false`** (ou supprimer le bloc). Rien d'autre à retoucher, toutes les pages reprennent l'adresse habituelle au déploiement suivant.
+- **Retour à la normale : une date `retour_le: 2026-12-18`** dans le bloc. Jusqu'à la veille, le site annonce « Retour à Thônex prévu vendredi 18 décembre » ; à partir de ce jour, toutes les pages reprennent l'adresse habituelle sans intervention (le site est republié chaque matin par le relevé du stock). Sans date connue : `actif: false` le jour du retour, ou supprimer le bloc.
 - `_includes/machine.html` lit ce bloc et fournit les variables `mx_…` (nom, adresse, horaires, phrase d'information). Il est appelé avec `id="thonex"` par Stock Live, la carte de l'accueil, la page de la machine, la page Distributeurs, les listes des pages licences, la presse, le pied de page, l'encart du blog et `llms.txt`.
 - L'adresse de la page ne change pas (`distributeur-thonex.html`), ni son titre : seul un bandeau jaune « Emplacement provisoire » s'ajoute. Le Worker non plus : c'est la même machine (index 7).
 - Les distances par quartier (Chêne-Bourg, Chêne-Bougeries, Les Eaux-Vives, Champel) de `cartes-pokemon-geneve.html` et `distributeurs-geneve.html` sont écrites en dur pour l'emplacement « Eaux-Vives » : pour un autre emplacement provisoire, elles gardent les valeurs de Thônex et sont à recalculer.
 - Les phrases générales qui citent les six filiales La Poste (accueil, expansion, FAQ des pages licences) et la liste de la newsletter ne changent pas.
+
+## Calendrier des sorties
+
+- Toutes les sorties sont dans `_data/sorties.yml` : `date`, `licence`, `titre` et `note` en `fr` et `en`. Facultatifs : `precision` (`mois`, `trimestre`, `annee` quand le jour n'est pas connu), `confirme: false` (date non officielle), `type: produit` (coffret ou produit dérivé, pas une extension).
+- **Une sortie change de rubrique toute seule** : le lendemain de sa date, elle passe de « À venir » à « Sorties récentes » sur `sorties-tcg-geneve.html` (EN et FR) et sur la page de sa licence. Les sorties passées restent affichées douze mois. Une date non confirmée n'est jamais présentée comme sortie : une fois sa période passée, l'entrée disparaît du calendrier. Il faut donc la confirmer (retirer `confirme: false` et mettre la vraie date) ou la repousser.
+- Ajouter une sortie = une entrée dans `liste`. Après une vérification des dates, mettre à jour `verifie` en haut du fichier : c'est la date affichée sous « Dates vérifiées le ».
+- `_includes/sorties.html` (les deux listes du calendrier), `licence-sorties.html` (le bloc « Sorties récentes et à venir » d'une page licence, appelé avec `lic="pokemon"`), `prochaine-sortie.html` (la réponse « quand sort le prochain set »), `ld-sorties.html` (données structurées).
+
+## Feuilles de style
+
+- Le CSS de chaque famille de pages est dans `assets/` et non plus recopié dans les pages : `accueil.css`, `stock.css`, `licence.css` (les pages `cartes-…`), `machine.css` (pages machines suisses et belges, page Distributeurs), `catalogue.css` (`licences-geneve`), `expansion.css`, `installer.css`, `rachat.css`, `presse.css`, `privacy.css`, `sorties.css`, `lieu.css`, `partenaire.css`, `newsletter.css`. Le navigateur les garde en cache d'une page à l'autre.
+- Le lien porte `?v={{ site.time | date: '%s' }}` : chaque publication renouvelle le cache, rien à faire à la main.
+- Modifier l'apparence d'une famille = éditer son fichier. Un style propre à une seule page peut rester dans un `<style>` de cette page, après le lien.
+
+## Images et carte
+
+- Image principale de l'accueil : `assets/hero-machine.avif` (73 kB), `hero-machine.webp` en repli, puis le PNG d'origine `front transparent.png`. Pour la remplacer, regénérer les trois à partir du même fichier, en 605 × 900.
+- Logo du menu et du pied de page : `assets/logo.webp`, avec `logo.png` en repli (et pour les partages).
+- Google Maps ne se charge plus à l'ouverture de l'accueil : le script arrive quand la carte approche de l'écran (`window.bsChargerCarte` dans les pages d'accueil). Sur Stock Live, la carte est en haut de page et se charge d'office.
+
+## Titres et descriptions
+
+- Longueurs visées : 65 caractères pour un titre, 160 pour une description. Au-delà, Google coupe.
+- Les titres écrits dans les données (`machines.yml`, `belgique.yml`, `lieux.yml`, `partenaire.yml`, `newsletter.yml`) et ceux du blog gardent « | BoosterStop » ; `_includes/titre.html` le retire de lui-même quand le titre complet dépasse 65 caractères. Dans une page écrite à la main, faire de même : pas de suffixe si le titre est long.
+- Pas de tiret long dans les titres, les descriptions et les textes.
 
 ## Pièges à connaître
 
@@ -111,12 +165,13 @@ Exemple en cours : en novembre 2026, la machine de La Poste de Thônex est insta
 
 ## Belgique
 
-- Les 5 machines (Carrefour) sont dans `_data/machines.yml` (`pays: be`) : adresse FR/NL, coordonnées, textes propres à chaque lieu.
+- Les machines (Carrefour) sont dans `_data/machines.yml` (`pays: be`) : adresse FR/NL, coordonnées, textes propres à chaque lieu.
+- Dans `_data/belgique.yml`, le nombre de machines et la liste des villes ne sont plus écrits à la main : `%n%` (« 5 »), `%m%` et `%N%` (« cinq », « Cinq ») et `%villes%` sont remplacés par `_includes/be-texte.html` d'après les machines en service. Au-delà de 5 machines, la description de `distributeurs-belgique.html` passe à `liste_desc_long`, qui cite les régions plutôt que les villes. Les annonces « 5 nouvelles machines » (`accueil_plus`, `ensuite_txt`) restent écrites à la main.
 - Pages générées par `_layouts/belgique.html` (textes : `_data/belgique.yml`) en FR, NL et EN : une page par machine (`distributeur-….html`) et `distributeurs-belgique.html`.
 - L'accueil (onglet Belgique de la carte), Stock Live, Expansion, le pied de page et l'encart « où acheter » du blog lisent les mêmes données : ajouter une machine belge = une entrée dans `machines.yml` + ses 3 petits fichiers de page.
 - Le menu « Locaties » de la version NL mène à la page Belgique (`nav_emplacements_f` dans `_data/i18n.yml`).
 - **Stock en direct.** Les machines belges sont sur un autre compte zhongdacloud que la Suisse ; le même Worker lit les deux (secrets `ZHONGDA_USER_BE` et `ZHONGDA_PASS_BE`). Index du Worker : `8` Korbeek-Lo (4236), `9` Mechelen/Zemst (4237), `10` Tomberg (4255), `11` Gosselies (4256), `12` La Louvière (4257). Le champ `worker` de `machines.yml` suffit : la page de la machine (`_layouts/belgique.html`), l'onglet Belgique de Stock Live (`_includes/stock-be.html` et `stock-be-script.html`) et le relevé du matin le lisent. Sans `worker`, la machine affiche « Stock live bientôt ». Prix en euros.
-- **Horaires.** Le champ `ouverture` de `machines.yml` (lundi à dimanche, horaires habituels du magasin) remplit le tableau des pages machines et colore les pastilles de la carte de l'accueil (vert = ouvert, heure de Bruxelles). Les jours fériés légaux belges ne sont jamais affichés « ouvert ». Logique : `_includes/be-ouverture.html`.
+- **Horaires.** Le champ `ouverture` de `machines.yml` (lundi à dimanche, horaires habituels du magasin) remplit le tableau des pages machines et colore les pastilles de la carte de l'accueil (vert = ouvert, heure de Bruxelles). Les jours fériés légaux belges ne sont jamais affichés « ouvert ». Logique : `_includes/be-ouverture.html`. Depuis décembre 2026, ces horaires s'affichent aussi en résumé sur les cartes de `distributeurs-belgique.html` (avec « Ouvert maintenant »), sur la page Distributeurs, dans la liste de l'accueil, sous la machine choisie de Stock Live et dans `llms.txt` (mise en forme : `_includes/horaires.html`).
 - L'onglet Belgique de Stock Live a sa carte (`#beMap`), créée quand l'onglet s'affiche.
 - Lien direct vers une machine belge sur Stock Live : `stock.html?pays=be&machine=be-gosselies` (id de `machines.yml`).
 - Novembre 2026 : la machine de Zandhoven est passée au Carrefour Gosselies. `distributeur-zandhoven.html` (EN, FR, NL) redirige vers `distributeur-gosselies.html`.

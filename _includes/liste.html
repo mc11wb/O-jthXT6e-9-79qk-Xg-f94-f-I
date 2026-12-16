@@ -1,0 +1,9 @@
+{%- comment -%}
+  ÉNUMÉRATION dans la langue de la page : « Lausanne, Etoy et Fribourg »,
+  « Lausanne, Etoy and Fribourg ». Paramètre : items = tableau de textes.
+{%- endcomment -%}
+{%- assign li_nb = site.data.nombres[page.lang] | default: site.data.nombres.en -%}
+{%- for li_x in include.items -%}
+  {{- li_x -}}
+  {%- if forloop.rindex == 2 -%}{{ li_nb.et }}{%- elsif forloop.last == false -%}{{ li_nb.virgule }}{%- endif -%}
+{%- endfor -%}

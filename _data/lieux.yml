@@ -1,4 +1,6 @@
 # PAGES « LIEUX » (B2B) : aéroports, gares, centres commerciaux, jouets et loisirs.
+# %kj% et %kjn% : nombre de magasins King Jouet qui accueillent une machine en service
+# (« sept » et « 7 »), calculé depuis _data/machines.yml par _layouts/lieu.html.
 # Gabarit : _layouts/lieu.html. Une page = un fichier qui ne contient que son front matter
 # (layout: lieu, lang, page, lieu). Chiffres affichés arrondis, réseau de Genève.
 ordre:
@@ -44,7 +46,7 @@ commun:
       d: 5 magasins en Belgique
       f: distributeurs-belgique.html
     - t: King Jouet
-      d: Les magasins de Carouge et d'Ecublens
+      d: "%kjn% magasins en Suisse romande"
       f: distributeurs-geneve.html
     faq_h2: Les questions qu'on nous pose
     form_h2: Proposez votre emplacement
@@ -116,7 +118,7 @@ commun:
       d: 5 stores in Belgium
       f: distributeurs-belgique.html
     - t: King Jouet
-      d: The Carouge and Ecublens stores
+      d: "%kjn% stores in Suisse romande"
       f: distributeurs-geneve.html
     faq_h2: Questions we get asked
     form_h2: Propose your location
@@ -188,7 +190,7 @@ commun:
       d: 5 winkels in België
       f: distributeurs-belgique.html
     - t: King Jouet
-      d: De winkels in Carouge en Ecublens
+      d: "%kjn% winkels in Franstalig Zwitserland"
       f: distributeurs-geneve.html
     faq_h2: Vragen die we vaak krijgen
     form_h2: Stel uw locatie voor
@@ -260,7 +262,7 @@ commun:
       d: 5 متاجر في بلجيكا
       f: distributeurs-belgique.html
     - t: King Jouet
-      d: متجرا Carouge وEcublens
+      d: متاجر في جنيف وسويسرا الناطقة بالفرنسية
       f: distributeurs-geneve.html
     faq_h2: أسئلة نتلقاها
     form_h2: اقترح مكانك
@@ -300,7 +302,7 @@ lieux:
     fichier: distributeur-aeroport.html
     fr:
       title: Distributeur de cartes TCG pour aéroports | BoosterStop
-      description: 'Un distributeur de cartes à collectionner en libre-service dans votre aéroport : environ 1 m², plus de 10 000 CHF de ventes par mois en moyenne, installation et réassort pris en charge.'
+      description: 'Un distributeur de cartes à collectionner dans votre aéroport : environ 1 m², plus de 10 000 CHF de ventes par mois en moyenne, installation et réassort inclus.'
       crumb: Aéroports
       h1: Un distributeur de cartes à collectionner dans votre aéroport
       lead: 'Pokémon, One Piece, Magic : des boosters scellés en libre-service, sur environ 1 m². BoosterStop installe, remplit et entretient la machine. L''aéroport fournit l''emplacement et perçoit une redevance.'
@@ -337,7 +339,7 @@ lieux:
         a: Oui. Une première machine permet de mesurer les ventes réelles sur votre site avant d'aller plus loin.
     en:
       title: TCG vending machines for airports | BoosterStop
-      description: 'A self-service trading card vending machine in your airport: about 1 m², over CHF 10,000 in sales per month on average, installation and restocking handled for you.'
+      description: 'A trading card vending machine in your airport: about 1 m², over CHF 10,000 in sales per month on average, installation and restocking handled for you.'
       crumb: Airports
       h1: A trading card vending machine in your airport
       lead: 'Pokémon, One Piece, Magic: sealed boosters in self-service, on about 1 m². BoosterStop installs, fills and maintains the machine. The airport provides the space and receives a fee.'
@@ -450,7 +452,7 @@ lieux:
     fichier: distributeur-gare.html
     fr:
       title: Distributeur de cartes TCG pour gares | BoosterStop
-      description: 'Un distributeur de cartes à collectionner en libre-service dans votre gare : environ 1 m², plus de 400 ventes par mois en moyenne, installation, réassort et maintenance pris en charge.'
+      description: 'Un distributeur de cartes à collectionner dans votre gare : environ 1 m², plus de 400 ventes par mois en moyenne, installation, réassort et maintenance inclus.'
       crumb: Gares
       h1: Un distributeur de cartes à collectionner dans votre gare
       lead: Des boosters Pokémon, One Piece ou Magic en libre-service, entre deux trains. BoosterStop installe, remplit et entretient la machine ; la gare fournit l'emplacement et une prise électrique.
@@ -487,7 +489,7 @@ lieux:
         a: Environ 1 m² au sol (1,1 m² avec le dégagement) et une prise électrique standard. La machine pèse 280 kg et consomme très peu.
     en:
       title: TCG vending machines for train stations | BoosterStop
-      description: 'A self-service trading card vending machine in your station: about 1 m², over 400 sales per month on average, installation, restocking and maintenance handled for you.'
+      description: 'A trading card vending machine in your station: about 1 m², over 400 sales per month on average, installation, restocking and maintenance handled for you.'
       crumb: Train stations
       h1: A trading card vending machine in your station
       lead: Pokémon, One Piece or Magic boosters in self-service, between two trains. BoosterStop installs, fills and maintains the machine; the station provides the space and a power socket.
@@ -524,7 +526,7 @@ lieux:
         a: About 1 m² of floor space (1.1 m² with clearance) and a standard socket. The machine weighs 280 kg and uses very little power.
     nl:
       title: TCG-automaten voor stations | BoosterStop
-      description: 'Een selfservice-automaat met verzamelkaarten in uw station: ongeveer 1 m², gemiddeld meer dan 400 verkopen per maand, installatie, bijvullen en onderhoud door ons.'
+      description: 'Een automaat met verzamelkaarten in uw station: ongeveer 1 m², gemiddeld meer dan 400 verkopen per maand, installatie, bijvullen en onderhoud door ons.'
       crumb: Stations
       h1: Een automaat met verzamelkaarten in uw station
       lead: Boosters van Pokémon, One Piece of Magic in selfservice, tussen twee treinen door. BoosterStop installeert, vult en onderhoudt de automaat; het station levert de plek en een stopcontact.
@@ -600,7 +602,7 @@ lieux:
     fichier: distributeur-centre-commercial.html
     fr:
       title: Distributeur de cartes TCG pour centres commerciaux | BoosterStop
-      description: 'Installez un distributeur de cartes à collectionner dans votre centre commercial : environ 1 m², plus de 10 000 CHF de ventes par mois en moyenne, des visites ciblées à chaque sortie de set.'
+      description: 'Un distributeur de cartes TCG dans votre centre commercial : environ 1 m², plus de 10 000 CHF de ventes par mois en moyenne, des visites à chaque sortie de set.'
       crumb: Centres commerciaux
       h1: Un distributeur de cartes à collectionner dans votre centre commercial
       lead: Une machine d'environ 1 m² qui attire les collectionneurs, les familles et les jeunes adultes. BoosterStop l'installe, la remplit et l'entretient ; vous fournissez l'emplacement.
@@ -637,7 +639,7 @@ lieux:
         a: 'Nous. Elle reste notre propriété et relève de notre assurance : vous n''assumez aucune responsabilité financière.'
     en:
       title: TCG vending machines for shopping centres | BoosterStop
-      description: 'Install a trading card vending machine in your shopping centre: about 1 m², over CHF 10,000 in sales per month on average, and targeted visits with every new set.'
+      description: 'A trading card vending machine in your shopping centre: about 1 m², over CHF 10,000 in sales per month on average, and targeted visits with every new set.'
       crumb: Shopping centres
       h1: A trading card vending machine in your shopping centre
       lead: A machine of about 1 m² that draws collectors, families and young adults. BoosterStop installs, fills and maintains it; you provide the space.
@@ -674,7 +676,7 @@ lieux:
         a: 'We are. It remains our property and is covered by our insurance: you carry no financial responsibility.'
     nl:
       title: TCG-automaten voor winkelcentra | BoosterStop
-      description: 'Plaats een automaat met verzamelkaarten in uw winkelcentrum: ongeveer 1 m², gemiddeld meer dan 10.000 CHF omzet per maand, en gerichte bezoeken bij elke nieuwe set.'
+      description: 'Een automaat met verzamelkaarten in uw winkelcentrum: ongeveer 1 m², gemiddeld meer dan 10.000 CHF omzet per maand, en gerichte bezoeken bij elke nieuwe set.'
       crumb: Winkelcentra
       h1: Een automaat met verzamelkaarten in uw winkelcentrum
       lead: Een automaat van ongeveer 1 m² die verzamelaars, gezinnen en jongvolwassenen aantrekt. BoosterStop installeert, vult en onderhoudt hem; u levert de plek.
@@ -749,8 +751,8 @@ lieux:
   magasin-de-jouets:
     fichier: distributeur-magasin-de-jouets.html
     fr:
-      title: Distributeur de cartes TCG pour magasins de jouets et lieux de loisirs | BoosterStop
-      description: 'Un distributeur de cartes à collectionner dans votre magasin de jouets, cinéma, bowling ou salle de jeux : un assortiment qui complète le vôtre, sans personnel ni stock à gérer.'
+      title: Distributeur de cartes TCG pour magasins de jouets et loisirs | BoosterStop
+      description: 'Un distributeur de cartes TCG dans votre magasin de jouets, cinéma, bowling ou salle de jeux : il complète votre assortiment, sans personnel ni stock à gérer.'
       crumb: Jouets et loisirs
       h1: Un distributeur de cartes à collectionner dans votre magasin ou votre lieu de loisirs
       lead: 'Magasin de jouets, cinéma, bowling, salle de jeux : une machine de boosters scellés qui complète votre offre au lieu de la concurrencer. BoosterStop s''occupe de tout, de l''installation au réassort.'
@@ -778,7 +780,7 @@ lieux:
       - q: Allez-vous vendre les mêmes produits que nous ?
         a: Non. L'assortiment de la machine est construit pour éviter ce que vous vendez déjà, à partir des produits qui se vendent le mieux dans notre réseau.
       - q: Avez-vous déjà une machine dans un magasin de jouets ?
-        a: Oui, chez King Jouet à Carouge et à Ecublens, en plus de nos machines dans les filiales de La Poste à Genève et dans cinq magasins Carrefour en Belgique.
+        a: "Oui, chez King Jouet : %kj% magasins de Suisse romande accueillent une machine, à commencer par Carouge et Ecublens, en plus de nos machines dans les filiales de La Poste à Genève et dans cinq magasins Carrefour en Belgique."
       - q: Comment suis-je rémunéré ?
         a: Par une part du chiffre d'affaires de la machine ou par un loyer fixe, selon votre lieu. Nous en convenons ensemble.
       - q: Et pour un cinéma ou un bowling ?
@@ -815,7 +817,7 @@ lieux:
       - q: Will you sell the same products as us?
         a: No. The machine's assortment is built to avoid what you already sell, based on the best sellers in our network.
       - q: Do you already have a machine in a toy shop?
-        a: Yes, at King Jouet in Carouge and Ecublens, alongside our machines in La Poste branches in Geneva and in five Carrefour stores in Belgium.
+        a: "Yes, at King Jouet: %kj% stores across Suisse romande host a machine, starting with Carouge and Ecublens, alongside our machines in La Poste branches in Geneva and in five Carrefour stores in Belgium."
       - q: How am I paid?
         a: Through a share of the machine's revenue or a fixed rent, depending on your venue. We agree on it together.
       - q: What about a cinema or bowling alley?
@@ -824,7 +826,7 @@ lieux:
         a: We do. The machine remains our property, under our insurance, and we take care of maintenance and customer service.
     nl:
       title: TCG-automaten voor speelgoedwinkels en vrijetijdslocaties | BoosterStop
-      description: 'Een automaat met verzamelkaarten in uw speelgoedwinkel, bioscoop, bowling of speelhal: een assortiment dat het uwe aanvult, zonder personeel of voorraad te beheren.'
+      description: 'Een TCG-automaat in uw speelgoedwinkel, bioscoop, bowling of speelhal: een assortiment dat het uwe aanvult, zonder personeel of voorraad te beheren.'
       crumb: Speelgoed en vrije tijd
       h1: Een automaat met verzamelkaarten in uw winkel of vrijetijdslocatie
       lead: 'Speelgoedwinkel, bioscoop, bowling, speelhal: een automaat met verzegelde boosters die uw aanbod aanvult in plaats van ermee te concurreren. BoosterStop regelt alles, van installatie tot bijvullen.'
@@ -852,7 +854,7 @@ lieux:
       - q: Gaat u dezelfde producten verkopen als wij?
         a: Nee. Het assortiment van de automaat is samengesteld om te vermijden wat u al verkoopt, op basis van de bestsellers in ons netwerk.
       - q: Hebt u al een automaat in een speelgoedwinkel?
-        a: Ja, bij King Jouet in Carouge en Ecublens, naast onze automaten in postkantoren van La Poste in Genève en in vijf Carrefour-winkels in België.
+        a: "Ja, bij King Jouet: %kj% winkels in Franstalig Zwitserland hebben een automaat, te beginnen met Carouge en Ecublens, naast onze automaten in postkantoren van La Poste in Genève en in vijf Carrefour-winkels in België."
       - q: Hoe word ik vergoed?
         a: Met een deel van de omzet van de automaat of een vaste huur, afhankelijk van uw locatie. We spreken het samen af.
       - q: En voor een bioscoop of bowling?
@@ -889,7 +891,7 @@ lieux:
       - q: هل ستبيعون المنتجات نفسها التي نبيعها؟
         a: لا. تُبنى تشكيلة الجهاز لتجنّب ما تبيعه أصلاً، انطلاقاً من المنتجات الأكثر مبيعاً في شبكتنا.
       - q: هل لديكم جهاز في متجر ألعاب بالفعل؟
-        a: نعم، في King Jouet في Carouge وEcublens، إضافة إلى أجهزتنا في فروع البريد السويسري في جنيف وفي خمسة متاجر Carrefour في بلجيكا.
+        a: "نعم، في %kjn% من متاجر King Jouet في سويسرا الناطقة بالفرنسية، بدءاً من Carouge وEcublens، إضافة إلى أجهزتنا في فروع البريد السويسري في جنيف وفي خمسة متاجر Carrefour في بلجيكا."
       - q: كيف أحصل على مقابل؟
         a: بحصة من إيرادات الجهاز أو بإيجار ثابت، حسب مكانك. نتفق على ذلك معاً.
       - q: وماذا عن السينما أو البولينغ؟

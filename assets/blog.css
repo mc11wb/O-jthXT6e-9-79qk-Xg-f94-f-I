@@ -136,6 +136,7 @@ body{margin:0;background:var(--black);color:var(--white);
 .bm-side{text-align:right;flex-shrink:0;font-size:12px;color:var(--text-muted);line-height:1.4}
 .bm-live{display:inline-flex;align-items:center;gap:6px;color:#31D07A}
 .bm-live::before{content:'';width:7px;height:7px;border-radius:50%;background:#31D07A}
+.bm-soon{color:var(--yellow)}
 .bm-dist{display:block;font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.4px;color:var(--yellow)}
 .bm-row.near{background:rgba(255,208,0,.06)}
 .bm-row.near .bm-nm::after{content:var(--near,'Le plus proche');display:block;font-size:12px;color:var(--yellow);font-weight:500;margin-top:3px}

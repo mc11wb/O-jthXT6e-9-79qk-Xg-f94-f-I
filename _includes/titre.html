@@ -1,0 +1,8 @@
+{%- comment -%}
+  TITRE DE PAGE. Le suffixe « | BoosterStop » n'est gardé que si le titre entier
+  tient en 65 caractères : au-delà, Google coupe le titre, alors que le nom du
+  site reste affiché au-dessus du résultat. Paramètre t = le titre complet.
+{%- endcomment -%}
+{%- assign tt_t = include.t -%}
+{%- if tt_t.size > 65 -%}{%- assign tt_t = tt_t | remove: " | BoosterStop" -%}{%- endif -%}
+{{- tt_t -}}

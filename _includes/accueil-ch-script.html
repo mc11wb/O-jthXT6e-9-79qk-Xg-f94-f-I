@@ -1,0 +1,38 @@
+{%- comment -%}
+  ACCUEIL, ONGLET SUISSE : les machines de la carte (GENEVA_LOCATIONS) et leur
+  état ouvert / fermé / bientôt, depuis _data/machines.yml (pays: ch).
+  À placer dans le <script> de la carte, après l'include ch-ouverture.html.
+  Les horaires des bulles viennent de « ouverture » (_includes/horaires.html).
+{%- endcomment -%}
+{%- assign as_ms = site.data.machines | where: "pays", "ch" -%}
+/* Fiches Google des machines (bouton « Noter sur Google » des bulles), depuis _data/machines.yml */
+const BS_GOOGLE_REVIEW = { {%- for m in site.data.machines -%}{%- if m.google_place_id -%}{{ m.nom | jsonify }}: {{ site.data.avis.google_avis | append: m.google_place_id | jsonify }},{%- elsif m.google_lien -%}{{ m.nom | jsonify }}: {{ m.google_lien | jsonify }},{%- endif -%}{%- endfor -%} };
+/* Machines suisses, depuis _data/machines.yml : zone = canton, hours = bulle de la carte */
+{%- assign as_garde = mx.id %}
+const GENEVA_LOCATIONS = [
+{%- for m in as_ms %}{% include machine.html id=m.id %}
+  {%- capture as_h -%}{% include horaires.html o=mx_ouv style="bulle" %}{%- endcapture %}
+  { id: {{ m.id | jsonify }}, lat: {{ mx_lat }}, lng: {{ mx_lng }}, zone: {{ m.canton | jsonify }}, name: {{ mx_nom | jsonify }}, addr: {% if mx_temp %}{{ mx_adresse | append: '<br>' | append: mx_bref | jsonify }}{% else %}{{ mx_adresse | jsonify }}{% endif %}, hours: {{ as_h | jsonify }} }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+];
+{%- if as_garde %}{% include machine.html id=as_garde %}{% endif %}
+
+/* ---------- OUVERT MAINTENANT, BIENTÔT EN SERVICE (heure de Zurich) ----------
+   L'état de chaque machine vient de _includes/ch-ouverture.html, qui tient
+   compte des horaires, des jours fériés du canton et de la mise en service. */
+function bsEtat(loc) { return (loc && window.bsChEtat) ? window.bsChEtat(loc.id) : null; }
+function bsIsOpen(loc) { return bsEtat(loc) === 'open'; }
+function bsIsSoon(loc) { return bsEtat(loc) === 'soon'; }
+function bsMarkerIcon(loc) {
+  if (bsIsSoon(loc)) {
+    return { path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: '#120F2A', fillOpacity: 1, strokeColor: '#FFD000', strokeWeight: 2.5 };
+  }
+  return { path: google.maps.SymbolPath.CIRCLE, scale: 10, fillColor: bsIsOpen(loc) ? '#22C55E' : '#FFD000', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 1.5 };
+}
+/* les pastilles de la liste sont mises à jour par ch-ouverture.html ; ici, les points de la carte */
+function bsRefreshOpenState() {
+  if (typeof google !== 'undefined' && google.maps && gMarkersRef.length) {
+    gMarkersRef.forEach(function(mk, i) { if (mk) mk.setIcon(bsMarkerIcon(GENEVA_LOCATIONS[i])); });
+  }
+}
+window.bsChAfter = bsRefreshOpenState;

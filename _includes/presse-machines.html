@@ -1,0 +1,19 @@
+{%- comment -%}
+  PAGE PRESSE : la liste des machines suisses, depuis _data/machines.yml.
+  Une machine à venir porte sa date de mise en service ; une machine sans
+  page propre mène à sa vue Stock Live.
+{%- endcomment -%}
+{%- assign pm_t = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en -%}
+{%- capture pm_stock -%}{% include lien.html f="stock.html" %}{%- endcapture -%}
+{%- assign pm_garde = mx.id -%}
+    <ul class="pr-lieux">
+    {%- for m in site.data.machines -%}
+      {%- if m.pays == "ch" -%}
+        {%- include machine.html id=m.id -%}
+        {%- assign pm_soon = false -%}
+        {%- if m.mise_en_service -%}{%- assign pm_d = m.mise_en_service | date: "%Y%m%d" | plus: 0 -%}{%- if pm_d > rs_auj -%}{%- assign pm_soon = true -%}{%- endif -%}{%- endif %}
+    <li><a href="{% if m.fichier %}{% include lien.html f=m.fichier %}{% else %}{{ pm_stock }}?machine={{ m.id }}{% endif %}">{{ mx_court }}</a><span>, {{ mx_adresse }}{% if mx_temp %} · {{ mx_bref }}{% endif %}{% if pm_soon %} · {% capture pm_date %}{% include date.html d=m.mise_en_service %}{% endcapture %}{{ pm_t.mise_en_service | replace: "%date%", pm_date }}{% endif %}</span></li>
+      {%- endif -%}
+    {%- endfor %}
+    </ul>
+{%- if pm_garde %}{% include machine.html id=pm_garde %}{% endif -%}

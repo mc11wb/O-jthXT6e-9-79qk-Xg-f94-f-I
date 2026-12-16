@@ -1,0 +1,73 @@
+{%- comment -%}
+  HORAIRES RÉSUMÉS d'un lieu, à partir de son champ « ouverture »
+  (_data/machines.yml : lun, mar, mer, jeu, ven, sam, dim ; un jour absent = fermé).
+  Paramètres : o = ouverture ; style = carte | bulle | texte ; lang pour forcer une langue.
+    carte  « 09:00–19:00 · jeu. 09:00–20:00 · sam. 09:00–18:00 »
+           les heures du lundi, puis seulement les jours qui en diffèrent
+    bulle  « <strong>Lun–Mer</strong> 09h00–19h00<br><strong>Jeu</strong> … <strong>Dim</strong> Fermé »
+           bulles de la carte : jours groupés, dimanche toujours écrit
+    texte  « lun-mer 09:00-19:00, jeu 09:00-20:00, dimanche fermé » (llms.txt)
+  Abréviations des jours : _data/jours.yml.
+{%- endcomment -%}
+{%- assign hr_lang = include.lang | default: page.lang | default: "en" -%}
+{%- assign hr_j = site.data.jours[hr_lang] | default: site.data.jours.en -%}
+{%- assign hr_k = "lun,mar,mer,jeu,ven,sam,dim" | split: "," -%}
+{%- assign hr_style = include.style | default: "carte" -%}
+{%- if hr_style == "carte" -%}
+  {%- assign hr_base = include.o.lun -%}
+  {%- if hr_base -%}
+    {%- capture hr_b -%}{{ hr_base[0] }}–{{ hr_base[1] }}{%- endcapture -%}
+    {%- assign hr_same = true -%}
+    {%- capture hr_reste -%}
+      {%- for k in hr_k -%}
+        {%- assign hr_h = include.o[k] -%}
+        {%- if hr_h -%}
+          {%- capture hr_c -%}{{ hr_h[0] }}–{{ hr_h[1] }}{%- endcapture -%}
+          {%- if hr_c != hr_b %} · {{ hr_j.court[forloop.index0] }} {{ hr_c }}{% endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- for k in hr_k -%}{%- assign hr_h = include.o[k] -%}{%- unless hr_h -%}{%- assign hr_same = false -%}{%- endunless -%}{%- endfor -%}
+    {{- hr_b }}{{ hr_reste }}{% if hr_same and hr_reste == "" %}, {{ hr_j.tous }}{% endif -%}
+  {%- else -%}
+    {%- assign hr_sep = "" -%}
+    {%- for k in hr_k -%}{%- assign hr_h = include.o[k] -%}{%- if hr_h -%}{{ hr_sep }}{{ hr_j.court[forloop.index0] }} {{ hr_h[0] }}–{{ hr_h[1] }}{%- assign hr_sep = " · " -%}{%- endif -%}{%- endfor -%}
+  {%- endif -%}
+{%- else -%}
+  {%- comment -%} jours consécutifs aux mêmes heures : « début-fin=heures » séparés par des « | » {%- endcomment -%}
+  {%- assign hr_segs = "" -%}{%- assign hr_prev = "" -%}{%- assign hr_start = 0 -%}
+  {%- for k in hr_k -%}
+    {%- assign hr_h = include.o[k] -%}
+    {%- if hr_h -%}{%- capture hr_c -%}{{ hr_h[0] }}–{{ hr_h[1] }}{%- endcapture -%}{%- else -%}{%- assign hr_c = "x" -%}{%- endif -%}
+    {%- if forloop.first -%}
+      {%- assign hr_prev = hr_c -%}
+    {%- elsif hr_c != hr_prev or k == "dim" -%}
+      {%- assign hr_end = forloop.index0 | minus: 1 -%}
+      {%- capture hr_segs -%}{{ hr_segs }}{{ hr_start }}-{{ hr_end }}={{ hr_prev }}|{%- endcapture -%}
+      {%- assign hr_prev = hr_c -%}{%- assign hr_start = forloop.index0 -%}
+    {%- endif -%}
+    {%- if forloop.last -%}{%- capture hr_segs -%}{{ hr_segs }}{{ hr_start }}-6={{ hr_c }}{%- endcapture -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign hr_list = hr_segs | split: "|" -%}
+  {%- comment -%} texte : mêmes heures toute la semaine, dimanche compris : un seul segment « lun-dim » {%- endcomment -%}
+  {%- if hr_style == "texte" and hr_list.size == 2 -%}
+    {%- assign hr_p0 = hr_list[0] | split: "=" -%}{%- assign hr_p1 = hr_list[1] | split: "=" -%}
+    {%- if hr_p0[1] == hr_p1[1] -%}{%- capture hr_all -%}0-6={{ hr_p0[1] }}{%- endcapture -%}{%- assign hr_list = hr_all | split: "|" -%}{%- endif -%}
+  {%- endif -%}
+  {%- for hr_s in hr_list -%}
+    {%- assign hr_p = hr_s | split: "=" -%}
+    {%- assign hr_r = hr_p[0] | split: "-" -%}
+    {%- assign hr_a = hr_r[0] | plus: 0 -%}{%- assign hr_z = hr_r[1] | plus: 0 -%}
+    {%- assign hr_v = hr_p[1] -%}
+    {%- if hr_style == "bulle" -%}
+      {%- if hr_lang == "fr" -%}{%- assign hr_v = hr_v | replace: ":", "h" -%}{%- endif -%}
+      {%- unless forloop.first -%}<br>{%- endunless -%}
+      <strong>{{ hr_j.bulle[hr_a] }}{% if hr_z > hr_a %}–{{ hr_j.bulle_fin[hr_z] }}{% endif %}</strong> {% if hr_v == "x" %}{{ hr_j.ferme }}{% else %}{{ hr_v }}{% endif -%}
+    {%- else -%}
+      {%- unless forloop.first -%}, {% endunless -%}
+      {%- if hr_v == "x" and hr_a == 6 -%}{{ hr_j.dimanche_ferme }}
+      {%- else -%}{{ hr_j.texte[hr_a] }}{% if hr_z > hr_a %}-{{ hr_j.texte[hr_z] }}{% endif %} {% if hr_v == "x" %}{{ hr_j.ferme | downcase }}{% else %}{{ hr_v | replace: "–", "-" }}{% endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

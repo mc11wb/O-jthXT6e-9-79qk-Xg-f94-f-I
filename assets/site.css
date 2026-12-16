@@ -16,6 +16,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .nav-left{display:flex;align-items:center;gap:14px;min-width:0;}
 .nav-logo{display:flex;align-items:center;text-decoration:none;}
 .nav-logo img{height:28px;width:auto;}
+/* logo en WebP avec repli PNG : <picture> sans boîte propre */
+.nav-logo picture,.footer-logo picture{display:contents;}
 .nav-right{display:flex;align-items:center;gap:26px;}
 nav ul{list-style:none;display:flex;gap:26px;margin:0;padding:0;}
 nav ul a{color:var(--text-muted);text-decoration:none;font-size:13px;letter-spacing:0.5px;transition:color 0.2s;}
@@ -313,3 +315,15 @@ html[dir="rtl"] .b2-lieux li a::after, html[dir="rtl"] .b2-lieux a::after { cont
   body .footer-links a.footer-stock{grid-column:1 / -1;justify-content:center;min-height:46px;margin:0 0 6px;border:1px solid rgba(232,24,60,.55);border-radius:var(--radius);color:var(--red);font-size:12px;letter-spacing:1px;}
   body .footer-links p{grid-column:1 / -1;text-align:start;margin:14px 0 0;font-size:11px;color:var(--text-muted);}
 }
+
+/* ============================================================
+   LIENS DANS LE TEXTE COURANT
+   Sur les pages machines, la page des distributeurs, la page Pokémon
+   et la page « Accueillir une machine », les liens placés dans un
+   paragraphe n'avaient aucun style : ils sortaient en bleu navigateur,
+   peu lisible sur le fond sombre. Même style que les articles du blog.
+   :where() garde une spécificité minimale : toute règle de page
+   (cartes, listes, boutons) passe devant.
+   ============================================================ */
+:where(.bsm-sec, .qz-sec, .qz-faq, .b2-ref) a{color:var(--yellow);text-underline-offset:3px;text-decoration-thickness:1px;}
+:where(.bsm-sec, .qz-sec, .qz-faq, .b2-ref) a:where(:hover){color:var(--white);}

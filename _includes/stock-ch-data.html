@@ -1,0 +1,39 @@
+{%- comment -%}
+  STOCK LIVE, ONGLET SUISSE : le tableau MACHINES, depuis _data/machines.yml
+  (pays: ch). Rien à modifier ici pour ajouter ou brancher une machine.
+    worker   index appelé sur le Cloudflare Worker ; null = stock en direct pas
+             encore connecté (message « bientôt » à la place des étages)
+    zone     canton (cadrage de la carte, sélecteur de canton)
+    launch   date de mise en service ; soon = vrai tant qu'elle n'est pas atteinte
+    note     phrase du déplacement provisoire (_includes/machine.html)
+{%- endcomment -%}
+{%- assign sd_ms = site.data.machines | where: "pays", "ch" -%}
+{%- assign sd_t = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en -%}
+{%- assign sd_garde = mx.id %}
+const MACHINES = [
+{%- for m in sd_ms %}{% include machine.html id=m.id %}
+  { slug: {{ m.id | jsonify }}, name: {{ mx_nom | jsonify }}, addr: {{ mx_adresse | jsonify }}, lat: {{ mx_lat }}, lng: {{ mx_lng }}, worker: {% if m.worker %}{{ m.worker }}{% else %}null{% endif %}, zone: {{ m.canton | jsonify }}, hours: {% capture sd_h %}{% include horaires.html o=mx_ouv style="carte" %}{% endcapture %}{{ sd_h | strip | jsonify }}{% if mx_temp %}, note: {{ mx_note | jsonify }}{% endif %}{% if m.mise_en_service %}{% capture sd_date %}{% include date.html d=m.mise_en_service %}{% endcapture %}{% capture sd_jour %}{% include date.html d=m.mise_en_service sans_annee=true %}{% endcapture %}, launch: {{ m.mise_en_service | date: "%Y-%m-%d" | jsonify }}, soonTab: {{ sd_t.des_le | replace: "%date%", sd_jour | jsonify }}, soonMsg: {{ sd_t.stock_avenir | replace: "%date%", sd_date | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+];
+{%- if sd_garde %}{% include machine.html id=sd_garde %}{% endif %}
+/* soon : machine annoncée, pas encore en service (date de _data/machines.yml, heure de Zurich).
+   Les onglets suivent : pastille en pointillé et mention jaune tant que le stock n'est pas consultable. */
+(function () {
+  var auj;
+  try { auj = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+  catch (e) { auj = new Date().toISOString().slice(0, 10); }
+  MACHINES.forEach(function (m) { m.soon = !!m.launch && auj < m.launch; });
+  function onglets() {
+    document.querySelectorAll('#machineTabs .machine-tab').forEach(function (tab, i) {
+      var m = MACHINES[i];
+      if (!m) return;
+      var attente = m.soon || m.worker === null;
+      tab.classList.toggle('soon', attente);
+      var el = tab.querySelector('.mt-soon');
+      if (!attente) { if (el) el.remove(); return; }
+      if (!el) { el = document.createElement('span'); el.className = 'mt-soon'; tab.querySelector('.mt-label').appendChild(el); }
+      el.textContent = m.soon ? m.soonTab : {{ sd_t.stock_bientot | jsonify }};
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onglets); else onglets();
+})();

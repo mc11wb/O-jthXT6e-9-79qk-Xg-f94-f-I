@@ -1,0 +1,50 @@
+{%- comment -%}
+  « QUAND SORT LE PROCHAIN SET ? » : la réponse, écrite depuis
+  _data/sorties.yml. Texte seul, utilisable dans une FAQ et dans ses données
+  structurées. Les decks et coffrets (« type: produit ») ne comptent pas.
+  Paramètre lic = clé de la licence, ou plusieurs séparées par des virgules.
+{%- endcomment -%}
+{%- assign ps_lang = page.lang | default: "en" -%}
+{%- assign ps_cles = include.lic | split: "," -%}
+{%- assign ps_auj = site.time | date: "%Y%m%d" | plus: 0 -%}
+{%- assign ps_tri = site.data.sorties.liste | sort: "date" -%}
+{%- assign ps_next = nil -%}{%- assign ps_prev = nil -%}
+{%- for s in ps_tri -%}
+  {%- if ps_cles contains s.licence and s.type != "produit" -%}
+    {%- assign ps_d = s.date | date: "%Y%m%d" | plus: 0 -%}
+    {%- if ps_d >= ps_auj -%}
+      {%- unless ps_next -%}{%- assign ps_next = s -%}{%- endunless -%}
+    {%- elsif s.confirme != false -%}{%- assign ps_prev = s -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if ps_next -%}
+  {%- capture ps_dn -%}{%- include sortie-date.html s=ps_next -%}{%- endcapture -%}
+  {%- assign ps_tn = ps_next.titre[ps_lang] | default: ps_next.titre.en -%}
+  {%- assign ps_nn = ps_next.note[ps_lang] | default: ps_next.note.en -%}
+{%- endif -%}
+{%- if ps_prev -%}
+  {%- capture ps_dp -%}{%- include sortie-date.html s=ps_prev -%}{%- endcapture -%}
+  {%- assign ps_tp = ps_prev.titre[ps_lang] | default: ps_prev.titre.en -%}
+{%- endif -%}
+{%- if ps_lang == "fr" -%}
+  {%- if ps_next -%}
+    {%- if ps_next.precision == "annee" or ps_next.precision == "trimestre" -%}{{ ps_tn }} est annoncé pour {% if ps_next.precision == "trimestre" %}le {% endif %}{{ ps_dn }}, sans date précise pour l'instant.
+    {%- elsif ps_next.precision == "mois" -%}{{ ps_tn }} est annoncé pour {{ ps_dn }}, le jour reste à confirmer.
+    {%- else -%}{{ ps_tn }} sort le {{ ps_dn }}{% if ps_next.confirme == false %}, date à confirmer{% endif %}.{% if ps_nn and ps_nn != "" %} {{ ps_nn | append: "." | replace: "..", "." }}{% endif %}
+    {%- endif -%}
+    {%- if ps_prev %} Sortie précédente : {{ ps_tp }}, {% if ps_prev.precision %}en {% else %}le {% endif %}{{ ps_dp }}.{% endif -%}
+  {%- elsif ps_prev -%}Aucune date n'est annoncée pour la suite. Dernière sortie : {{ ps_tp }}, {% if ps_prev.precision %}en {% else %}le {% endif %}{{ ps_dp }}.
+  {%- else -%}Aucune date n'est annoncée pour l'instant.
+  {%- endif -%}
+{%- else -%}
+  {%- if ps_next -%}
+    {%- if ps_next.precision == "annee" or ps_next.precision == "trimestre" -%}{{ ps_tn }} is announced for {{ ps_dn }}, with no exact date yet.
+    {%- elsif ps_next.precision == "mois" -%}{{ ps_tn }} is announced for {{ ps_dn }}; the day is still to be confirmed.
+    {%- else -%}{{ ps_tn }} releases on {{ ps_dn }}{% if ps_next.confirme == false %}, date to be confirmed{% endif %}.{% if ps_nn and ps_nn != "" %} {{ ps_nn | append: "." | replace: "..", "." }}{% endif %}
+    {%- endif -%}
+    {%- if ps_prev %} Previous release: {{ ps_tp }}, {% if ps_prev.precision %}in {% else %}on {% endif %}{{ ps_dp }}.{% endif -%}
+  {%- elsif ps_prev -%}No date has been announced for what comes next. Latest release: {{ ps_tp }}, {% if ps_prev.precision %}in {% else %}on {% endif %}{{ ps_dp }}.
+  {%- else -%}No date has been announced yet.
+  {%- endif -%}
+{%- endif -%}

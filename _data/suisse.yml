@@ -1,0 +1,267 @@
+# TEXTES DES MACHINES SUISSES, par langue.
+# « commun » : petits textes de l'accueil, de Stock Live, des listes et de la
+#   page Distributeurs (FR, EN, NL, AR).
+# « page » : textes des pages machines générées par _layouts/machine-ch.html
+#   (FR et EN). Les textes propres à un lieu (titre, h1, intro, pres) sont dans
+#   _data/machines.yml.
+# Dans les phrases : %n% nombre, %date% date de mise en service, %lieux% liste
+# de lieux, %nom% nom du lieu, %adresse% adresse, %ville% ville, %hote% enseigne.
+commun:
+  fr:
+    voir_stock: Voir le stock
+    voir_page: Voir la machine
+    itineraire: Itinéraire
+    ouvert_now: Ouvert maintenant
+    ferme_now: Fermé actuellement
+    ferme_badge: Fermé maintenant
+    ferie_now: "Jour férié : horaires à vérifier"
+    ferie_ferme_now: "Fermé (jour férié)"
+    bientot: Bientôt disponible
+    mise_en_service: Mise en service le %date%
+    des_le: dès le %date%
+    stock_direct: Stock en direct
+    stock_bientot: Stock live bientôt
+    stock_avenir: "Cette machine entre en service le %date%. Son inventaire en temps réel apparaîtra ici dès qu'elle sera connectée."
+    suisse: Suisse
+    ville_aria: Canton
+    zone_ge: Dans le canton de Genève
+    zone_autres: Ailleurs en Suisse romande
+    # Phrases des pages licences et de la page Distributeurs
+    ge_n: "%N% machines dans le canton de Genève, %poste% dans des filiales La Poste et %kj% chez King Jouet."
+    ge_kj1: "%N% machines dans le canton de Genève, %poste% dans des filiales La Poste et une chez %nom%."
+    horaires_accueil: Chacune suit les horaires de son point de vente, indiqués en temps réel sur la page d'accueil.
+    hors_1: "Ailleurs en Suisse romande, une machine se trouve chez %nom%."
+    hors_n: "Ailleurs en Suisse romande, %n% machines sont chez King Jouet : %lieux%."
+    hors_n_divers: "Ailleurs en Suisse romande, %n% machines : %lieux%."
+    annonce_1: "Une nouvelle machine entre en service le %date% chez %nom%."
+    annonce_n: "%N% nouvelles machines entrent en service le %date% chez King Jouet : %lieux%."
+    annonce_n_divers: "%N% nouvelles machines entrent en service le %date% : %lieux%."
+    # « dans nos sept machines suisses » : nombre de machines en service
+    # Page Expansion
+    romande_n: "Hors du canton de Genève, %n% machines sont en service : %lieux%."
+    exp_service: "Suisse romande : en service aujourd'hui"
+    exp_avenir: "Suisse romande : mise en service le %date%"
+    hors_court_1: une machine
+    hors_court_n: "%n% machines"
+  en:
+    voir_stock: Check stock
+    voir_page: See the machine
+    itineraire: Directions
+    ouvert_now: Open now
+    ferme_now: Closed right now
+    ferme_badge: Closed now
+    ferie_now: "Public holiday: check the store's hours"
+    ferie_ferme_now: "Closed (public holiday)"
+    bientot: Coming soon
+    mise_en_service: Going live %date%
+    des_le: from %date%
+    stock_direct: Live stock
+    stock_bientot: Live stock soon
+    stock_avenir: "This machine goes live on %date%. Its real-time inventory will appear here as soon as it is connected."
+    suisse: Switzerland
+    ville_aria: Canton
+    zone_ge: In the canton of Geneva
+    zone_autres: Elsewhere in Suisse romande
+    ge_n: "%N% machines across the canton of Geneva, %poste% inside Swiss Post branches and %kj% at King Jouet."
+    ge_kj1: "%N% machines across the canton of Geneva, %poste% inside Swiss Post branches and one at %nom%."
+    horaires_accueil: Each follows its host's opening hours, shown in real time on the home page.
+    hors_1: "Elsewhere in Suisse romande, one machine is at %nom%."
+    hors_n: "Elsewhere in Suisse romande, %n% machines are at King Jouet: %lieux%."
+    hors_n_divers: "Elsewhere in Suisse romande, %n% machines: %lieux%."
+    annonce_1: "One new machine goes live on %date% at %nom%."
+    annonce_n: "%N% new machines go live on %date% at King Jouet: %lieux%."
+    annonce_n_divers: "%N% new machines go live on %date%: %lieux%."
+    romande_n: "Outside the canton of Geneva, %n% machines are live: %lieux%."
+    exp_service: "Suisse romande: live today"
+    exp_avenir: "Suisse romande: going live on %date%"
+    hors_court_1: one machine
+    hors_court_n: "%n% machines"
+  nl:
+    voir_stock: Bekijk de voorraad
+    voir_page: Bekijk de automaat
+    itineraire: Routebeschrijving
+    ouvert_now: Nu open
+    ferme_now: Nu gesloten
+    ferie_now: "Feestdag: controleer de openingsuren"
+    ferie_ferme_now: "Gesloten (feestdag)"
+    bientot: Binnenkort
+    mise_en_service: In gebruik vanaf %date%
+    des_le: vanaf %date%
+    stock_direct: Live voorraad
+    stock_bientot: Live voorraad binnenkort
+    stock_avenir: "Deze automaat gaat op %date% in gebruik. De realtime voorraad verschijnt hier zodra hij verbonden is."
+    suisse: Zwitserland
+    ville_aria: Kanton
+    zone_ge: In het kanton Genève
+    zone_autres: Elders in Franstalig Zwitserland
+    ge_n: "%N% automaten in het kanton Genève, %poste% in postkantoren van La Poste en %kj% bij King Jouet."
+    ge_kj1: "%N% automaten in het kanton Genève, %poste% in postkantoren van La Poste en één bij %nom%."
+    horaires_accueil: Elke automaat volgt de openingsuren van zijn locatie, live te zien op de homepage.
+    hors_1: "Elders in Franstalig Zwitserland staat één automaat bij %nom%."
+    hors_n: "Elders in Franstalig Zwitserland staan %n% automaten bij King Jouet: %lieux%."
+    hors_n_divers: "Elders in Franstalig Zwitserland staan %n% automaten: %lieux%."
+    annonce_1: "Op %date% gaat één nieuwe automaat in gebruik bij %nom%."
+    annonce_n: "Op %date% gaan %n% nieuwe automaten in gebruik bij King Jouet: %lieux%."
+    annonce_n_divers: "Op %date% gaan %n% nieuwe automaten in gebruik: %lieux%."
+    romande_n: "Buiten het kanton Genève zijn %n% automaten in gebruik: %lieux%."
+    exp_service: "Franstalig Zwitserland: vandaag in gebruik"
+    exp_avenir: "Franstalig Zwitserland: in gebruik vanaf %date%"
+    hors_court_1: één automaat
+    hors_court_n: "%n% automaten"
+  ar:
+    voir_stock: تحقق من المخزون
+    voir_page: شاهد الجهاز
+    itineraire: الاتجاهات
+    ouvert_now: مفتوح الآن
+    ferme_now: مغلق حالياً
+    ferie_now: "عطلة رسمية: تحقق من ساعات المتجر"
+    ferie_ferme_now: "مغلق (عطلة رسمية)"
+    bientot: قريباً
+    mise_en_service: يبدأ العمل في %date%
+    des_le: ابتداءً من %date%
+    stock_direct: المخزون المباشر
+    stock_bientot: المخزون المباشر قريباً
+    stock_avenir: "يبدأ هذا الجهاز العمل في %date%. سيظهر مخزونه اللحظي هنا فور اتصاله."
+    suisse: سويسرا
+    ville_aria: الكانتون
+    zone_ge: في كانتون جنيف
+    zone_autres: في بقية سويسرا الناطقة بالفرنسية
+    ge_n: "%N% في كانتون جنيف، %poste% منها داخل فروع البريد السويسري و%kj% في King Jouet."
+    ge_kj1: "%N% في كانتون جنيف، %poste% منها داخل فروع البريد السويسري وواحد في %nom%."
+    horaires_accueil: يتبع كل جهاز ساعات عمل المكان الذي يستضيفه، وهي معروضة مباشرة في الصفحة الرئيسية.
+    hors_1: "وفي بقية سويسرا الناطقة بالفرنسية، يوجد جهاز واحد في %nom%."
+    hors_n: "وفي بقية سويسرا الناطقة بالفرنسية، %n% في King Jouet: %lieux%."
+    hors_n_divers: "وفي بقية سويسرا الناطقة بالفرنسية، %n%: %lieux%."
+    annonce_1: "يبدأ جهاز جديد العمل في %date% في %nom%."
+    annonce_n: "%N% جديدة تبدأ العمل في %date% في King Jouet: %lieux%."
+    annonce_n_divers: "%N% جديدة تبدأ العمل في %date%: %lieux%."
+    romande_n: "خارج كانتون جنيف، تعمل %n%: %lieux%."
+    exp_service: "سويسرا الناطقة بالفرنسية: تعمل اليوم"
+    exp_avenir: "سويسرا الناطقة بالفرنسية: يبدأ العمل في %date%"
+    hors_court_1: جهاز واحد
+    hors_court_n: "%n%"
+page:
+  fr:
+    fil: Fil d'Ariane
+    fil_liste: Distributeurs
+    desc: "Boosters Pokémon en libre-service chez %nom%, %adresse%, %pres%. Espèces, TWINT, sans contact."
+    desc_live: "Boosters Pokémon en libre-service chez %nom%, %adresse%, %pres%. Stock en direct."
+    ou: "Chez %nom%, %adresse%."
+    ou2: Libre-service, espèces, TWINT ou sans contact, sans attente en caisse.
+    live_titre: Disponible en ce moment
+    live_charge: Connexion à la machine…
+    live_bientot: Cette machine est installée et approvisionnée. Son inventaire en direct arrive très prochainement. En attendant, la page Stock Live montre le réseau complet.
+    live_avenir: "Cette machine entre en service le %date%. Son inventaire en direct s'affichera ici dès qu'elle sera connectée."
+    live_tous: Voir le stock de toutes les machines →
+    live_etages: Voir les 6 étages de la machine, rail par rail →
+    live_maj: À jour à %h
+    live_vide: La machine est vide pour le moment. Le prochain réassort est prévu sous quelques jours.
+    live_vide_court: Stock épuisé
+    live_ko: Le stock en direct n'est pas joignable pour le moment. Réessayez dans quelques minutes.
+    live_moins: Réduire la liste
+    adresse_h: Adresse
+    pays: Suisse
+    itineraire: Itinéraire
+    acces_h: Accès
+    acces_txt: Accessible pendant les heures d'ouverture du magasin.
+    horaires_note: Horaires habituels du magasin. Ils peuvent changer les jours fériés.
+    horaires_lien: Horaires du magasin sur Google Maps
+    dedans_h: Ce qu'on y trouve
+    dedans_1a: "Des boosters à l'unité, des coffrets et des displays, tous issus de distributeurs officiels et scellés d'origine. Au-delà de Pokémon, cette machine tourne sur une partie des"
+    dedans_lien: licences que nous distribuons
+    dedans_1b: ", de Magic et One Piece à des séries plus rares."
+    dedans_2: Le réassort a lieu chaque semaine, et plus souvent encore à la sortie d'un set attendu.
+    autres_h: Les distributeurs les plus proches
+    autres_tous: Tous les emplacements →
+    faq_h: Questions fréquentes
+    faq_ou_q: "Où acheter des cartes Pokémon %ou% ?"
+    faq_ou_a: "Dans ce distributeur BoosterStop installé chez %nom%, %adresse%. Il fonctionne en libre-service pendant les heures d'ouverture du magasin."
+    faq_ou_avenir: "Mise en service le %date%."
+    faq_payer_q: Comment payer ?
+    faq_payer_a: En espèces, avec monnaie rendue en pièces et en billets, par TWINT, ou en sans contact par carte et smartphone. Le produit sort immédiatement.
+    faq_vrai_q: Les cartes sont-elles authentiques ?
+    faq_vrai_a: Oui. Tous les produits proviennent de distributeurs officiels, dans leur emballage d'origine scellé.
+    faq_stock_q: Le stock affiché est-il fiable ?
+    faq_stock_a: Il est lu directement dans la machine. Un produit peut malgré tout partir dans les minutes qui suivent votre consultation.
+    faq_stock_bientot_q: Peut-on voir le stock de cette machine en ligne ?
+    faq_stock_bientot_a: Bientôt. Son inventaire en direct s'affichera sur cette page et sur la page Stock Live dès que la machine sera connectée.
+    faq_panne_q: La machine n'a pas délivré mon produit, que faire ?
+    faq_panne_a: Appelez-nous au +41 22 886 01 58 ou écrivez-nous, en indiquant l'emplacement et l'heure. Nous remboursons ou remplaçons après vérification du journal de la machine.
+    ld_desc: "Distributeur automatique de cartes à collectionner en libre-service, chez %nom%, %adresse%."
+    temp_titre: Emplacement provisoire
+    dedans_lien_ge: licences que nous distribuons à Genève
+    # Variantes selon l'hôte (champ « hote » de la machine). Ce qui n'est pas
+    # écrit ici reprend le texte général ci-dessus.
+    hotes:
+      la-poste:
+        type_ld: PostOffice
+        ou: "Dans %nom%, %adresse%."
+        ou2: Libre-service, espèces, TWINT ou sans contact, sans attente au comptoir.
+        acces_txt: Accessible pendant les heures d'ouverture de l'agence.
+        desc: "Boosters Pokémon en libre-service dans %nom%, %adresse%. Espèces, TWINT ou sans contact."
+        desc_live: "Boosters Pokémon en libre-service dans %nom%, %adresse%. Stock en direct, espèces, TWINT ou sans contact."
+        faq_ou_a: "BoosterStop exploite %ge% distributeurs dans le canton de Genève, dont celui de %lieu%, %rue%. Ils fonctionnent en libre-service pendant les heures d'ouverture de l'agence qui les héberge."
+        ld_desc: "Distributeur automatique de cartes à collectionner en libre-service, dans %nom%, %adresse%."
+      king-jouet:
+        type_ld: ToyStore
+  en:
+    fil: Breadcrumb
+    fil_liste: Machines
+    desc: "Self-service Pokémon boosters at %nom%, %adresse%, %pres%. Cash, TWINT, contactless."
+    desc_live: "Self-service Pokémon boosters at %nom%, %adresse%, %pres%. Live stock."
+    ou: "Inside %nom%, %adresse%."
+    ou2: Self-service, cash, TWINT or contactless, no queue at the till.
+    live_titre: Available right now
+    live_charge: Connecting to the machine…
+    live_bientot: This machine is installed and stocked. Its live inventory is coming very soon. Meanwhile, the Live Stock page shows the whole network.
+    live_avenir: "This machine goes live on %date%. Its live inventory will appear here as soon as it is connected."
+    live_tous: See the stock of every machine →
+    live_etages: See all 6 floors of the machine, slot by slot →
+    live_maj: Updated at %h
+    live_vide: The machine is empty right now. The next restock is due within a few days.
+    live_vide_court: Sold out
+    live_ko: Live stock is unreachable right now. Please try again in a few minutes.
+    live_moins: Show less
+    adresse_h: Address
+    pays: Switzerland
+    itineraire: Directions
+    acces_h: Access
+    acces_txt: Accessible during the store's opening hours.
+    horaires_note: The store's usual hours. They may differ on public holidays.
+    horaires_lien: Store hours on Google Maps
+    dedans_h: What you'll find
+    dedans_1a: "Single boosters, boxes and displays, all sourced from official distributors and sealed. Beyond Pokémon, this machine runs part of the"
+    dedans_lien: licences we carry
+    dedans_1b: ", from Magic and One Piece to rarer series."
+    dedans_2: Restocking happens every week, and more often still when a much-awaited set drops.
+    autres_h: The nearest machines
+    autres_tous: All locations →
+    faq_h: Frequently asked questions
+    faq_ou_q: "Where can I buy Pokémon cards %ou%?"
+    faq_ou_a: "At this BoosterStop machine inside %nom%, %adresse%. It is self-service during the store's opening hours."
+    faq_ou_avenir: "It goes live on %date%."
+    faq_payer_q: How do I pay?
+    faq_payer_a: Cash, with change returned in both coins and notes, TWINT, or contactless card and smartphone payment. The product drops instantly.
+    faq_vrai_q: Are the cards genuine?
+    faq_vrai_a: Yes. Every product comes from official distributors, in its original sealed packaging.
+    faq_stock_q: Is the displayed stock reliable?
+    faq_stock_a: It is read straight from the machine. A product can still sell out in the minutes after you check.
+    faq_stock_bientot_q: Can I check this machine's stock online?
+    faq_stock_bientot_a: Soon. Its live inventory will appear on this page and on the Live Stock page as soon as the machine is connected.
+    faq_panne_q: The machine did not dispense my product. What now?
+    faq_panne_a: Call us on +41 22 886 01 58 or write to us, giving the location and the time. We refund or replace after checking the machine's log.
+    ld_desc: "Self-service trading card vending machine inside %nom%, %adresse%."
+    temp_titre: Temporary location
+    dedans_lien_ge: licences we distribute in Geneva
+    hotes:
+      la-poste:
+        type_ld: PostOffice
+        ou: "Inside %nom%, %adresse%."
+        ou2: Self-service, cash, TWINT or contactless, no queue at the counter.
+        acces_txt: Accessible during the branch's opening hours.
+        desc: "Self-service Pokémon boosters inside %nom%, %adresse%. Cash, TWINT or contactless."
+        desc_live: "Self-service Pokémon boosters inside %nom%, %adresse%. Live stock, cash, TWINT or contactless."
+        faq_ou_a: "BoosterStop runs %ge% vending machines across the canton of Geneva, including this one in %lieu%, %rue%. They are self-service during the opening hours of the branch hosting them."
+        ld_desc: "Self-service trading card vending machine inside %nom%, %adresse%."
+      king-jouet:
+        type_ld: ToyStore

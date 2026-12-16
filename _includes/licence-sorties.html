@@ -1,0 +1,33 @@
+{%- comment -%}
+  PAGES LICENCES, liste « Sorties récentes et à venir » : les sorties de la
+  licence dans _data/sorties.yml, les quatre dernières et toutes celles à venir.
+  Paramètre lic = clé de la licence, ou plusieurs séparées par des virgules.
+{%- endcomment -%}
+{%- assign ls_lang = page.lang | default: "en" -%}
+{%- assign ls_cles = include.lic | split: "," -%}
+{%- assign ls_auj = site.time | date: "%Y%m%d" | plus: 0 -%}
+{%- assign ls_tri = site.data.sorties.liste | sort: "date" -%}
+{%- comment -%} date de la 4e sortie passée la plus récente : rien d'antérieur n'est affiché {%- endcomment -%}
+{%- assign ls_inv = ls_tri | reverse -%}{%- assign ls_n = 0 -%}{%- assign ls_seuil = 0 -%}
+{%- for s in ls_inv -%}
+  {%- assign ls_d = s.date | date: "%Y%m%d" | plus: 0 -%}
+  {%- if ls_cles contains s.licence and ls_d < ls_auj and s.confirme != false -%}
+    {%- assign ls_n = ls_n | plus: 1 -%}
+    {%- if ls_n <= 4 -%}{%- assign ls_seuil = ls_d -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if ls_lang == "fr" -%}{%- assign ls_conf = "à confirmer" -%}{%- else -%}{%- assign ls_conf = "to be confirmed" -%}{%- endif %}
+  <ul class="lx-eds">
+{%- for s in ls_tri -%}
+  {%- assign ls_d = s.date | date: "%Y%m%d" | plus: 0 -%}
+  {%- assign ls_ok = false -%}
+  {%- if ls_cles contains s.licence -%}
+    {%- if ls_d >= ls_auj -%}{%- assign ls_ok = true -%}
+    {%- elsif ls_d >= ls_seuil and s.confirme != false -%}{%- assign ls_ok = true -%}{%- endif -%}
+  {%- endif -%}
+  {%- if ls_ok -%}
+    {%- assign ls_note = s.note[ls_lang] | default: s.note.en %}
+    <li><span class="lx-ed"><strong>{{ s.titre[ls_lang] | default: s.titre.en }}</strong></span><span class="lx-note">{% include sortie-date.html s=s %}{% if s.confirme == false %} ({{ ls_conf }}){% endif %}{% if ls_note and ls_note != "" %} · {{ ls_note }}{% endif %}</span></li>
+  {%- endif -%}
+{%- endfor %}
+  </ul>

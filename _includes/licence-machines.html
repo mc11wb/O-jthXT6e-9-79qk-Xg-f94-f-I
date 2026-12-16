@@ -1,0 +1,21 @@
+{%- comment -%}
+  PAGES LICENCES, bloc « Où la trouver » : la phrase sur le réseau et la liste
+  des machines suisses, écrites depuis _data/machines.yml. Une machine à venir
+  est listée avec sa date de mise en service. Une machine sans page propre
+  mène à sa vue Stock Live.
+{%- endcomment -%}
+{%- assign lm_t = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en -%}
+{%- capture lm_stock -%}{% include lien.html f="stock.html" %}{%- endcapture -%}
+{%- assign lm_garde = mx.id -%}
+  <p>{% include reseau-phrase.html p="ge" %} {{ lm_t.horaires_accueil }} {% include reseau-phrase.html p="hors" %} {% include reseau-phrase.html p="annonce" %}</p>
+  <ul class="lx-mach">
+  {%- for m in site.data.machines -%}
+    {%- if m.pays == "ch" -%}
+      {%- include machine.html id=m.id -%}
+      {%- assign lm_soon = false -%}
+      {%- if m.mise_en_service -%}{%- assign lm_d = m.mise_en_service | date: "%Y%m%d" | plus: 0 -%}{%- if lm_d > rs_auj -%}{%- assign lm_soon = true -%}{%- endif -%}{%- endif %}
+    <li><a href="{% if m.fichier %}{% include lien.html f=m.fichier %}{% else %}{{ lm_stock }}?machine={{ m.id }}{% endif %}">{{ mx_court }}</a><span>{{ mx_rue }}, {{ mx_cp }}{% if lm_soon %} · {% capture lm_date %}{% include date.html d=m.mise_en_service sans_annee=true %}{% endcapture %}{{ lm_t.des_le | replace: "%date%", lm_date }}{% endif %}</span></li>
+    {%- endif -%}
+  {%- endfor %}
+  </ul>
+{%- if lm_garde %}{% include machine.html id=lm_garde %}{% endif -%}

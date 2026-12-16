@@ -1,0 +1,24 @@
+{%- comment -%}
+  STOCK LIVE, ONGLET SUISSE : un onglet par machine de _data/machines.yml
+  (pays: ch), dans le même ordre que MACHINES (_includes/stock-ch-data.html).
+  La Poste : « Rive » / « La Poste · 1204 ». King Jouet : « King Jouet » /
+  « Lausanne · 1003 ». Une machine à venir ou pas encore connectée porte une
+  pastille en pointillé et une mention jaune, tenue à jour par le script.
+{%- endcomment -%}
+{%- assign so_ms = site.data.machines | where: "pays", "ch" -%}
+{%- assign so_t = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en -%}
+{%- assign so_garde = mx.id -%}
+{%- for m in so_ms %}
+      {%- include machine.html id=m.id -%}
+      {%- assign so_soon = false -%}
+      {%- if m.mise_en_service -%}{%- assign so_d = m.mise_en_service | date: "%Y%m%d" | plus: 0 -%}{%- if so_d > rs_auj -%}{%- assign so_soon = true -%}{%- endif -%}{%- endif -%}
+      {%- assign so_attente = false -%}
+      {%- if so_soon -%}{%- assign so_attente = true -%}{%- else -%}{%- unless m.worker -%}{%- assign so_attente = true -%}{%- endunless -%}{%- endif %}
+      <a class="machine-tab{% if forloop.first %} active{% endif %}{% if so_attente %} soon{% endif %}" href="?machine={{ m.id }}" onclick="event.preventDefault(); selectMachine({{ forloop.index0 }})">
+        <span class="mt-dot"></span>
+        <span class="mt-label"><span class="mt-name">{% if m.hote == "king-jouet" %}King Jouet{% else %}{% if mx_temp %}{{ mx_court }}{% else %}{{ m.onglet | default: mx_court }}{% endif %}{% endif %}</span><span class="mt-sub">{% if m.hote == "king-jouet" %}{{ mx_lieu }}{% else %}La Poste{% endif %} · {{ mx_cp }}</span>
+        {%- if so_soon %}{% capture so_date %}{% include date.html d=m.mise_en_service sans_annee=true %}{% endcapture %}<span class="mt-soon">{{ so_t.des_le | replace: "%date%", so_date }}</span>
+        {%- elsif so_attente %}<span class="mt-soon">{{ so_t.stock_bientot }}</span>{% endif %}</span>
+      </a>
+{%- endfor %}
+{%- if so_garde %}{% include machine.html id=so_garde %}{% endif %}

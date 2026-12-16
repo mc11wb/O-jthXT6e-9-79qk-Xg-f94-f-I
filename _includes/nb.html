@@ -1,0 +1,20 @@
+{%- comment -%}
+  NOMBRE DE MACHINES en toutes lettres dans la langue de la page : « sept »,
+  « seven », « zeven ». En arabe, le chiffre et le nom accordé : « 8 أجهزة ».
+  Paramètres : n = nombre ; maj=true pour une majuscule ; nu=true pour le
+  nombre seul en arabe (« 8 »).
+{%- endcomment -%}
+{%- assign nb_lang = page.lang | default: "en" -%}
+{%- assign nb_n = include.n | plus: 0 -%}
+{%- if nb_lang == "ar" -%}
+  {%- if include.nu -%}{{ nb_n }}
+  {%- elsif nb_n == 1 -%}جهاز واحد
+  {%- elsif nb_n == 2 -%}جهازان
+  {%- elsif nb_n < 11 -%}{{ nb_n }} أجهزة
+  {%- else -%}{{ nb_n }} جهازاً
+  {%- endif -%}
+{%- else -%}
+  {%- assign nb_mots = site.data.nombres[nb_lang].mots | default: site.data.nombres.en.mots -%}
+  {%- assign nb_m = nb_mots[nb_n] | default: nb_n -%}
+  {%- if include.maj -%}{{ nb_m | capitalize }}{%- else -%}{{ nb_m }}{%- endif -%}
+{%- endif -%}

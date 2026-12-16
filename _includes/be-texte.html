@@ -1,0 +1,14 @@
+{%- comment -%}
+  TEXTES BELGES : remplace dans un texte de _data/belgique.yml les marques
+    %n%       nombre de machines belges en service (« 5 »)
+    %m%, %N%  le même en toutes lettres (« cinq », « Cinq »)
+    %villes%  la liste des lieux (« Woluwe-Saint-Lambert, Gosselies, … et La Louvière »)
+  par les valeurs de _data/machines.yml. Paramètre t = le texte.
+{%- endcomment -%}
+{%- if page.lang == "nl" -%}{%- assign bx_k = "court_nl" -%}{%- elsif page.lang == "fr" -%}{%- assign bx_k = "court" -%}{%- else -%}{%- assign bx_k = "court_en" -%}{%- endif -%}
+{%- assign bx_noms = "" | split: "" -%}
+{%- for bx_m in rs_be -%}{%- assign bx_c = bx_m[bx_k] | default: bx_m.court -%}{%- assign bx_noms = bx_noms | push: bx_c -%}{%- endfor -%}
+{%- capture bx_villes -%}{%- include liste.html items=bx_noms -%}{%- endcapture -%}
+{%- capture bx_m1 -%}{%- include nb.html n=rs_be.size nu=true -%}{%- endcapture -%}
+{%- capture bx_N -%}{%- include nb.html n=rs_be.size maj=true nu=true -%}{%- endcapture -%}
+{{- include.t | replace: "%n%", rs_be.size | replace: "%m%", bx_m1 | replace: "%N%", bx_N | replace: "%villes%", bx_villes -}}

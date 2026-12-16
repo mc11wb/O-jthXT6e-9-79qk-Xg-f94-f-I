@@ -38,10 +38,11 @@ pays:
     nom: { en: Switzerland, fr: Suisse, nl: Zwitserland, ar: سويسرا }
     dans: { en: in Switzerland, fr: en Suisse, nl: in Zwitserland, ar: في سويسرا }
     reseau:
-      en: 8 machines in Geneva and Vaud
-      fr: 8 distributeurs à Genève et dans le canton de Vaud
-      nl: 8 automaten in Genève en Vaud
-      ar: 8 آلات في جنيف وفو
+      # %n% : nombre de machines en service, calculé depuis machines.yml (%nb% en arabe : nombre et nom accordé)
+      en: "%n% machines in Geneva and Suisse romande"
+      fr: "%n% distributeurs à Genève et en Suisse romande"
+      nl: "%n% automaten in Genève en Franstalig Zwitserland"
+      ar: "%nb% في جنيف وسويسرا الناطقة بالفرنسية"
     offre:
       en: "Get a <strong>%remise% welcome code</strong> by email, valid in our Swiss machines, plus early access to new drops and promos in Geneva."
       fr: "Recevez par email un <strong>code de bienvenue de %remise%</strong>, valable dans nos distributeurs suisses, plus les nouveautés et les promos à Genève en avant-première."
@@ -69,10 +70,10 @@ pays:
     nom: { en: Belgium, fr: Belgique, nl: België, ar: بلجيكا }
     dans: { en: in Belgium, fr: en Belgique, nl: in België, ar: في بلجيكا }
     reseau:
-      en: 5 machines in Carrefour stores
-      fr: 5 distributeurs dans des Carrefour
-      nl: 5 automaten in Carrefour-winkels
-      ar: 5 آلات في متاجر كارفور
+      en: "%n% machines in Carrefour stores"
+      fr: "%n% distributeurs dans des Carrefour"
+      nl: "%n% automaten in Carrefour-winkels"
+      ar: "%nb% في متاجر كارفور"
     offre:
       en: "Get a <strong>%remise% welcome code</strong> by email, valid in our Belgian machines, plus early access to new drops and promos at your Carrefour."
       fr: "Recevez par email un <strong>code de bienvenue de %remise%</strong>, valable dans nos distributeurs belges, plus les nouveautés et les promos de votre Carrefour en avant-première."
@@ -136,7 +137,7 @@ tcgs:
 textes:
   en:
     title: "BoosterStop newsletter: new drops and exclusive promos"
-    description: "Join the BoosterStop newsletter for your country: Switzerland or Belgium. Get a 10% welcome code valid in your country's machines, plus early access to new TCG drops and promos."
+    description: "Join the BoosterStop newsletter for your country, Switzerland or Belgium: a 10% welcome code for the machines, early access to new TCG drops and promos."
     og_title: "BoosterStop newsletter: 10% welcome code"
     og_description: "New TCG drops and exclusive promos, straight to your inbox. One newsletter per country, each with its own welcome code."
     eyebrow: "New drops · Exclusive promos"
@@ -181,7 +182,7 @@ textes:
     stock: 'Looking for live stock? Check real-time availability on the <a href="/stock.html">Live Stock</a> page.'
   fr:
     title: "Newsletter BoosterStop : nouveautés et promos exclusives"
-    description: "Rejoignez la newsletter BoosterStop de votre pays, Suisse ou Belgique : code de bienvenue -10% valable dans les distributeurs de votre pays, nouveautés TCG en avant-première et promos."
+    description: "La newsletter BoosterStop de votre pays, Suisse ou Belgique : code de bienvenue -10% dans les distributeurs, nouveautés TCG en avant-première et promos."
     og_title: "Newsletter BoosterStop : code de bienvenue -10%"
     og_description: "Les nouveautés TCG et des promos exclusives, directement dans votre boîte mail. Une newsletter par pays, chacune avec son code de bienvenue."
     eyebrow: "Nouveautés · Promos exclusives"
@@ -226,7 +227,7 @@ textes:
     stock: 'Vous cherchez le stock en temps réel ? Consultez la disponibilité sur la page <a href="/fr/stock.html">Stock Live</a>.'
   nl:
     title: "BoosterStop-nieuwsbrief: nieuwe releases en exclusieve promo's"
-    description: "Schrijf je in voor de BoosterStop-nieuwsbrief van jouw land, België of Zwitserland: een welkomstcode van 10% geldig in de automaten van jouw land, plus vroege toegang tot nieuwe TCG-releases en promo's."
+    description: "De BoosterStop-nieuwsbrief van jouw land, België of Zwitserland: een welkomstcode van 10% voor de automaten, vroege toegang tot nieuwe TCG-releases en promo's."
     og_title: "BoosterStop-nieuwsbrief: welkomstcode van 10%"
     og_description: "Nieuwe TCG-releases en exclusieve promo's, rechtstreeks in je mailbox. Eén nieuwsbrief per land, elk met een eigen welkomstcode."
     eyebrow: "Nieuwe releases · Exclusieve promo's"

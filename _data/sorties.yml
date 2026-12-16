@@ -1,0 +1,302 @@
+# CALENDRIER DES SORTIES : une entrée par sortie, lue par
+#   sorties-tcg-geneve.html (EN et FR), via _includes/sorties.html
+#   les pages licences, via _includes/licence-sorties.html et prochaine-sortie.html
+# Le site est republié chaque matin : une sortie passe toute seule de « À venir »
+# à « Sorties récentes » le lendemain de sa date. Rien à déplacer à la main.
+#
+# Champs d une entrée :
+#   date       AAAA-MM-JJ. Sans jour connu : le dernier jour de la période
+#   precision  mois | trimestre | annee quand le jour n est pas connu (sinon rien)
+#   confirme   false = « à confirmer » : affichée dans « À venir », jamais dans
+#              « Sorties récentes » (on n affirme pas une sortie non vérifiée) ;
+#              une fois la date passée, l entrée n est plus affichée du tout :
+#              la confirmer ou la repousser
+#   type       produit = deck, coffret : ignoré par « Quand sort le prochain set ? »
+#   licence    clé de la liste « licences » ci-dessous (page cartes-<clé>-geneve.html)
+#   titre, note  en fr et en en
+#
+# verifie : date de la dernière vérification des dates, affichée en haut de la page.
+verifie: 2026-12-16
+
+# Étiquette courte de chaque licence dans le calendrier
+licences:
+  cyberpunk: { fr: "Cyberpunk", en: "Cyberpunk" }
+  digimon: { fr: "Digimon", en: "Digimon" }
+  dragon-ball: { fr: "Dragon Ball", en: "Dragon Ball" }
+  f1: { fr: "F1", en: "F1" }
+  foot: { fr: "Foot", en: "Football" }
+  gundam: { fr: "Gundam", en: "Gundam" }
+  lorcana: { fr: "Lorcana", en: "Lorcana" }
+  magic: { fr: "Magic", en: "Magic" }
+  magic-marvel: { fr: "Magic × Marvel", en: "Magic × Marvel" }
+  magic-seigneur-des-anneaux: { fr: "Magic × Terre du Milieu", en: "Magic × Middle-earth" }
+  naruto: { fr: "Naruto", en: "Naruto" }
+  one-piece: { fr: "One Piece", en: "One Piece" }
+  pokemon: { fr: "Pokémon", en: "Pokémon" }
+  riftbound: { fr: "Riftbound", en: "Riftbound" }
+  star-wars-unlimited: { fr: "Star Wars", en: "Star Wars" }
+  union-arena: { fr: "Union Arena", en: "Union Arena" }
+  yu-gi-oh: { fr: "Yu-Gi-Oh!", en: "Yu-Gi-Oh!" }
+
+liste:
+  - date: 2026-03-13
+    licence: naruto
+    titre: { fr: "Naruto Mythos Set 1 : Konoha Shidō", en: "Naruto Mythos Set 1: Konoha Shidō" }
+    note: { fr: "Set fondateur, 152 cartes, 1re édition non réimprimée", en: "Founding set, 152 cards, 1st Edition never reprinted" }
+  - date: 2026-04-28
+    licence: yu-gi-oh
+    precision: mois
+    titre: { fr: "Rarity Collection V", en: "Rarity Collection V" }
+    note: { fr: "Tout foil, premières cartes extended-art du jeu", en: "All-foil, the game's first extended-art cards" }
+  - date: 2026-05-22
+    licence: pokemon
+    titre: { fr: "Méga-Évolution : Rising Chaos", en: "Mega Evolution: Rising Chaos" }
+    note: { fr: "Set principal Méga-Évolution", en: "Mega Evolution main set" }
+  - date: 2026-06-04
+    licence: yu-gi-oh
+    titre: { fr: "Battles of Legend : Glorious Gallery", en: "Battles of Legend: Glorious Gallery" }
+    note: { fr: "Extended-arts, variantes chibi et reprints premium", en: "Extended arts, chibi variants and premium reprints" }
+  - date: 2026-06-26
+    licence: naruto
+    titre: { fr: "Naruto Mythos Set 1, 2e édition", en: "Naruto Mythos Set 1, 2nd Edition" }
+    note: { fr: "Réimpression estampillée, deux cartes Gold au lieu d'une", en: "Stamped reprint, two Gold cards instead of one" }
+  - date: 2026-07-17
+    licence: pokemon
+    titre: { fr: "Méga-Évolution : Pitch Black Night", en: "Mega Evolution: Pitch Black Night" }
+    note: { fr: "Set principal Méga-Évolution", en: "Mega Evolution main set" }
+  - date: 2026-07-23
+    licence: f1
+    titre: { fr: "Topps Turbo Attax F1 2026", en: "Topps Turbo Attax F1 2026" }
+    note: { fr: "Premières cartes Turbo Chrome, Superfractors 1/1, carte The Winning Formula pour le record de Hamilton", en: "First Turbo Chrome cards, 1/1 Superfractors, The Winning Formula card for Hamilton's record" }
+  - date: 2026-07-24
+    licence: lorcana
+    titre: { fr: "Attack of the Vine!", en: "Attack of the Vine!" }
+    note: { fr: "Monstres & Cie entre dans Lorcana", en: "Monsters, Inc. joins Lorcana" }
+  - date: 2026-07-31
+    licence: riftbound
+    titre: { fr: "Vendetta", en: "Vendetta" }
+    note: { fr: "Quatrième set", en: "Fourth set" }
+  - date: 2026-08-14
+    licence: magic-seigneur-des-anneaux
+    titre: { fr: "Magic × The Hobbit", en: "Magic × The Hobbit" }
+    note: { fr: "Retour en Terre du Milieu, cartes transcrites en nain, Smaug en carte chase", en: "Back to Middle-earth, Dwarvish-transcribed cards, Smaug as the chase card" }
+  - date: 2026-09-04
+    licence: naruto
+    titre: { fr: "Naruto Mythos Set 2 : Shinobi Shiren", en: "Naruto Mythos Set 2: Shinobi Shiren" }
+    note: { fr: "1re édition, displays sortis en Europe et au Royaume-Uni", en: "1st Edition, displays out in Europe and the UK" }
+  - date: 2026-09-10
+    licence: foot
+    titre: { fr: "Topps Match Attax UEFA Club Competitions 2026/27", en: "Topps Match Attax UEFA Club Competitions 2026/27" }
+    note: { fr: "Vingtième anniversaire, cartes Mystical pleine illustration", en: "Twentieth anniversary, full-art Mystical cards" }
+  - date: 2026-09-16
+    licence: pokemon
+    titre: { fr: "30th Celebration", en: "30th Celebration" }
+    note: { fr: "Set des 30 ans, tout foil, un Pikachu dans chaque booster, première sortie mondiale simultanée", en: "30th-anniversary set, all-foil, a Pikachu in every pack, first worldwide simultaneous launch" }
+  - date: 2026-09-18
+    licence: union-arena
+    titre: { fr: "Union Arena - Attack on Titan Vol.2 et Re:ZERO", en: "Union Arena - Attack on Titan Vol.2 and Re:ZERO" }
+    note: { fr: "Deux boosters le même jour", en: "Two boosters the same day" }
+  - date: 2026-09-25
+    licence: gundam
+    titre: { fr: "Gundam Starter Decks ST11 à ST14", en: "Gundam Starter Decks ST11 to ST14" }
+    note: { fr: "Aquatic Assault, Raging Onslaught, Silent Barrage, Heavy Dominion", en: "Aquatic Assault, Raging Onslaught, Silent Barrage, Heavy Dominion" }
+  - date: 2026-10-01
+    licence: star-wars-unlimited
+    titre: { fr: "Star Wars: Unlimited - Homeworlds", en: "Star Wars: Unlimited - Homeworlds" }
+    note: { fr: "Huitième set", en: "Eighth set" }
+  - date: 2026-10-02
+    licence: digimon
+    titre: { fr: "Digimon Chivalrous XIII", en: "Digimon Chivalrous XIII" }
+    note: { fr: "Booster BT du cycle principal", en: "Main-cycle BT booster" }
+  - date: 2026-10-02
+    licence: magic
+    titre: { fr: "Reality Fracture", en: "Reality Fracture" }
+    note: { fr: "Set principal, clôt l'arc narratif en cours", en: "Main set, closes the current story arc" }
+  - date: 2026-10-09
+    licence: yu-gi-oh
+    titre: { fr: "Beyond the Brave", en: "Beyond the Brave" }
+    note: { fr: "Cartes fétiches de Joey Wheeler réimaginées", en: "Joey Wheeler's favourite cards reimagined" }
+  - date: 2026-10-16
+    licence: dragon-ball
+    titre: { fr: "Fusion World FB11 : Brightness of Hope", en: "Fusion World FB11: Brightness of Hope" }
+    note: { fr: "Alt-arts en collaboration avec Dragon Ball Legends", en: "Alt-arts in collaboration with Dragon Ball Legends" }
+  - date: 2026-10-23
+    licence: lorcana
+    titre: { fr: "Hyperia City", en: "Hyperia City" }
+    note: { fr: "Set 14, personnages de Coco, prérelease le 16 oct.", en: "Set 14, Coco characters, prerelease 16 Oct" }
+  - date: 2026-10-23
+    licence: riftbound
+    titre: { fr: "Radiance", en: "Radiance" }
+    note: { fr: "180 cartes dont 66 Showcase, Pre-Rift du 16 au 22 oct., nouvelle rareté Ultimate Rare", en: "180 cards including 66 Showcase, Pre-Rift 16 to 22 Oct, new Ultimate Rare rarity" }
+  - date: 2026-10-23
+    licence: union-arena
+    titre: { fr: "Union Arena : NIKKE Precious Booster", en: "Union Arena: NIKKE Precious Booster" }
+    note: { fr: "Goddess of Victory: NIKKE", en: "Goddess of Victory: NIKKE" }
+  - date: 2026-10-30
+    licence: gundam
+    titre: { fr: "Gundam GD06 Stardust Trails", en: "Gundam GD06 Stardust Trails" }
+    note: { fr: "Sixième set principal", en: "Sixth main set" }
+  - date: 2026-10-30
+    licence: one-piece
+    titre: { fr: "EB-05 Heroines Edition Vol.2", en: "EB-05 Heroines Edition Vol.2" }
+    note: { fr: "Extra booster", en: "Extra booster" }
+  - date: 2026-11-06
+    licence: pokemon
+    titre: { fr: "Méga-Évolution : Delta Reign", en: "Mega Evolution: Delta Reign" }
+    note: { fr: "Méga-Rayquaza ex, dernier set Méga-Évolution de 2026, prérelease du 24 oct. au 1er nov.", en: "Mega Rayquaza ex, final Mega Evolution set of 2026, prereleases 24 Oct to 1 Nov" }
+  - date: 2026-11-06
+    licence: cyberpunk
+    titre: { fr: "Cyberpunk TCG : Welcome to Night City", en: "Cyberpunk TCG: Welcome to Night City" }
+    note: { fr: "Set de lancement, édition Retail", en: "Launch set, Retail Edition" }
+  - date: 2026-11-13
+    licence: magic
+    titre: { fr: "Univers Infinis : Star Trek", en: "Universes Beyond: Star Trek" }
+    note: { fr: "Crossover, prérelease le 6 nov., quatre decks Commander", en: "Universes Beyond crossover, prereleases 6 Nov, four Commander decks" }
+  - date: 2026-11-13
+    licence: naruto
+    titre: { fr: "Naruto Mythos Set 3 : Akatsuki", en: "Naruto Mythos Set 3: Akatsuki" }
+    note: { fr: "Premier set Shippuden et première sortie mondiale simultanée du jeu, prérelease le 7 novembre", en: "First Shippuden set and the game's first simultaneous worldwide launch, prerelease 7 November" }
+  - date: 2026-11-13
+    licence: union-arena
+    titre: { fr: "Union Arena - Bleach Thousand-Year Blood War Vol.3", en: "Union Arena - Bleach Thousand-Year Blood War Vol.3" }
+    note: { fr: "Troisième booster Bleach TYBW", en: "Third Bleach TYBW booster" }
+  - date: 2026-11-13
+    licence: yu-gi-oh
+    titre: { fr: "Magnificent Maestros", en: "Magnificent Maestros" }
+    note: { fr: "Booster principal", en: "Core booster" }
+  - date: 2026-11-20
+    licence: one-piece
+    titre: { fr: "OP-18 The Dominance of God", en: "OP-18 The Dominance of God" }
+    note: { fr: "Water Seven et les Chevaliers divins, Secret Rares illustrées par Yoshitaka Amano, premier Leader Franky", en: "Water Seven and the Holy Knights, Secret Rares illustrated by Yoshitaka Amano, first Franky Leader" }
+  - date: 2026-12-04
+    licence: yu-gi-oh
+    titre: { fr: "Glorious Victors", en: "Glorious Victors" }
+    note: { fr: "Booster principal", en: "Core booster" }
+  - date: 2026-12-11
+    licence: digimon
+    titre: { fr: "Digimon BT-27 Ignition of X", en: "Digimon BT-27 Ignition of X" }
+    note: { fr: "Booster BT du cycle principal", en: "Main-line BT booster" }
+  - date: 2026-12-11
+    licence: union-arena
+    titre: { fr: "Union Arena : My Hero Academia Special Booster", en: "Union Arena: My Hero Academia Special Booster" }
+    note: { fr: "Illustrations des dix ans de l'anime", en: "Tenth-anniversary anime artwork" }
+  - date: 2026-12-18
+    licence: dragon-ball
+    titre: { fr: "Fusion World FB12 : Reach the God", en: "Fusion World FB12: Reach the God" }
+    note: { fr: "Cinq nouveaux Leaders, quinze Super Rares", en: "Five new Leaders, fifteen Super Rares" }
+  - date: 2026-12-18
+    licence: one-piece
+    type: produit
+    titre: { fr: "Starter Decks ST-37 et ST-38", en: "Starter Decks ST-37 and ST-38" }
+    note: { fr: "Deux nouveaux decks de démarrage", en: "Two new starter decks" }
+  - date: 2027-01-15
+    licence: dragon-ball
+    titre: { fr: "Story Booster 02", en: "Story Booster 02" }
+    note: { fr: "Goku contre Freezer", en: "Goku versus Frieza" }
+  - date: 2027-01-22
+    licence: digimon
+    titre: { fr: "Digimon EX-14 Malevolent VII", en: "Digimon EX-14 Malevolent VII" }
+    note: { fr: "Booster EX hors cycle principal", en: "EX booster outside the main line" }
+  - date: 2027-01-22
+    licence: dragon-ball
+    type: produit
+    titre: { fr: "Fusion World : Starter Decks FS13 et FS14", en: "Fusion World: Starter Decks FS13 and FS14" }
+    note: { fr: "The Saiyan Raised on Earth et The Prince of Saiyan", en: "The Saiyan Raised on Earth and The Prince of Saiyan" }
+  - date: 2027-01-22
+    licence: union-arena
+    titre: { fr: "Union Arena : Gurren Lagann", en: "Union Arena: Gurren Lagann" }
+    note: { fr: "Booster UE26BT, prérelease dès le 15 janv.", en: "UE26BT booster, prerelease from 15 Jan." }
+  - date: 2027-01-28
+    licence: yu-gi-oh
+    titre: { fr: "Immortal Phoenix", en: "Immortal Phoenix" }
+    note: { fr: "Les monstres de Marik réimaginés, date européenne", en: "Marik’s monsters reimagined, European date" }
+  - date: 2027-01-29
+    licence: gundam
+    titre: { fr: "Gundam GD07 Blazing Fist", en: "Gundam GD07 Blazing Fist" }
+    note: { fr: "Septième set principal", en: "Seventh main set" }
+  - date: 2027-01-29
+    licence: one-piece
+    titre: { fr: "EB-06 East Blue", en: "EB-06 East Blue" }
+    note: { fr: "Extra booster", en: "Extra booster" }
+  - date: 2027-01-29
+    licence: pokemon
+    type: produit
+    titre: { fr: "Pokémon Day 2027 Collection", en: "Pokémon Day 2027 Collection" }
+    note: { fr: "Coffret avec un Pikachu promo estampillé, avant le Pokémon Day du 27 février", en: "Box with a stamped Pikachu promo, ahead of Pokémon Day on 27 February" }
+  - date: 2027-01-29
+    licence: riftbound
+    titre: { fr: "Legacy", en: "Legacy" }
+    note: { fr: "Premier set pensé pour le draft, quatre Champion Decks, Pre-Rift du 22 au 28 janv.", en: "First draft-focused set, four Champion Decks, Pre-Rift 22 to 28 Jan." }
+  - date: 2027-02-05
+    licence: magic
+    titre: { fr: "Nauctis : The Sunken Realm", en: "Nauctis: The Sunken Realm" }
+    note: { fr: "Premier set principal de 2027, plan sous-marin", en: "First main set of 2027, undersea plane" }
+  - date: 2027-02-06
+    licence: pokemon
+    titre: { fr: "Méga-Évolution : Flowing Fists", en: "Mega Evolution: Flowing Fists" }
+    note: { fr: "Méga-Lucario Z ex, plus de 110 cartes, première sortie un samedi, prérelease dès le 23 janv.", en: "Mega Lucario Z ex, over 110 cards, first Saturday release, prerelease from 23 Jan." }
+  - date: 2027-02-12
+    licence: lorcana
+    titre: { fr: "Into the Inkdark", en: "Into the Inkdark" }
+    note: { fr: "Set 15, les méchants Disney à l'honneur, premiers Collector Boosters, prérelease le 5 fév.", en: "Set 15, Disney villains take centre stage, first Collector Boosters, prerelease on 5 Feb." }
+  - date: 2027-02-12
+    licence: union-arena
+    titre: { fr: "Union Arena - Umamusume: Pretty Derby", en: "Union Arena - Umamusume: Pretty Derby" }
+    note: { fr: "Starter deck le 5 février, booster le 12", en: "Starter deck 5 February, booster 12 February" }
+  - date: 2027-02-19
+    licence: riftbound
+    type: produit
+    titre: { fr: "Proving Grounds, 2e édition", en: "Proving Grounds, 2nd Edition" }
+    note: { fr: "Coffret pour quatre joueurs", en: "Four-player box" }
+  - date: 2027-02-26
+    licence: gundam
+    titre: { fr: "Gundam EB02 Cosmic Crisis", en: "Gundam EB02 Cosmic Crisis" }
+    note: { fr: "Extra booster", en: "Extra booster" }
+  - date: 2027-03-05
+    licence: one-piece
+    titre: { fr: "OP-19 Come In, World", en: "OP-19 Come In, World" }
+    note: { fr: "Arc Egghead, prérelease dès le 26 fév.", en: "Egghead arc, prerelease from 26 Feb." }
+  - date: 2027-03-18
+    licence: yu-gi-oh
+    titre: { fr: "Maze of Machines", en: "Maze of Machines" }
+    note: { fr: "Machines TÉNÈBRES, renforts Cubic, Marincess et Ghostrick, date européenne", en: "DARK Machines, new Cubic, Marincess and Ghostrick cards, European date" }
+  - date: 2027-03-28
+    licence: naruto
+    precision: mois
+    confirme: false
+    titre: { fr: "Premier Championnat d'Europe Naruto Mythos", en: "First Naruto Mythos European Championship" }
+    note: { fr: "Annoncé pour mars 2027 dans la roadmap Cicaboom", en: "Announced for March 2027 in Cicaboom's roadmap" }
+  - date: 2027-04-09
+    licence: magic-marvel
+    titre: { fr: "Marvel : Darkhold Destiny", en: "Marvel: Darkhold Destiny" }
+    note: { fr: "Univers Infinis, prérelease du 2 au 8 avril", en: "Universes Beyond, prerelease 2 to 8 April" }
+  - date: 2027-04-16
+    licence: gundam
+    type: produit
+    titre: { fr: "Gundam ST15 Unicorn Awakening", en: "Gundam ST15 Unicorn Awakening" }
+    note: { fr: "Starter deck", en: "Starter deck" }
+  - date: 2027-04-23
+    licence: one-piece
+    titre: { fr: "PEB-01 The Drawing of Your Dreams", en: "PEB-01 The Drawing of Your Dreams" }
+  - date: 2027-04-30
+    licence: riftbound
+    titre: { fr: "The Reckoning", en: "The Reckoning" }
+    note: { fr: "264 cartes dont 67 Showcase, Pre-Rift du 23 au 29 avril", en: "264 cards including 67 Showcase, Pre-Rift 23 to 29 April" }
+  - date: 2027-06-04
+    licence: magic
+    titre: { fr: "Kamigawa : Titanbreach", en: "Kamigawa: Titanbreach" }
+    note: { fr: "Retour sur le plan de Kamigawa", en: "A return to the plane of Kamigawa" }
+  - date: 2027-06-30
+    licence: lorcana
+    precision: trimestre
+    confirme: false
+    titre: { fr: "Cosmic Quest", en: "Cosmic Quest" }
+    note: { fr: "Set 16, l'exploration spatiale de Lorcana, annoncé pour le 2e trimestre", en: "Set 16, Lorcana heads into space, announced for the second quarter" }
+  - date: 2027-07-30
+    licence: dragon-ball
+    titre: { fr: "Fusion World FB14", en: "Fusion World FB14" }
+    note: { fr: "Thème « Another World »", en: "“Another World” theme" }
+  - date: 2027-10-01
+    licence: magic
+    titre: { fr: "Zhalfir", en: "Zhalfir" }
+    note: { fr: "Set principal, plan inspiré du folklore africain", en: "Main set, a plane inspired by African folklore" }

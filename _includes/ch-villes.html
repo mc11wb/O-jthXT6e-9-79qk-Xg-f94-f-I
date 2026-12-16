@@ -1,0 +1,18 @@
+{%- comment -%}
+  SÉLECTEUR DE CANTON posé sur la carte suisse (accueil et Stock Live) : un
+  bouton par canton où le réseau a une machine, dans l'ordre de
+  _data/cantons.yml. Le compteur de chaque bouton est rempli par le script.
+  Paramètre : fn = fonction appelée au clic (setCity ou setStockCity).
+{%- endcomment -%}
+{%- assign cv_t = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en -%}
+{%- assign cv_lang = page.lang | default: "en" -%}
+{%- assign cv_premier = true -%}
+<div class="map-cities" role="group" aria-label="{{ cv_t.ville_aria }}">
+  {%- for cv_c in site.data.cantons -%}
+    {%- assign cv_ms = site.data.machines | where: "pays", "ch" | where: "canton", cv_c.id -%}
+    {%- if cv_ms.size > 0 -%}
+      <button type="button" class="map-city{% if cv_premier %} active{% endif %}" data-zone="{{ cv_c.id }}" aria-pressed="{% if cv_premier %}true{% else %}false{% endif %}" onclick="{{ include.fn }}('{{ cv_c.id }}')">{{ cv_c.nom[cv_lang] | default: cv_c.nom.en }}<span class="map-city-n" data-zone-count="{{ cv_c.id }}"></span></button>
+      {%- assign cv_premier = false -%}
+    {%- endif -%}
+  {%- endfor -%}
+</div>

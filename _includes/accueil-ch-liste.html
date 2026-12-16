@@ -1,0 +1,32 @@
+{%- comment -%}
+  ACCUEIL, ONGLET SUISSE : la liste des machines sous la carte, depuis
+  _data/machines.yml (pays: ch). Même ordre que GENEVA_LOCATIONS
+  (_includes/accueil-ch-script.html) : le clic sur une ligne ouvre la bulle du
+  point correspondant. Une machine « à venir » porte une pastille jaune et sa
+  date de mise en service ; le lien « Voir le stock » la remplace le jour venu
+  (_includes/ch-ouverture.html).
+{%- endcomment -%}
+{%- assign al_ms = site.data.machines | where: "pays", "ch" -%}
+{%- assign al_t = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en -%}
+{%- capture al_stock -%}{% include lien.html f="stock.html" %}{%- endcapture -%}
+{%- assign al_garde = mx.id -%}
+{%- for m in al_ms %}
+        {%- include machine.html id=m.id -%}
+        {%- assign al_soon = false -%}
+        {%- if m.mise_en_service -%}{%- assign al_d = m.mise_en_service | date: "%Y%m%d" | plus: 0 -%}{%- if al_d > rs_auj -%}{%- assign al_soon = true -%}{%- endif -%}{%- endif %}
+        <div class="map-location-item" style="cursor:pointer;" onclick="openPopupByIndex({{ forloop.index0 }})" data-zone="{{ m.canton }}">
+          <div class="map-location-dot {% if al_soon %}soon-dot{% else %}live{% endif %}" data-loc="{{ forloop.index0 }}" data-ch="{{ m.id }}"></div>
+          <div>
+            <div class="map-location-name">{% if m.fichier %}<a href="{% include lien.html f=m.fichier %}">{{ mx_nom }}</a>{% else %}{{ mx_nom }}{% endif %}</div>
+            <div class="map-location-addr">{{ mx_adresse }}{% if mx_temp %}<br><span style="color:var(--yellow)">{{ mx_bref }}</span>{% endif %}</div>
+            {%- if m.mise_en_service %}
+            {%- capture al_date -%}{% include date.html d=m.mise_en_service %}{%- endcapture %}
+            <span class="map-stock-link soon" data-ch-soon="{{ m.id }}"{% unless al_soon %} hidden{% endunless %}>{{ al_t.mise_en_service | replace: "%date%", al_date }}</span>
+            <a href="{{ al_stock }}?machine={{ m.id }}" class="map-stock-link" data-ch-live="{{ m.id }}"{% if al_soon %} hidden{% endif %}>📦 {{ al_t.voir_stock }}</a>
+            {%- else %}
+            <a href="{{ al_stock }}?machine={{ m.id }}" class="map-stock-link">📦 {{ al_t.voir_stock }}</a>
+            {%- endif %}
+          </div>
+        </div>
+{%- endfor %}
+{%- if al_garde %}{% include machine.html id=al_garde %}{% endif %}

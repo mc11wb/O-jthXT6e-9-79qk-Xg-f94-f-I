@@ -15,7 +15,7 @@
   var BE = [
     {%- for m in hb_ms %}
     {%- capture hb_page -%}{% include lien.html f=m.fichier %}{%- endcapture %}
-    { id: {{ m.id | jsonify }}, name: {{ m.nom | jsonify }}, addr: {{ m[hb_ka] | default: m.adresse | jsonify }}, worker: {% if m.worker %}{{ m.worker }}{% else %}null{% endif %}, page: {{ hb_page | strip | jsonify }}, lat: {{ m.lat }}, lng: {{ m.lng }} }{% unless forloop.last %},{% endunless %}
+    { id: {{ m.id | jsonify }}, name: {{ m.nom | jsonify }}, addr: {{ m[hb_ka] | default: m.adresse | jsonify }}, worker: {% if m.worker %}{{ m.worker }}{% else %}null{% endif %}, page: {{ hb_page | strip | jsonify }}, lat: {{ m.lat }}, lng: {{ m.lng }}, hours: {% if m.ouverture %}{% capture hb_h %}{% include horaires.html o=m.ouverture style="carte" %}{% endcapture %}{{ hb_h | jsonify }}{% else %}""{% endif %} }{% unless forloop.last %},{% endunless %}
     {%- endfor %}
   ];
   var T = {
@@ -178,6 +178,7 @@
     var m = BE[i];
     document.getElementById('beName').textContent = m.name;
     document.getElementById('beAddr').textContent = m.addr;
+    var bh = document.getElementById('beHours'); if (bh) bh.textContent = m.hours || '';
     document.getElementById('bePage').href = m.page;
     document.getElementById('beDir').href = 'https://www.google.com/maps/dir/?api=1&destination=' + m.lat + ',' + m.lng;
     render();

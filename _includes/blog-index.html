@@ -11,7 +11,8 @@
 <head>
 {% include head.html %}
 <link rel="stylesheet" href="/assets/blog.css?v={{ site.time | date: '%s' }}">
-<title>{{ page.title }} | BoosterStop</title>
+{%- capture bi_titre -%}{{ page.title }} | BoosterStop{%- endcapture %}
+<title>{% include titre.html t=bi_titre %}</title>
 <meta name="description" content="{{ page.description | escape }}">
 <link rel="canonical" href="{{ site_root }}{{ base }}blog.html">
 <link rel="alternate" hreflang="en" href="{{ site_root }}/blog.html">

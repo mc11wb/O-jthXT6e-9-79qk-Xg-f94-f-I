@@ -55,7 +55,8 @@
 <head>
 {% include head.html %}
 <link rel="stylesheet" href="/assets/blog.css?v={{ site.time | date: '%s' }}">
-<title>{{ page.seo_title | default: page.title }} | BoosterStop</title>
+{%- capture p_titre_complet -%}{{ page.seo_title | default: page.title }} | BoosterStop{%- endcapture %}
+<title>{% include titre.html t=p_titre_complet %}</title>
 <meta name="description" content="{{ page.description | strip_html | strip | escape }}">
 <link rel="canonical" href="{{ abs_url }}">
 {%- if twin %}

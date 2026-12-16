@@ -1,0 +1,17 @@
+{%- comment -%}
+  DATE D'UNE SORTIE (_data/sorties.yml) dans la langue de la page, selon sa
+  précision : « 6 février 2027 », « mars 2027 », « 2e trimestre 2027 », « 2027 ».
+  Paramètre : s = l'entrée.
+{%- endcomment -%}
+{%- assign sd_lang = page.lang | default: "en" -%}
+{%- assign sd_nb = site.data.nombres[sd_lang] | default: site.data.nombres.en -%}
+{%- assign sd_a = include.s.date | date: "%Y" -%}
+{%- assign sd_m = include.s.date | date: "%-m" | plus: 0 -%}
+{%- if include.s.precision == "annee" -%}{{ sd_a }}
+{%- elsif include.s.precision == "trimestre" -%}
+  {%- assign sd_q = sd_m | plus: 2 | divided_by: 3 -%}
+  {%- if sd_lang == "fr" -%}{{ sd_q }}{% if sd_q == 1 %}er{% else %}e{% endif %} trimestre {{ sd_a }}{%- else -%}Q{{ sd_q }} {{ sd_a }}{%- endif -%}
+{%- elsif include.s.precision == "mois" -%}
+  {%- assign sd_i = sd_m | minus: 1 -%}{{ sd_nb.mois[sd_i] }} {{ sd_a }}
+{%- else -%}{%- include date.html d=include.s.date -%}
+{%- endif -%}

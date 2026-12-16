@@ -1,0 +1,57 @@
+/* Page Accueillir une machine */
+body{margin:0;background:var(--black);color:var(--white);
+  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+.b2-wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.b2-head{padding:130px 0 40px;border-bottom:1px solid var(--gray-mid)}
+.b2-crumbs{font-size:13px;color:var(--text-muted);margin-bottom:20px}
+.b2-crumbs a{color:var(--text-muted);text-decoration:none}
+.b2-crumbs a:hover{color:var(--white)}
+.b2-head h1{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:1px;
+  line-height:1.02;font-size:clamp(36px,6vw,60px);margin:0 0 16px}
+.b2-lead{color:var(--text-muted);font-size:17px;max-width:56ch;line-height:1.65;margin:0}
+.b2-ref{background:var(--gray);border-left:3px solid var(--yellow);padding:22px;
+  border-radius:var(--radius);margin:36px 0}
+.b2-ref p{margin:0;color:#cfcce0;max-width:60ch;line-height:1.7}
+.b2-ref strong{color:var(--white)}
+.b2-ref + .b2-ref{margin-top:-20px}
+.b2-ref-loin{border-left-color:var(--gray-mid)}
+.b2-sec{padding:40px 0;border-top:1px solid var(--gray-mid)}
+.b2-sec h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:1px;
+  font-size:clamp(26px,4vw,36px);margin:0 0 18px}
+.b2-sec p{max-width:62ch;line-height:1.7;color:#cfcce0}
+.b2-cols{display:grid;gap:24px;grid-template-columns:1fr;margin-top:8px}
+@media(min-width:700px){.b2-cols{grid-template-columns:1fr 1fr}}
+.b2-col{border:1px solid var(--gray-mid);border-radius:var(--radius);padding:22px}
+.b2-col h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:21px;
+  letter-spacing:.6px;margin:0 0 12px}
+.b2-col.nous h3{color:var(--yellow)}
+.b2-col.vous h3{color:var(--red)}
+.b2-col ul{list-style:none;margin:0;padding:0}
+.b2-col li{padding:8px 0 8px 20px;position:relative;color:#cfcce0;font-size:15px;line-height:1.6}
+.b2-col li::before{content:'—';position:absolute;left:0;color:var(--gray-mid)}
+.b2-lieux{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.b2-lieux li{border:1px solid var(--gray-mid);border-radius:var(--radius);
+  padding:13px 16px;font-size:15px;color:#cfcce0}
+.b2-faq dt{font-weight:600;margin-top:24px}
+.b2-faq dd{margin:6px 0 0;color:#cfcce0;max-width:62ch;line-height:1.7}
+.b2-form{background:var(--gray);border-radius:var(--radius);padding:26px;margin-top:8px}
+.b2-form label{display:block;font-size:14px;color:var(--text-muted);margin:14px 0 6px}
+.b2-form input,.b2-form select,.b2-form textarea{width:100%;box-sizing:border-box;
+  background:var(--black);border:1px solid var(--gray-mid);border-radius:var(--radius);
+  color:var(--white);font-family:inherit;font-size:15px;padding:11px 13px}
+.b2-form input:focus,.b2-form select:focus,.b2-form textarea:focus{outline:0;border-color:var(--yellow)}
+.b2-form textarea{min-height:92px;resize:vertical}
+.b2-form button{margin-top:20px;background:var(--red);color:#fff;border:0;
+  font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.8px;
+  padding:12px 28px;border-radius:var(--radius);cursor:pointer}
+.b2-form button:hover{background:#ff2b4e}
+.b2-ok{display:none;color:#31D07A;font-size:15px;margin-top:14px}
+.b2-contact{margin-top:26px;font-size:15px;color:var(--text-muted)}
+.b2-contact a{color:var(--yellow);text-decoration:none}
+.b2-contact a:hover{text-decoration:underline}
+.b2-lieux li:has(a){padding:0}
+.b2-lieux li a{display:block;padding:13px 16px;color:var(--white);text-decoration:none}
+.b2-lieux li a::after{content:' →';color:var(--yellow)}
+.b2-lieux li:has(a):hover{border-color:var(--red)}

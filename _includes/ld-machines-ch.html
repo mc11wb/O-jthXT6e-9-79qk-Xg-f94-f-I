@@ -1,0 +1,26 @@
+{%- comment -%}
+  JSON-LD : la liste des machines suisses (ItemList), depuis _data/machines.yml.
+  Une machine sans page propre pointe vers sa vue Stock Live.
+  Paramètres : nom = nom de la liste ; id = ancre de l'@id (facultatif).
+  À placer après nav.html (il utilise lien.html).
+{%- endcomment -%}
+{%- assign lm_ms = site.data.machines | where: "pays", "ch" -%}
+{%- capture lm_stock -%}{% include lien.html f="stock.html" %}{%- endcapture -%}
+    {
+      "@type": "ItemList",
+      {%- if include.id %}
+      "@id": "{{ site.url }}{{ page.url | remove: "index.html" }}#{{ include.id }}",
+      {%- endif %}
+      "name": {{ include.nom | jsonify }},
+      "numberOfItems": {{ lm_ms.size }},
+      "itemListElement": [
+        {%- for m in lm_ms %}
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.index }},
+          "name": {{ "BoosterStop " | append: m.nom | jsonify }},
+          "item": "{{ site.url }}{% if m.fichier %}{% include lien.html f=m.fichier %}{% else %}{{ lm_stock }}?machine={{ m.id }}{% endif %}"
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }

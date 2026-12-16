@@ -1,0 +1,359 @@
+{%- comment -%}
+  PAGE D'UNE MACHINE SUISSE (FR et EN), générée depuis _data/machines.yml.
+  Une page = un fichier qui ne contient que son front matter :
+    layout: machine-ch / lang: fr / page: distributeur-lausanne / machine: king-jouet-lausanne
+  Textes communs : _data/suisse.yml (« page », avec ses variantes par hôte
+  dans « hotes » : filiale La Poste ou magasin King Jouet). Textes propres au
+  lieu (titre, h1, intro, pres, faq_ou, atout, lieu_long) : _data/machines.yml.
+  Pendant un déplacement temporaire (bloc « temporaire » de la machine), la page
+  affiche l'adresse provisoire et un bandeau jaune.
+  Avant « mise_en_service », la page annonce la date ; ensuite elle affiche
+  « Stock live bientôt » tant que « worker » est vide, puis le stock en direct.
+{%- endcomment -%}
+{%- include reseau.html -%}
+{%- include machine.html id=page.machine -%}
+{%- comment -%} Valeurs de la machine recopiées tout de suite : le pied de page et la
+  liste des machines proches rappellent machine.html et écrasent les mx_… {%- endcomment -%}
+{%- assign sm = mx -%}
+{%- assign s_mnom = mx_nom -%}{%- assign s_lieu = mx_lieu -%}{%- assign s_adresse = mx_adresse -%}
+{%- assign s_rue = mx_rue -%}{%- assign s_cp = mx_cp -%}{%- assign s_ville = mx_ville -%}
+{%- assign s_lat = mx_lat -%}{%- assign s_lng = mx_lng -%}{%- assign s_ouv = mx_ouv -%}
+{%- assign st = site.data.suisse.page[page.lang] | default: site.data.suisse.page.en -%}
+{%- assign sc = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en -%}
+{%- assign sj = site.data.jours[page.lang] | default: site.data.jours.en -%}
+{%- assign lang_info = site.data.langues | where: "code", page.lang | first -%}
+{%- assign sh = st.hotes[sm.hote] -%}
+{%- assign s_temp = mx_temp -%}{%- assign s_note = mx_note -%}
+{%- assign s_fil = sm.lieu_long | default: s_lieu -%}
+{%- assign s_atout = sm.atout[page.lang] | default: sm.atout.en -%}
+{%- assign s_nom = sm.enseigne | default: s_mnom -%}
+{%- if s_temp -%}{%- assign s_nom = s_mnom -%}{%- endif -%}
+{%- assign s_titre = sm.titre[page.lang] | default: sm.titre.en -%}
+{%- assign s_h1 = sm.h1[page.lang] | default: sm.h1.en -%}
+{%- assign s_intro = sm.intro[page.lang] | default: sm.intro.en -%}
+{%- assign s_pres = sm.pres[page.lang] | default: sm.pres.en -%}
+{%- assign s_soon = false -%}
+{%- if sm.mise_en_service -%}
+  {%- assign s_d = sm.mise_en_service | date: "%Y%m%d" | plus: 0 -%}
+  {%- if s_d > rs_auj -%}{%- assign s_soon = true -%}{%- endif -%}
+  {%- capture s_date -%}{% include date.html d=sm.mise_en_service %}{%- endcapture -%}
+{%- endif -%}
+{%- assign s_live = false -%}
+{%- if sm.worker and s_soon == false -%}{%- assign s_live = true -%}{%- endif -%}
+{%- if s_live -%}{%- assign s_desc_t = sh.desc_live | default: st.desc_live -%}{%- else -%}{%- assign s_desc_t = sh.desc | default: st.desc -%}{%- endif -%}
+{%- assign s_desc = s_desc_t | replace: "%nom%", s_nom | replace: "%adresse%", s_adresse | replace: "%pres%", s_pres -%}
+{%- assign s_ou_t = sh.ou | default: st.ou -%}
+{%- assign s_ou = s_ou_t | replace: "%nom%", s_nom | replace: "%adresse%", s_adresse -%}
+{%- assign s_ou2 = sh.ou2 | default: st.ou2 -%}
+{%- assign s_acces = sh.acces_txt | default: st.acces_txt -%}
+{%- assign s_faq_t = sm.faq_ou_a[page.lang] | default: sm.faq_ou_a.en | default: sh.faq_ou_a | default: st.faq_ou_a -%}
+{%- capture s_faq_ou_a -%}{{ s_faq_t | replace: "%nom%", s_nom | replace: "%adresse%", s_adresse | replace: "%ge%", rs_m_ge | replace: "%lieu%", s_fil | replace: "%rue%", sm.rue }}{% if s_temp %} {{ s_note }}{% endif %}{% if s_soon %} {{ st.faq_ou_avenir | replace: "%date%", s_date }}{% endif %}{%- endcapture -%}
+{%- assign s_ld_desc_t = sh.ld_desc | default: st.ld_desc -%}
+{%- assign s_canton_d = site.data.cantons | where: "id", sm.canton | first -%}
+{%- assign s_feries = s_canton_d.feries_txt[page.lang] | default: s_canton_d.feries_txt.en -%}
+{%- comment -%} fermée les jours fériés du canton : toute filiale La Poste, ou « ferie: ferme » dans machines.yml {%- endcomment -%}
+{%- assign s_ferie_ferme = false -%}
+{%- if sm.hote == "la-poste" or sm.ferie == "ferme" -%}{%- assign s_ferie_ferme = true -%}{%- endif -%}
+{%- assign s_ou_faq = sm.faq_ou[page.lang] | default: sm.faq_ou.en | default: s_pres -%}
+{%- assign s_faq_ou_q = st.faq_ou_q | replace: "%ou%", s_ou_faq -%}
+{%- if s_live -%}{%- assign s_faq_stock_q = st.faq_stock_q -%}{%- assign s_faq_stock_a = st.faq_stock_a -%}
+{%- else -%}{%- assign s_faq_stock_q = st.faq_stock_bientot_q -%}{%- assign s_faq_stock_a = st.faq_stock_bientot_a -%}{%- endif -%}
+{%- assign s_og_titre = s_titre | remove: " | BoosterStop" -%}
+{%- assign s_canton = sm.canton | upcase -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+{% include head.html %}
+<title>{% include titre.html t=s_titre %}</title>
+<meta name="description" content="{{ s_desc }}">
+{% include hreflang.html %}
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BoosterStop">
+<meta property="og:title" content="{{ s_og_titre }}">
+<meta property="og:description" content="{{ s_desc }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:locale" content="{{ page.lang }}_CH">
+<meta property="og:image" content="{{ site.url }}/front%20transparent.png">
+<meta name="geo.region" content="CH-{{ s_canton }}">
+<meta name="geo.placename" content="{{ sm.lieu_long | default: s_ville }}">
+<meta name="geo.position" content="{{ s_lat }};{{ s_lng }}">
+<meta name="ICBM" content="{{ s_lat }}, {{ s_lng }}">
+{% include machine-style.html %}
+</head>
+<body>
+{% include nav.html %}
+
+<div class="bsm-wrap">
+
+<header class="bsm-head">
+  <div class="bsm-crumbs" role="navigation" aria-label="{{ st.fil }}">
+    <a href="{{ base }}">BoosterStop</a> › <a href="{% include lien.html f="distributeurs-geneve.html" %}">{{ st.fil_liste }}</a> › {{ s_fil }}
+  </div>
+  <span class="bsm-now{% if s_soon %} soon{% endif %}" id="bsmNow" data-ch-badge="{{ sm.id }}">{% if s_soon %}{{ sc.mise_en_service | replace: "%date%", s_date }}{% endif %}</span>
+  <h1>{{ s_h1 }}</h1>
+  <p class="bsm-where">{{ s_ou }}{% if s_intro and s_temp == false %} {{ s_intro }}{% endif %} {{ s_ou2 }}</p>
+  {%- if s_temp %}
+  <p class="bsm-temp" role="note"><b>{{ st.temp_titre }}</b>{{ s_note }}</p>
+  {%- endif %}
+  {%- unless s_soon %}
+  {% include reviews.html only=sm.id compact=true %}
+  {%- endunless %}
+</header>
+
+<div class="bsm-live">
+  <div class="bsm-live-top">
+    <span class="bsm-live-title"><span class="bsm-dot" id="bsmDot"></span>{{ st.live_titre }}</span>
+    {%- if s_soon %}
+    {%- assign s_msg = st.live_avenir | replace: "%date%", s_date %}
+    {% include stock-releve.html chargement="" connexion=s_msg id=sm.id %}
+    {%- elsif sm.worker %}
+    {% include stock-releve.html chargement="" connexion=st.live_charge id=sm.id %}
+    {%- else %}
+    {% include stock-releve.html chargement="" connexion=st.live_bientot id=sm.id %}
+    {%- endif %}
+  <a class="bsm-all" href="{% include lien.html f="stock.html" %}{% if s_live %}?machine={{ sm.id }}{% endif %}">{% if s_live %}{{ st.live_etages }}{% else %}{{ st.live_tous }}{% endif %}</a>
+</div>
+
+<div class="bsm-facts">
+  <div>
+    <h2>{{ st.adresse_h }}</h2>
+    <address>
+      {{ s_nom }}<br>
+      {{ s_rue }}<br>
+      {{ s_cp }} {{ s_ville }}, {{ st.pays }}
+    </address>
+    <p class="bsm-tel"><a href="tel:+41228860158">+41 22 886 01 58</a></p>
+    <a class="bsm-go" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ s_lat }},{{ s_lng }}" rel="noopener">{{ st.itineraire }}</a>
+  </div>
+  <div>
+    <h2>{{ st.acces_h }}</h2>
+    <p class="bsm-note">{{ s_acces }}</p>
+    {%- assign s_jk = "lun,mar,mer,jeu,ven,sam,dim" | split: "," %}
+    <table class="bsm-hours">
+      {%- for k in s_jk %}
+      {%- assign s_h = s_ouv[k] %}
+      <tr{% unless s_h %} class="shut"{% endunless %}><td>{{ sj.long[forloop.index0] }}</td><td>{% if s_h %}{{ s_h[0] }} – {{ s_h[1] }}{% else %}{{ sj.ferme }}{% endif %}</td></tr>
+      {%- endfor %}
+    </table>
+    {%- if s_ferie_ferme and s_feries %}
+    <p class="bsm-holi">{{ s_feries }}</p>
+    {%- else %}
+    <p class="bsm-holi">{{ st.horaires_note }}</p>
+    {%- capture s_q -%}{{ s_nom }}, {{ s_adresse }}{%- endcapture %}
+    <p style="margin:10px 0 0"><a class="bsm-hl" href="https://www.google.com/maps/search/?api=1&amp;query={{ s_q | url_encode }}" rel="noopener">{{ st.horaires_lien }}</a></p>
+    {%- endif %}
+  </div>
+</div>
+
+<section class="bsm-sec">
+  <h2>{{ st.dedans_h }}</h2>
+  <p>{{ st.dedans_1a }} <a href="{% include lien.html f="licences-geneve.html" %}">{% if sm.canton == "ge" %}{{ st.dedans_lien_ge }}{% else %}{{ st.dedans_lien }}{% endif %}</a>{{ st.dedans_1b }}</p>
+  <p>{% if s_atout and s_temp == false %}{{ s_atout }} {% endif %}{{ st.dedans_2 }}</p>
+</section>
+
+{%- comment -%}
+  Les trois machines suisses les plus proches. Distance approchée à plat
+  (1° de latitude ≈ 111 km, 1° de longitude ≈ 77 km à cette latitude) :
+  elle ne sert qu'à classer, elle n'est pas affichée.
+{%- endcomment -%}
+{%- assign s_ch = site.data.machines | where: "pays", "ch" -%}
+{%- assign s_cles = "" | split: "" -%}
+{%- for o in s_ch -%}
+  {%- if o.id != sm.id -%}
+    {%- assign s_dy = o.lat | minus: s_lat | times: 111 -%}
+    {%- assign s_dx = o.lng | minus: s_lng | times: 77 -%}
+    {%- assign s_dy2 = s_dy | times: s_dy -%}
+    {%- assign s_d2 = s_dx | times: s_dx | plus: s_dy2 | times: 100 | round | plus: 100000000 -%}
+    {%- capture s_cle -%}{{ s_d2 }}|{{ o.id }}{%- endcapture -%}
+    {%- assign s_cles = s_cles | push: s_cle -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign s_cles = s_cles | sort -%}
+<section class="bsm-sec">
+  <h2>{{ st.autres_h }}</h2>
+  <ul class="bsm-near">
+    {%- for s_cle in s_cles limit: 3 %}
+    {%- assign s_p = s_cle | split: "|" %}
+    {%- assign s_oid = s_p[1] %}
+    {%- include machine.html id=s_oid %}
+    {%- capture s_o_stock -%}{% include lien.html f="stock.html" %}?machine={{ mx.id }}{%- endcapture %}
+    {%- assign s_o_soon = false %}
+    {%- if mx.mise_en_service %}{% assign s_o_d = mx.mise_en_service | date: "%Y%m%d" | plus: 0 %}{% if s_o_d > rs_auj %}{% assign s_o_soon = true %}{% endif %}{% endif %}
+    <li><a href="{% if mx.fichier %}{% include lien.html f=mx.fichier %}{% else %}{{ s_o_stock }}{% endif %}">{{ mx_court }}</a><span>, {{ mx_adresse }}{% if s_o_soon %}{% capture s_o_j %}{% include date.html d=mx.mise_en_service sans_annee=true %}{% endcapture %} · {{ sc.des_le | replace: "%date%", s_o_j }}{% endif %}</span></li>
+    {%- endfor %}
+  </ul>
+  <p style="margin-top:18px"><a class="bsm-hl" href="{% include lien.html f="distributeurs-geneve.html" %}">{{ st.autres_tous }}</a></p>
+</section>
+
+<section class="bsm-sec">
+  <h2>{{ st.faq_h }}</h2>
+  <dl class="bsm-faq">
+    <dt>{{ s_faq_ou_q }}</dt>
+    <dd>{{ s_faq_ou_a }}</dd>
+    <dt>{{ st.faq_payer_q }}</dt>
+    <dd>{{ st.faq_payer_a }}</dd>
+    <dt>{{ st.faq_vrai_q }}</dt>
+    <dd>{{ st.faq_vrai_a }}</dd>
+    <dt>{{ s_faq_stock_q }}</dt>
+    <dd>{{ s_faq_stock_a }}</dd>
+    <dt>{{ st.faq_panne_q }}</dt>
+    <dd>{{ st.faq_panne_a }}</dd>
+  </dl>
+</section>
+
+</div><!-- /bsm-wrap -->
+
+{% include footer.html %}
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Store","@id":"{{ site.url }}{{ page.url }}#store","name":{{ "BoosterStop " | append: s_mnom | jsonify }},"description":{{ s_ld_desc_t | replace: "%nom%", s_nom | replace: "%adresse%", s_adresse | jsonify }},"url":"{{ site.url }}{{ page.url }}","image":"{{ site.url }}/front%20transparent.png",
+  "address":{"@type":"PostalAddress","streetAddress":{{ s_rue | jsonify }},"postalCode":"{{ s_cp }}","addressLocality":{{ s_ville | jsonify }},"addressRegion":"{{ s_canton }}","addressCountry":"CH"},
+  "geo":{"@type":"GeoCoordinates","latitude":{{ s_lat }},"longitude":{{ s_lng }}},
+  "hasMap":"https://www.google.com/maps/dir/?api=1&destination={{ s_lat }},{{ s_lng }}",
+  "telephone":"+41 22 886 01 58","currenciesAccepted":"CHF","paymentAccepted":"Cash, TWINT, credit card, contactless, mobile payment","publicAccess":true,
+  "parentOrganization":{"@id":"https://boosterstop.com/#organization"},
+  {%- assign s_je = "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday" | split: "," %}
+  {%- assign s_sep = "" %}
+  "openingHoursSpecification":[
+  {%- for k in s_jk %}{% assign s_h = s_ouv[k] %}{{ s_sep }}{"@type":"OpeningHoursSpecification","dayOfWeek":"{{ s_je[forloop.index0] }}","opens":"{% if s_h %}{{ s_h[0] }}{% else %}00:00{% endif %}","closes":"{% if s_h %}{{ s_h[1] }}{% else %}00:00{% endif %}"}{% assign s_sep = "," %}{% endfor -%}
+  ],
+  {%- comment -%} fermées les jours fériés du canton (dates de _data/cantons.yml) {%- endcomment -%}
+  {%- if s_ferie_ferme and s_canton_d.fermetures %}
+  {%- assign s_sep = "" %}
+  "specialOpeningHoursSpecification":[
+  {%- for s_f in s_canton_d.fermetures %}{% assign s_fd = s_f | date: "%Y%m%d" | plus: 0 %}{% if s_fd >= rs_auj %}{{ s_sep }}{"@type":"OpeningHoursSpecification","validFrom":"{{ s_f | date: "%Y-%m-%d" }}","validThrough":"{{ s_f | date: "%Y-%m-%d" }}","opens":"00:00","closes":"00:00"}{% assign s_sep = "," %}{% endif %}{% endfor -%}
+  ],
+  {%- endif %}
+  "containedInPlace":{"@type":"{{ sh.type_ld | default: "Store" }}","name":{{ s_nom | jsonify }}},
+  "areaServed":[{"@type":"City","name":{{ s_ville | jsonify }}}{% if s_lieu != s_ville %},{"@type":"City","name":{{ s_lieu | jsonify }}}{% endif %}{% for s_z in sm.zones %},{"@type":"City","name":{{ s_z | jsonify }}}{% endfor %}]},
+ {"@type":"BreadcrumbList","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"BoosterStop","item":"{{ site.url }}/{{ lang_info.dossier }}"},
+  {"@type":"ListItem","position":2,"name":{{ st.fil_liste | jsonify }},"item":"{{ site.url }}/{{ lang_info.dossier }}distributeurs-geneve.html"},
+  {"@type":"ListItem","position":3,"name":{{ s_fil | jsonify }}}]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":{{ s_faq_ou_q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ s_faq_ou_a | jsonify }}}},
+  {"@type":"Question","name":{{ st.faq_payer_q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ st.faq_payer_a | jsonify }}}},
+  {"@type":"Question","name":{{ st.faq_vrai_q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ st.faq_vrai_a | jsonify }}}},
+  {"@type":"Question","name":{{ s_faq_stock_q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ s_faq_stock_a | jsonify }}}},
+  {"@type":"Question","name":{{ st.faq_panne_q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ st.faq_panne_a | jsonify }}}}]}
+]}
+</script>
+{% include ch-ouverture.html %}
+{%- if s_live %}
+{%- assign bi = site.data.i18n[page.lang] | default: site.data.i18n.en %}
+<script>
+/* Stock en direct de la machine (index Worker lu dans _data/machines.yml).
+   Le relevé du matin reste affiché si la machine ne répond pas. */
+(function () {
+  'use strict';
+  var WORKER_INDEX = {{ sm.worker }};
+  var WORKER = 'https://boosterstop-stock.cold-water-7039.workers.dev';
+  var T = {
+    units: {{ bi.rl_units | jsonify }}, last: {{ bi.rl_last | jsonify }},
+    more1: {{ bi.rl_more1 | jsonify }}, more: {{ bi.rl_more | jsonify }}, less: {{ st.live_moins | jsonify }},
+    maj: {{ st.live_maj | jsonify }}, vide: {{ st.live_vide | jsonify }}, videCourt: {{ st.live_vide_court | jsonify }},
+    ko: {{ st.live_ko | jsonify }}
+  };
+  var LOCALE = {% if page.lang == "fr" %}'fr-CH'{% else %}'en-GB'{% endif %};
+  var VISIBLES = 6;
+
+  var elRows = document.getElementById('bsmRows');
+  var elMsg = document.getElementById('bsmMsg');
+  var elStamp = document.getElementById('bsmStamp');
+  var elDot = document.getElementById('bsmDot');
+  var elRows2 = document.getElementById('bsmRows2');
+  var elToggle = document.getElementById('bsmToggle');
+  if (!elRows || !elMsg || !elRows2 || !elToggle) return;
+
+  function labelPlus(k) { return k === 1 ? T.more1 : T.more.replace('%n', k); }
+
+  elToggle.addEventListener('click', function () {
+    var ouvert = elToggle.getAttribute('aria-expanded') === 'true';
+    elToggle.setAttribute('aria-expanded', ouvert ? 'false' : 'true');
+    elRows2.hidden = ouvert;
+    elToggle.textContent = ouvert ? labelPlus(elRows2.children.length) : T.less;
+  });
+
+  function idle(txt, stamp) {
+    elRows.hidden = true;
+    elRows2.hidden = true;
+    elToggle.hidden = true;
+    elMsg.hidden = false;
+    elMsg.textContent = txt;
+    if (elDot) elDot.classList.remove('on');
+    if (elStamp) elStamp.textContent = stamp || '';
+  }
+
+  function render(slots) {
+    var byName = {};
+    slots.forEach(function (s) {
+      if (!s.configured) return;
+      var qty = s.stock || 0;
+      if (qty <= 0) return;
+      var key = s.goods_name || '?';
+      if (!byName[key]) byName[key] = { name: key, qty: 0, price: s.price };
+      byName[key].qty += qty;
+    });
+    var items = Object.keys(byName).map(function (k) { return byName[k]; });
+    if (!items.length) { idle(T.vide, T.videCourt); return; }
+    items.sort(function (a, b) { return b.qty - a.qty; });
+    var etaitOuvert = elToggle.getAttribute('aria-expanded') === 'true';
+    elMsg.hidden = true;
+    elRows.hidden = false;
+    elRows.textContent = '';
+    elRows2.textContent = '';
+
+    function ligne(i) {
+      var li = document.createElement('li');
+      var left = document.createElement('span');
+      left.className = 'bsm-nm';
+      left.appendChild(document.createTextNode(i.name));
+      var sub = document.createElement('small');
+      sub.textContent = i.qty > 1 ? i.qty + ' ' + T.units : T.last;
+      left.appendChild(sub);
+      var right = document.createElement('span');
+      right.className = 'bsm-pr';
+      right.textContent = i.price ? 'CHF ' + i.price : '';
+      li.appendChild(left);
+      li.appendChild(right);
+      return li;
+    }
+
+    items.slice(0, VISIBLES).forEach(function (i) { elRows.appendChild(ligne(i)); });
+    var reste = items.slice(VISIBLES);
+    if (reste.length) {
+      reste.forEach(function (i) { elRows2.appendChild(ligne(i)); });
+      elRows2.hidden = !etaitOuvert;
+      elToggle.hidden = false;
+      elToggle.setAttribute('aria-expanded', etaitOuvert ? 'true' : 'false');
+      elToggle.textContent = etaitOuvert ? T.less : labelPlus(reste.length);
+    } else {
+      elRows2.hidden = true;
+      elToggle.hidden = true;
+    }
+    if (elDot) elDot.classList.add('on');
+    if (elStamp) elStamp.textContent = T.maj.replace('%h', new Date().toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }));
+  }
+
+  function load() {
+    fetch(WORKER + '/stock?machine=' + WORKER_INDEX, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || !data.ok || (data.pays && data.pays !== 'ch')) throw new Error('ko');
+        render(data.slots || []);
+      })
+      .catch(function () { if (elRows.children.length) return; idle(T.ko, ''); });
+  }
+
+  load();
+  setInterval(load, 120000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') load();
+  });
+})();
+</script>
+{%- endif %}
+</body>
+</html>

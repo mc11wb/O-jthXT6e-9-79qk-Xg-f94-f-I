@@ -1,0 +1,13 @@
+{%- comment -%}
+  DATE EN TOUTES LETTRES dans la langue de la page : « 1er janvier 2027 »,
+  « 1 January 2027 », « 1 januari 2027 ».
+  Paramètres : d = date (AAAA-MM-JJ) ; sans_annee=true pour « 1er janvier » ;
+  lang pour forcer une langue.
+{%- endcomment -%}
+{%- assign dt_lang = include.lang | default: page.lang | default: "en" -%}
+{%- assign dt_nb = site.data.nombres[dt_lang] | default: site.data.nombres.en -%}
+{%- assign dt_j = include.d | date: "%-d" -%}
+{%- assign dt_m = include.d | date: "%-m" | minus: 1 -%}
+{%- assign dt_a = include.d | date: "%Y" -%}
+{%- if dt_lang == "fr" and dt_j == "1" -%}{%- assign dt_j = "1er" -%}{%- endif -%}
+{{- dt_j }} {{ dt_nb.mois[dt_m] }}{% unless include.sans_annee %} {{ dt_a }}{% endunless -%}

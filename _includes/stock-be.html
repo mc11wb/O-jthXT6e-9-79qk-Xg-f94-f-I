@@ -15,6 +15,8 @@
 #beFloors .slot { cursor: default; }
 #beMap { width: 100%; height: 100%; }
 #panel-be .be-stock-txt { max-width: 520px; margin: 26px auto 0; text-align: center; }
+#panel-be .smc-hours { color: #cfcce0; }
+#panel-be .smc-hours:empty { display: none; }
 </style>
 <div id="panel-be" style="display:none;">
   <div class="stats-bar">
@@ -41,6 +43,7 @@
         <div>
           <div class="smc-name" id="beName">{{ hb_1.nom }}</div>
           <div class="smc-addr" id="beAddr">{{ hb_1[hb_ka] | default: hb_1.adresse }}</div>
+          <div class="smc-addr smc-hours" id="beHours">{% if hb_1.ouverture %}{% include horaires.html o=hb_1.ouverture style="carte" %}{% endif %}</div>
         </div>
       </div>
       <div class="smc-right">
@@ -57,10 +60,10 @@
     <div id="beFloors">
       <div class="state-msg"><span class="spin"></span><br><span>{{ hb_t.sl_connexion }}</span></div>
     </div>
-    <p class="msm-sub be-stock-txt">{{ hb_t.stock_txt }}</p>
+    <p class="msm-sub be-stock-txt">{% include be-texte.html t=hb_t.stock_txt %}</p>
     <ul class="be-stock-links">
       {%- for m in hb_ms %}
-      <li><a href="{% include lien.html f=m.fichier %}">{{ m.nom }}</a> <span>{{ m[hb_ka] | default: m.adresse }}</span></li>
+      <li><a href="{% include lien.html f=m.fichier %}">{{ m.nom }}</a> <span>{{ m[hb_ka] | default: m.adresse }}{% if m.ouverture %} · {% include horaires.html o=m.ouverture style="carte" %}{% endif %}</span></li>
       {%- endfor %}
     </ul>
   </div>

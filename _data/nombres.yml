@@ -1,0 +1,23 @@
+# Nombres en toutes lettres, de 0 à 30, pour les phrases qui comptent les
+# machines (_includes/reseau.html). Au-delà de 30, le site écrit le chiffre.
+# mois : noms des mois pour les dates (_includes/date.html).
+fr:
+  mots: [zéro, une, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt, vingt et une, vingt-deux, vingt-trois, vingt-quatre, vingt-cinq, vingt-six, vingt-sept, vingt-huit, vingt-neuf, trente]
+  mois: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+  et: " et "
+  virgule: ", "
+en:
+  mots: [zero, one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty]
+  mois: [January, February, March, April, May, June, July, August, September, October, November, December]
+  et: " and "
+  virgule: ", "
+nl:
+  mots: [nul, één, twee, drie, vier, vijf, zes, zeven, acht, negen, tien, elf, twaalf, dertien, veertien, vijftien, zestien, zeventien, achttien, negentien, twintig, eenentwintig, tweeëntwintig, drieëntwintig, vierentwintig, vijfentwintig, zesentwintig, zevenentwintig, achtentwintig, negenentwintig, dertig]
+  mois: [januari, februari, maart, april, mei, juni, juli, augustus, september, oktober, november, december]
+  et: " en "
+  virgule: ", "
+ar:
+  mots: []
+  mois: [يناير, فبراير, مارس, أبريل, مايو, يونيو, يوليو, أغسطس, سبتمبر, أكتوبر, نوفمبر, ديسمبر]
+  et: " و"
+  virgule: " و"

@@ -1,22 +1,51 @@
-# Distributeurs dont l'emplacement est publié — source unique pour le blog (FR + EN)
+# Distributeurs dont l'emplacement est publié : source unique du site.
+# Ajouter une machine suisse = une entrée ici + ses deux petits fichiers de page
+# (voir README, « Ajouter une machine en Suisse »). L'accueil, Stock Live, la
+# page Distributeurs, les pages licences, la presse, le pied de page, le blog,
+# la newsletter et llms.txt lisent tous ce fichier.
+#
 # pays: id de _data/pays.yml
-# (encart « où acheter » en bas des articles et de la page blog).
+# canton: ge, vd, fr ou ne (_data/cantons.yml) : groupe sur la carte, jours fériés.
+# hote: la-poste | king-jouet | carrefour (_data/hotes.yml).
+# court: titre des cartes et des listes. lieu: le nom de l'endroit seul (phrases, pied de page).
+# ouverture: horaires habituels du lieu, du lundi au dimanche (un jour absent = fermé).
+#   Ils remplissent les tableaux, les cartes, les bulles de la carte et les
+#   pastilles ouvert/fermé. Les jours fériés du canton ne sont jamais affichés « ouvert ».
+# fichier: nom du fichier de la page de la machine (le même dans chaque langue).
 # live: true = inventaire consultable en direct sur /stock.html
 # page_id: identifiant de la page distributeur (champ « page » de son front matter)
 # worker: numéro de la machine sur le Worker du stock (le même que sur /stock.html).
 #   Vide = stock en direct pas encore connecté. Sert au relevé quotidien du stock
 #   (.github/workflows/stock-releve.yml → _data/stock.json, lu par les pages).
+# mise_en_service: AAAA-MM-JJ. Tant que cette date n'est pas atteinte, la machine
+#   est annoncée (« Mise en service le … ») sans être comptée parmi les machines
+#   actives. Le jour venu, tout bascule tout seul : rien à retoucher.
 # google_place_id: fiche Google de la machine → bouton « Noter sur Google ».
-#   Vide = pas encore de fiche ; coller l'ID dès qu'elle existe.
+#   Vide = pas encore de fiche ; coller l'ID dès qu'elle existe. Attention : c'est
+#   la fiche de la machine BoosterStop, pas celle du magasin qui l'accueille.
 # google_lien: lien direct vers la fiche (lien « Partager » de Google), utilisé
 #   tel quel par le bouton quand google_place_id est vide.
 - id: rive
   pays: ch
+  canton: ge
+  hote: la-poste
   nom: La Poste de Rive
   court: Rive
+  lieu: Rive
   adresse: Rue du Vieux-Collège 3, 1204 Genève
+  rue: Rue du Vieux-Collège 3
+  cp: "1204"
+  ville: Genève
   lat: 46.201946
   lng: 6.1504446
+  ouverture: { lun: ["09:00", "18:00"], mar: ["09:00", "18:00"], mer: ["09:00", "18:00"], jeu: ["09:00", "18:00"], ven: ["09:00", "18:00"], sam: ["09:00", "12:00"] }
+  fichier: distributeur-geneve-rive.html
+  # Textes de la page (gabarit _layouts/machine-ch.html)
+  lieu_long: Genève Rive
+  titre: { fr: "Distributeur de cartes Pokémon à Genève Rive | BoosterStop", en: "Pokémon card vending machine in Genève Rive | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon à Genève Rive", en: "Pokémon card vending machine in Genève Rive" }
+  faq_ou: { fr: "à Genève", en: "in Genève" }
+  atout: { fr: "C'est le distributeur du centre-ville, le plus simple d'accès depuis la rade et les Rues Basses.", en: "This is the city-centre machine, the easiest to reach from the lake and the Rues Basses." }
   url: /fr/distributeur-geneve-rive.html
   url_en: /distributeur-geneve-rive.html
   live: true
@@ -26,11 +55,26 @@
 
 - id: charmilles
   pays: ch
+  canton: ge
+  hote: la-poste
   nom: La Poste des Charmilles
   court: Les Charmilles
+  lieu: Les Charmilles
+  onglet: Charmilles
   adresse: Promenade de l'Europe 11, 1203 Genève
+  rue: Promenade de l'Europe 11
+  cp: "1203"
+  ville: Genève
   lat: 46.2080238
   lng: 6.1230909
+  ouverture: { lun: ["09:00", "19:00"], mar: ["09:00", "19:00"], mer: ["09:00", "19:00"], jeu: ["09:00", "19:00"], ven: ["09:00", "19:00"], sam: ["09:00", "17:00"] }
+  fichier: distributeur-geneve-charmilles.html
+  # Textes de la page (gabarit _layouts/machine-ch.html)
+  lieu_long: Genève Les Charmilles
+  titre: { fr: "Distributeur de cartes Pokémon à Genève Les Charmilles | BoosterStop", en: "Pokémon card vending machine in Genève Les Charmilles | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon à Genève Les Charmilles", en: "Pokémon card vending machine in Genève Les Charmilles" }
+  faq_ou: { fr: "à Genève", en: "in Genève" }
+  atout: { fr: "C'est l'agence ouverte le plus tard du réseau, jusqu'à 19h en semaine et 17h le samedi.", en: "This branch stays open the longest of the network: 7pm on weekdays and 5pm on Saturdays." }
   url: /fr/distributeur-geneve-charmilles.html
   url_en: /distributeur-geneve-charmilles.html
   live: true
@@ -40,11 +84,25 @@
 
 - id: petit-lancy
   pays: ch
+  canton: ge
+  hote: la-poste
   nom: La Poste du Petit-Lancy
   court: Petit-Lancy
+  lieu: Petit-Lancy
   adresse: Rue des Bossons 88b, 1213 Petit-Lancy
+  rue: Rue des Bossons 88b
+  cp: "1213"
+  ville: Petit-Lancy
   lat: 46.1889447
   lng: 6.1104449
+  ouverture: { lun: ["08:00", "18:00"], mar: ["08:00", "18:00"], mer: ["08:00", "18:00"], jeu: ["08:00", "18:00"], ven: ["08:00", "18:00"], sam: ["09:00", "13:00"] }
+  fichier: distributeur-petit-lancy.html
+  # Textes de la page (gabarit _layouts/machine-ch.html)
+  lieu_long: Petit-Lancy
+  titre: { fr: "Distributeur de cartes Pokémon à Petit-Lancy | BoosterStop", en: "Pokémon card vending machine in Petit-Lancy | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon à Petit-Lancy", en: "Pokémon card vending machine in Petit-Lancy" }
+  faq_ou: { fr: "à Petit-Lancy", en: "in Petit-Lancy" }
+  atout: { fr: "L'agence ouvre dès 8h, pratique pour passer avant le travail ou l'école.", en: "The branch opens at 8am, handy for a stop before work or school." }
   url: /fr/distributeur-petit-lancy.html
   url_en: /distributeur-petit-lancy.html
   live: true
@@ -54,11 +112,25 @@
 
 - id: plainpalais
   pays: ch
+  canton: ge
+  hote: la-poste
   nom: La Poste de Plainpalais
   court: Plainpalais
+  lieu: Plainpalais
   adresse: Rue Pictet-de-Bock 6, 1205 Genève
+  rue: Rue Pictet-de-Bock 6
+  cp: "1205"
+  ville: Genève
   lat: 46.1938474
   lng: 6.1426527
+  ouverture: { lun: ["08:00", "18:00"], mar: ["08:00", "18:00"], mer: ["08:00", "18:00"], jeu: ["08:00", "18:00"], ven: ["08:00", "18:00"], sam: ["09:00", "16:00"] }
+  fichier: distributeur-geneve-plainpalais.html
+  # Textes de la page (gabarit _layouts/machine-ch.html)
+  lieu_long: Genève Plainpalais
+  titre: { fr: "Distributeur de cartes Pokémon à Genève Plainpalais | BoosterStop", en: "Pokémon card vending machine in Genève Plainpalais | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon à Genève Plainpalais", en: "Pokémon card vending machine in Genève Plainpalais" }
+  faq_ou: { fr: "à Genève", en: "in Genève" }
+  atout: { fr: "Ouverte dès 8h en semaine et jusqu'à 16h le samedi, au bord de la Plaine de Plainpalais.", en: "Open from 8am on weekdays and until 4pm on Saturdays, beside the Plaine de Plainpalais." }
   url: /fr/distributeur-geneve-plainpalais.html
   url_en: /distributeur-geneve-plainpalais.html
   live: true
@@ -68,15 +140,25 @@
 
 - id: thonex
   pays: ch
+  canton: ge
+  hote: la-poste
   nom: La Poste de Thônex
   court: Thônex
+  lieu: Thônex
   adresse: Rue de Genève 106, 1226 Thônex
   rue: Rue de Genève 106
   cp: "1226"
   ville: Thônex
   lat: 46.1927988
   lng: 6.2020452
-  horaires: { semaine: ["08:30", "18:30"], samedi: ["09:00", "15:00"] }
+  ouverture: { lun: ["08:30", "18:30"], mar: ["08:30", "18:30"], mer: ["08:30", "18:30"], jeu: ["08:30", "18:30"], ven: ["08:30", "18:30"], sam: ["09:00", "15:00"] }
+  fichier: distributeur-thonex.html
+  # Textes de la page (gabarit _layouts/machine-ch.html)
+  lieu_long: Thônex
+  titre: { fr: "Distributeur de cartes Pokémon à Thônex | BoosterStop", en: "Pokémon card vending machine in Thônex | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon à Thônex", en: "Pokémon card vending machine in Thônex" }
+  faq_ou: { fr: "à Thônex", en: "in Thônex" }
+  atout: { fr: "À l'est du canton, ouverte jusqu'à 18h30, la fermeture la plus tardive en semaine après les Charmilles.", en: "East of the canton, open until 6:30pm, the latest weekday closing after Les Charmilles." }
   url: /fr/distributeur-thonex.html
   url_en: /distributeur-thonex.html
   live: true
@@ -89,30 +171,51 @@
   # Tant que « actif: true », tout le site affiche l'adresse ci-dessous à la
   # place de Thônex : Stock Live, carte de l'accueil, page de la machine,
   # listes des pages licences, pied de page, encart du blog, llms.txt.
-  # RETOUR À THÔNEX : mettre « actif: false » (ou supprimer le bloc
-  # « temporaire »). Rien d'autre à retoucher. Voir _includes/machine.html.
-  # « retour » = ce qui s'affiche après « Retour à Thônex prévu ».
+  # RETOUR À THÔNEX : vendredi 18 décembre 2026. « retour_le » fait tout :
+  # d'ici là le site annonce « Retour à Thônex prévu vendredi 18 décembre »,
+  # et à partir de ce jour il reprend tout seul l'adresse de Thônex (il est
+  # republié chaque matin). Le bloc « temporaire » peut ensuite être supprimé.
+  # Pour avancer ou repousser le retour : changer cette date. Pour forcer le
+  # retour tout de suite : « actif: false ». Voir _includes/machine.html.
+  # « retour » = texte libre affiché après « Retour à Thônex prévu », utilisé
+  # seulement s'il n'y a pas de « retour_le ».
   # ----------------------------------------------------------------
   temporaire:
     actif: true
+    retour_le: 2026-12-18
     nom: La Poste des Eaux-Vives
     court: Eaux-Vives
+    lieu: Eaux-Vives
     adresse: Rue du 31-Décembre 47, 1207 Genève
     rue: Rue du 31-Décembre 47
     cp: "1207"
     ville: Genève
     lat: 46.2024922
     lng: 6.1613582
-    horaires: { semaine: ["08:00", "18:00"], samedi: ["09:00", "12:00"] }
+    ouverture: { lun: ["08:00", "18:00"], mar: ["08:00", "18:00"], mer: ["08:00", "18:00"], jeu: ["08:00", "18:00"], ven: ["08:00", "18:00"], sam: ["09:00", "12:00"] }
     retour: { fr: "fin novembre", en: "late November", nl: "eind november", ar: "أواخر نوفمبر" }
 
 - id: carouge
   pays: ch
+  canton: ge
+  hote: la-poste
   nom: La Poste de Carouge
   court: Carouge
+  lieu: Carouge
   adresse: Boulevard des Promenades 16, 1227 Carouge
+  rue: Boulevard des Promenades 16
+  cp: "1227"
+  ville: Carouge
   lat: 46.1834815
   lng: 6.1374843
+  ouverture: { lun: ["08:00", "18:00"], mar: ["08:00", "18:00"], mer: ["08:00", "18:00"], jeu: ["08:00", "18:00"], ven: ["08:00", "18:00"], sam: ["08:30", "12:00"] }
+  fichier: distributeur-carouge.html
+  # Textes de la page (gabarit _layouts/machine-ch.html)
+  lieu_long: Carouge
+  titre: { fr: "Distributeur de cartes Pokémon à Carouge | BoosterStop", en: "Pokémon card vending machine in Carouge | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon à Carouge", en: "Pokémon card vending machine in Carouge" }
+  faq_ou: { fr: "à Carouge", en: "in Carouge" }
+  atout: { fr: "En plein cœur de la vieille ville de Carouge, ouverte dès 8h.", en: "In the heart of Carouge old town, open from 8am." }
   url: /fr/distributeur-carouge.html
   url_en: /distributeur-carouge.html
   live: true
@@ -120,15 +223,32 @@
   page_id: distributeur-carouge
   google_place_id:
 
+# King Jouet Carouge n'a pas encore sa page : ses liens mènent à Stock Live.
 - id: king-jouet-carouge
   pays: ch
+  canton: ge
+  hote: king-jouet
   nom: King Jouet Carouge
   court: King Jouet Carouge
+  lieu: Carouge
   adresse: Avenue Cardinal-Mermillod 36, 1227 Carouge
-  lat: 46.1860
-  lng: 6.1431
-  url: /fr/distributeurs-geneve.html
-  url_en: /distributeurs-geneve.html
+  rue: Avenue Cardinal-Mermillod 36
+  cp: "1227"
+  ville: Carouge
+  lat: 46.1859644
+  lng: 6.1431141
+  ouverture: { lun: ["09:00", "19:00"], mar: ["09:00", "19:00"], mer: ["09:00", "19:00"], jeu: ["09:00", "19:00"], ven: ["09:00", "19:00"], sam: ["09:00", "18:00"] }
+  fichier: distributeur-carouge-king-jouet.html
+  url: /fr/distributeur-carouge-king-jouet.html
+  url_en: /distributeur-carouge-king-jouet.html
+  # Textes de la page (gabarit _layouts/machine-ch.html)
+  lieu_long: King Jouet Carouge
+  titre: { fr: "Distributeur de cartes Pokémon chez King Jouet Carouge | BoosterStop", en: "Pokémon card vending machine at King Jouet Carouge | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon chez King Jouet Carouge", en: "Pokémon card vending machine at King Jouet Carouge" }
+  intro: { fr: "C'est la deuxième machine de Carouge, à 500 mètres de celle de La Poste.", en: "It is Carouge's second machine, 500 metres from the one at La Poste." }
+  pres: { fr: "à 500 mètres de La Poste de Carouge", en: "500 metres from La Poste de Carouge" }
+  faq_ou: { fr: "chez King Jouet à Carouge", en: "at King Jouet in Carouge" }
+  atout: { fr: "Le magasin est ouvert jusqu'à 19h en semaine et 18h le samedi, plus tard que les filiales de La Poste voisines.", en: "The store is open until 7pm on weekdays and 6pm on Saturdays, later than the nearby La Poste branches." }
   live: true
   worker: 3
   google_place_id:
@@ -137,11 +257,30 @@
 # King Jouet Le Croset en novembre 2026. /distributeur-meyrin.html redirige ici.
 - id: king-jouet-ecublens
   pays: ch
+  canton: vd
+  ferie: ferme          # le magasin est fermé les jours fériés du canton (sans ce champ : « horaires à vérifier »)
+  hote: king-jouet
   nom: King Jouet Ecublens
   court: King Jouet Ecublens
+  lieu: Ecublens
   adresse: Chemin du Croset 7, 1024 Ecublens
+  rue: Chemin du Croset 7
+  cp: "1024"
+  ville: Ecublens
   lat: 46.5338498
   lng: 6.5648668
+  ouverture: { lun: ["09:00", "19:30"], mar: ["09:00", "19:30"], mer: ["09:00", "19:30"], jeu: ["09:00", "19:30"], ven: ["09:00", "20:00"], sam: ["08:00", "18:00"] }
+  fichier: distributeur-ecublens.html
+  # Textes de la page (gabarit _layouts/machine-ch.html)
+  enseigne: King Jouet Le Croset
+  zones: [Lausanne]
+  titre: { fr: "Distributeur de cartes Pokémon à Ecublens, près de Lausanne | BoosterStop", en: "Pokémon card vending machine in Ecublens, near Lausanne | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon à Ecublens", en: "Pokémon card vending machine in Ecublens" }
+  intro: { fr: "La machine est dans le centre commercial du Croset, juste à l'ouest de Lausanne.", en: "The machine is in the Croset shopping centre, just west of Lausanne." }
+  pres: { fr: "près de Lausanne", en: "near Lausanne" }
+  faq_ou: { fr: "près de Lausanne", en: "near Lausanne" }
+  faq_ou_a: { fr: "Dans ce distributeur BoosterStop installé chez King Jouet Le Croset, chemin du Croset 7 à Ecublens, notre premier dans le canton de Vaud. Il fonctionne en libre-service pendant les heures d'ouverture du magasin. Le canton de Genève compte %ge% machines.", en: "At this BoosterStop machine inside King Jouet Le Croset, Chemin du Croset 7 in Ecublens, our first in the canton of Vaud. It is self-service during the store's opening hours. The canton of Geneva has %ge% machines." }
+  atout: { fr: "C'est la première machine du réseau dans le canton de Vaud, au centre commercial du Croset et son parking gratuit, à quelques minutes de l'EPFL.", en: "This is the network's first machine in the canton of Vaud, in the Croset shopping centre with its free car park, a few minutes from EPFL." }
   url: /fr/distributeur-ecublens.html
   url_en: /distributeur-ecublens.html
   live: true
@@ -149,6 +288,155 @@
   page_id: distributeur-ecublens
   google_place_id:
   google_lien: https://share.google/8KLSVJ9gA02WeKKXo
+
+# ------------------------------------------------------------------
+# CINQ MAGASINS KING JOUET, EN SERVICE LE 1er JANVIER 2027.
+# Pages : _layouts/machine-ch.html (FR et EN), textes communs dans
+# _data/suisse.yml, textes propres au lieu ci-dessous (titre, h1, intro, pres,
+# faq_ou).
+# Horaires : ceux de la fiche du magasin sur king-jouet.ch, hors horaires
+# de fin d'année. « worker » vide : dès que la machine est ajoutée au Worker,
+# y mettre son numéro pour afficher le stock en direct.
+# ------------------------------------------------------------------
+- id: king-jouet-vernier
+  pays: ch
+  canton: ge
+  hote: king-jouet
+  nom: King Jouet Vernier
+  court: King Jouet Vernier
+  lieu: Vernier
+  adresse: Route de Meyrin 171, 1214 Vernier
+  rue: Route de Meyrin 171
+  cp: "1214"
+  ville: Vernier
+  lat: 46.2213857
+  lng: 6.0968152
+  ouverture: { lun: ["09:00", "19:00"], mar: ["09:00", "19:00"], mer: ["09:00", "19:00"], jeu: ["09:00", "20:00"], ven: ["09:00", "19:30"], sam: ["09:00", "18:00"] }
+  mise_en_service: 2027-01-01
+  fichier: distributeur-vernier.html
+  page_id: distributeur-vernier
+  url: /fr/distributeur-vernier.html
+  url_en: /distributeur-vernier.html
+  live: false
+  worker:
+  google_place_id:
+  titre: { fr: "Distributeur de cartes Pokémon à Vernier (Blandonnet) | BoosterStop", en: "Pokémon card vending machine in Vernier (Blandonnet) | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon à Vernier", en: "Pokémon card vending machine in Vernier" }
+  intro: { fr: "La machine est au centre commercial Blandonnet, entre Meyrin et l'aéroport de Genève.", en: "The machine is in the Blandonnet shopping centre, between Meyrin and Geneva Airport." }
+  pres: { fr: "au centre commercial Blandonnet", en: "in the Blandonnet shopping centre" }
+  faq_ou: { fr: "à Vernier", en: "in Vernier" }
+
+- id: king-jouet-lausanne
+  pays: ch
+  canton: vd
+  hote: king-jouet
+  nom: King Jouet Lausanne
+  court: King Jouet Lausanne
+  lieu: Lausanne
+  adresse: Rue Saint-Martin 3, 1003 Lausanne
+  rue: Rue Saint-Martin 3
+  cp: "1003"
+  ville: Lausanne
+  lat: 46.5213578
+  lng: 6.6365633
+  ouverture: { lun: ["09:30", "19:00"], mar: ["09:30", "19:00"], mer: ["09:30", "19:00"], jeu: ["09:30", "19:00"], ven: ["09:30", "19:00"], sam: ["09:00", "18:00"] }
+  mise_en_service: 2027-01-01
+  fichier: distributeur-lausanne.html
+  page_id: distributeur-lausanne
+  url: /fr/distributeur-lausanne.html
+  url_en: /distributeur-lausanne.html
+  live: false
+  worker:
+  google_place_id:
+  titre: { fr: "Distributeur de cartes Pokémon à Lausanne | BoosterStop", en: "Pokémon card vending machine in Lausanne | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon à Lausanne", en: "Pokémon card vending machine in Lausanne" }
+  intro: { fr: "C'est la machine du centre de Lausanne, à la station de métro Bessières.", en: "This is the machine in central Lausanne, at the Bessières metro station." }
+  pres: { fr: "à la station de métro Bessières", en: "at the Bessières metro station" }
+  faq_ou: { fr: "à Lausanne", en: "in Lausanne" }
+
+- id: king-jouet-etoy
+  pays: ch
+  canton: vd
+  hote: king-jouet
+  nom: King Jouet Etoy
+  court: King Jouet Etoy
+  lieu: Etoy
+  adresse: Route de Noyer-Girod 4, 1163 Etoy
+  rue: Route de Noyer-Girod 4
+  cp: "1163"
+  ville: Etoy
+  lat: 46.4759311
+  lng: 6.4172382
+  ouverture: { lun: ["09:30", "19:00"], mar: ["09:30", "19:00"], mer: ["09:30", "18:00"], jeu: ["09:30", "19:30"], ven: ["09:30", "19:00"], sam: ["09:00", "18:00"] }
+  mise_en_service: 2027-01-01
+  fichier: distributeur-etoy.html
+  page_id: distributeur-etoy
+  url: /fr/distributeur-etoy.html
+  url_en: /distributeur-etoy.html
+  live: false
+  worker:
+  google_place_id:
+  titre: { fr: "Distributeur de cartes Pokémon à Etoy, entre Morges et Rolle | BoosterStop", en: "Pokémon card vending machine in Etoy, between Morges and Rolle | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon à Etoy", en: "Pokémon card vending machine in Etoy" }
+  intro: { fr: "La machine est sur La Côte, entre Morges et Rolle.", en: "The machine is on La Côte, between Morges and Rolle." }
+  pres: { fr: "entre Morges et Rolle", en: "between Morges and Rolle" }
+  faq_ou: { fr: "à Etoy", en: "in Etoy" }
+
+- id: king-jouet-fribourg
+  pays: ch
+  canton: fr
+  hote: king-jouet
+  nom: King Jouet Fribourg
+  court: King Jouet Fribourg
+  lieu: Fribourg
+  adresse: Route d'Englisberg 3A, 1763 Granges-Paccot
+  rue: Route d'Englisberg 3A
+  cp: "1763"
+  ville: Granges-Paccot
+  lat: 46.8277694
+  lng: 7.1468415
+  ouverture: { lun: ["09:30", "19:00"], mar: ["09:30", "19:00"], mer: ["09:30", "19:00"], jeu: ["09:30", "19:00"], ven: ["09:30", "19:00"], sam: ["09:00", "16:00"] }
+  mise_en_service: 2027-01-01
+  fichier: distributeur-fribourg.html
+  page_id: distributeur-fribourg
+  url: /fr/distributeur-fribourg.html
+  url_en: /distributeur-fribourg.html
+  live: false
+  worker:
+  google_place_id:
+  titre: { fr: "Distributeur de cartes Pokémon à Fribourg (Granges-Paccot) | BoosterStop", en: "Pokémon card vending machine in Fribourg (Granges-Paccot) | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon à Fribourg", en: "Pokémon card vending machine in Fribourg" }
+  intro: { fr: "C'est la première machine du réseau dans le canton de Fribourg, à Granges-Paccot, aux portes de la ville.", en: "This is the network's first machine in the canton of Fribourg, in Granges-Paccot, on the edge of the city." }
+  pres: { fr: "aux portes de Fribourg", en: "on the edge of Fribourg" }
+  faq_ou: { fr: "à Fribourg", en: "in Fribourg" }
+
+- id: king-jouet-marin
+  pays: ch
+  canton: ne
+  hote: king-jouet
+  nom: King Jouet Marin
+  court: King Jouet Marin
+  lieu: Marin
+  adresse: Rue de la Fleur-de-Lys 26, 2074 Marin-Epagnier
+  rue: Rue de la Fleur-de-Lys 26
+  cp: "2074"
+  ville: Marin-Epagnier
+  lat: 47.0124111
+  lng: 7.0078894
+  ouverture: { lun: ["09:00", "19:00"], mar: ["09:00", "19:00"], mer: ["09:00", "19:00"], jeu: ["09:00", "20:00"], ven: ["09:00", "19:00"], sam: ["08:30", "18:00"] }
+  mise_en_service: 2027-01-01
+  fichier: distributeur-neuchatel-marin.html
+  page_id: distributeur-neuchatel-marin
+  url: /fr/distributeur-neuchatel-marin.html
+  url_en: /distributeur-neuchatel-marin.html
+  live: false
+  worker:
+  google_place_id:
+  titre: { fr: "Distributeur de cartes Pokémon à Marin, près de Neuchâtel | BoosterStop", en: "Pokémon card vending machine in Marin, near Neuchâtel | BoosterStop" }
+  h1: { fr: "Distributeur de cartes Pokémon à Marin, près de Neuchâtel", en: "Pokémon card vending machine in Marin, near Neuchâtel" }
+  intro: { fr: "C'est la première machine du réseau dans le canton de Neuchâtel, au centre commercial de Marin.", en: "This is the network's first machine in the canton of Neuchâtel, in the Marin shopping centre." }
+  pres: { fr: "près de Neuchâtel", en: "near Neuchâtel" }
+  faq_ou: { fr: "près de Neuchâtel", en: "near Neuchâtel" }
 
 # ------------------------------------------------------------------
 # BELGIQUE — 5 machines dans des magasins Carrefour.
@@ -165,6 +453,7 @@
 # l'accueil et remplissent le tableau des pages machines.
 - id: be-tomberg
   pays: be
+  hote: carrefour
   nom: Carrefour Tomberg
   court: Woluwe-Saint-Lambert
   court_nl: Sint-Lambrechts-Woluwe
@@ -194,6 +483,7 @@
 
 - id: be-gosselies
   pays: be
+  hote: carrefour
   nom: Carrefour Gosselies
   court: Gosselies
   court_nl: Gosselies
@@ -223,6 +513,7 @@
 
 - id: be-zemst
   pays: be
+  hote: carrefour
   nom: Carrefour Zemst
   court: Malines
   court_nl: Mechelen
@@ -254,6 +545,7 @@
 
 - id: be-korbeek-lo
   pays: be
+  hote: carrefour
   nom: Carrefour Korbeek-Lo
   court: Korbeek-Lo
   court_nl: Korbeek-Lo
@@ -283,6 +575,7 @@
 
 - id: be-la-louviere
   pays: be
+  hote: carrefour
   nom: Carrefour La Louvière
   court: La Louvière
   court_nl: La Louvière

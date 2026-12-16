@@ -1,0 +1,81 @@
+{%- comment -%}
+  RÉSEAU : les chiffres du réseau, calculés depuis _data/machines.yml.
+  Appelé par head.html : ces variables existent donc dans toutes les pages,
+  tous les gabarits et tous les includes, sans rien ajouter aux pages.
+
+  Une machine dont « mise_en_service » est dans le futur est « à venir » : elle
+  est annoncée, mais pas comptée. Le site étant republié chaque matin (relevé
+  du stock), tout bascule tout seul le jour de la mise en service.
+
+  Tableaux de machines
+    rs_ch         machines suisses en service         rs_ch_avenir  suisses à venir
+    rs_be         machines belges en service          rs_be_avenir  belges à venir
+    rs_ge         en service dans le canton de Genève
+    rs_hors       en service en Suisse, hors canton de Genève
+    rs_ge_poste, rs_ge_kj    Genève : La Poste, King Jouet
+    rs_ge_courts  noms courts des machines du canton de Genève (« Rive », « Carouge »)
+    rs_poste, rs_kj, rs_cf   tout le réseau, par hôte (en service)
+  Nombres en toutes lettres, dans la langue de la page (« sept », « seven »)
+    rs_m_ge, rs_m_ge_poste, rs_m_ge_kj, rs_m_hors, rs_m_ch, rs_m_be, rs_m_avenir
+  Prochaine mise en service en Suisse (vide s'il n'y en a pas)
+    rs_avenir_date   « 1er janvier 2027 » dans la langue de la page
+    rs_avenir_jour   « 1er janvier »
+    rs_avenir_iso    « 2027-01-01 »
+    rs_prochaines    les machines suisses qui ouvrent ce jour-là
+{%- endcomment -%}
+{%- assign rs_lang = page.lang | default: "en" -%}
+{%- assign rs_nb = site.data.nombres[rs_lang] | default: site.data.nombres.en -%}
+{%- assign rs_auj = site.time | date: "%Y%m%d" | plus: 0 -%}
+{%- assign rs_vide = "" | split: "" -%}
+{%- assign rs_ch = rs_vide -%}{%- assign rs_ch_avenir = rs_vide -%}
+{%- assign rs_be = rs_vide -%}{%- assign rs_be_avenir = rs_vide -%}
+{%- assign rs_ge = rs_vide -%}{%- assign rs_hors = rs_vide -%}
+{%- assign rs_ge_poste = rs_vide -%}{%- assign rs_ge_kj = rs_vide -%}
+{%- assign rs_poste = rs_vide -%}{%- assign rs_kj = rs_vide -%}{%- assign rs_cf = rs_vide -%}
+{%- assign rs_avenir_iso = "" -%}
+{%- for rs_x in site.data.machines -%}
+  {%- assign rs_d = 0 -%}
+  {%- if rs_x.mise_en_service -%}{%- assign rs_d = rs_x.mise_en_service | date: "%Y%m%d" | plus: 0 -%}{%- endif -%}
+  {%- if rs_d > rs_auj -%}
+    {%- if rs_x.pays == "ch" -%}
+      {%- assign rs_ch_avenir = rs_ch_avenir | push: rs_x -%}
+      {%- assign rs_di = rs_x.mise_en_service | date: "%Y-%m-%d" -%}
+      {%- if rs_avenir_iso == "" or rs_di < rs_avenir_iso -%}{%- assign rs_avenir_iso = rs_di -%}{%- endif -%}
+    {%- elsif rs_x.pays == "be" -%}
+      {%- assign rs_be_avenir = rs_be_avenir | push: rs_x -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- if rs_x.pays == "ch" -%}
+      {%- assign rs_ch = rs_ch | push: rs_x -%}
+      {%- if rs_x.canton == "ge" -%}
+        {%- assign rs_ge = rs_ge | push: rs_x -%}
+        {%- if rs_x.hote == "la-poste" -%}{%- assign rs_ge_poste = rs_ge_poste | push: rs_x -%}{%- elsif rs_x.hote == "king-jouet" -%}{%- assign rs_ge_kj = rs_ge_kj | push: rs_x -%}{%- endif -%}
+      {%- else -%}
+        {%- assign rs_hors = rs_hors | push: rs_x -%}
+      {%- endif -%}
+    {%- elsif rs_x.pays == "be" -%}
+      {%- assign rs_be = rs_be | push: rs_x -%}
+    {%- endif -%}
+    {%- if rs_x.hote == "la-poste" -%}{%- assign rs_poste = rs_poste | push: rs_x -%}
+    {%- elsif rs_x.hote == "king-jouet" -%}{%- assign rs_kj = rs_kj | push: rs_x -%}
+    {%- elsif rs_x.hote == "carrefour" -%}{%- assign rs_cf = rs_cf | push: rs_x -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign rs_ge_courts = rs_ge | map: "court" -%}
+{%- assign rs_m_ge = rs_nb.mots[rs_ge.size] | default: rs_ge.size -%}
+{%- assign rs_m_ge_poste = rs_nb.mots[rs_ge_poste.size] | default: rs_ge_poste.size -%}
+{%- assign rs_m_ge_kj = rs_nb.mots[rs_ge_kj.size] | default: rs_ge_kj.size -%}
+{%- assign rs_m_hors = rs_nb.mots[rs_hors.size] | default: rs_hors.size -%}
+{%- assign rs_m_ch = rs_nb.mots[rs_ch.size] | default: rs_ch.size -%}
+{%- assign rs_m_be = rs_nb.mots[rs_be.size] | default: rs_be.size -%}
+{%- assign rs_m_avenir = rs_nb.mots[rs_ch_avenir.size] | default: rs_ch_avenir.size -%}
+{%- assign rs_avenir_date = "" -%}{%- assign rs_avenir_jour = "" -%}
+{%- assign rs_prochaines = rs_vide -%}
+{%- for rs_x in rs_ch_avenir -%}
+  {%- assign rs_di = rs_x.mise_en_service | date: "%Y-%m-%d" -%}
+  {%- if rs_di == rs_avenir_iso -%}{%- assign rs_prochaines = rs_prochaines | push: rs_x -%}{%- endif -%}
+{%- endfor -%}
+{%- if rs_avenir_iso != "" -%}
+  {%- capture rs_avenir_date -%}{%- include date.html d=rs_avenir_iso -%}{%- endcapture -%}
+  {%- capture rs_avenir_jour -%}{%- include date.html d=rs_avenir_iso sans_annee=true -%}{%- endcapture -%}
+{%- endif -%}

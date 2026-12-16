@@ -1,0 +1,37 @@
+# Cantons où le réseau a des machines, dans l'ordre d'affichage (carte de
+# l'accueil, onglets de Stock Live, page Distributeurs). Le champ « canton »
+# d'une machine de _data/machines.yml renvoie à un id d'ici.
+#
+# feries : jours où une machine du canton n'est jamais affichée « ouverte »,
+#   parce que les horaires des lieux changent ces jours-là. Une machine installée
+#   dans une filiale La Poste, ou marquée « ferie: ferme » dans machines.yml, est
+#   alors annoncée « Fermé (jour férié) » ; les autres « Jour férié : horaires à vérifier ».
+#   fixes   = mois-jour
+#   paques  = écart en jours avec le dimanche de Pâques
+#             (-2 Vendredi-Saint, 1 lundi de Pâques, 39 Ascension,
+#              50 lundi de Pentecôte, 60 Fête-Dieu)
+#   mobiles = jeune-genevois (jeudi après le 1er dimanche de septembre)
+#             lundi-du-jeune (lundi après le 3e dimanche de septembre)
+# Genève et Vaud : les jours fériés du canton. Fribourg et Neuchâtel : les
+# jours fériés du canton et les jours habituellement chômés (2 janvier,
+# lundis de Pâques et de Pentecôte, 26 décembre).
+- id: ge
+  nom: { fr: Genève, en: Geneva, nl: Genève, ar: جنيف }
+  # phrase affichée sous les horaires des machines installées dans une filiale La Poste
+  feries_txt: { fr: "Fermé les 9 jours fériés du canton de Genève, dont le Jeûne genevois et le 31 décembre.", en: "Closed on the 9 public holidays of the canton of Geneva, including the Jeûne genevois and 31 December." }
+  # jours fériés datés, pour les données structurées des pages machines (fermeture
+  # déclarée à Google). À prolonger chaque année : ajouter les dates de l'année suivante.
+  fermetures: [2026-01-01, 2026-04-03, 2026-04-06, 2026-05-14, 2026-05-25, 2026-08-01, 2026-09-10, 2026-12-25, 2026-12-31, 2027-01-01, 2027-03-26, 2027-03-29, 2027-05-06, 2027-05-17, 2027-08-01, 2027-09-09, 2027-12-25, 2027-12-31, 2028-01-01, 2028-04-14, 2028-04-17, 2028-05-25, 2028-06-05, 2028-08-01, 2028-09-07, 2028-12-25, 2028-12-31]
+  feries: { fixes: ["01-01", "08-01", "12-25", "12-31"], paques: [-2, 1, 39, 50], mobiles: [jeune-genevois] }
+- id: vd
+  nom: { fr: Vaud, en: Vaud, nl: Vaud, ar: فو }
+  # phrase et dates pour les machines du canton annoncées fermées les jours fériés (ferie: ferme)
+  feries_txt: { fr: "Fermé les 9 jours fériés du canton de Vaud, dont le 2 janvier et le lundi du Jeûne fédéral.", en: "Closed on the 9 public holidays of the canton of Vaud, including 2 January and the Monday after the Federal Fast." }
+  fermetures: [2026-01-01, 2026-01-02, 2026-04-03, 2026-04-06, 2026-05-14, 2026-05-25, 2026-08-01, 2026-09-21, 2026-12-25, 2027-01-01, 2027-01-02, 2027-03-26, 2027-03-29, 2027-05-06, 2027-05-17, 2027-08-01, 2027-09-20, 2027-12-25, 2028-01-01, 2028-01-02, 2028-04-14, 2028-04-17, 2028-05-25, 2028-06-05, 2028-08-01, 2028-09-18, 2028-12-25]
+  feries: { fixes: ["01-01", "01-02", "08-01", "12-25"], paques: [-2, 1, 39, 50], mobiles: [lundi-du-jeune] }
+- id: fr
+  nom: { fr: Fribourg, en: Fribourg, nl: Fribourg, ar: فريبورغ }
+  feries: { fixes: ["01-01", "01-02", "08-01", "08-15", "11-01", "12-08", "12-25", "12-26"], paques: [-2, 1, 39, 50, 60], mobiles: [] }
+- id: ne
+  nom: { fr: Neuchâtel, en: Neuchâtel, nl: Neuchâtel, ar: نوشاتيل }
+  feries: { fixes: ["01-01", "01-02", "03-01", "05-01", "08-01", "12-25", "12-26"], paques: [-2, 1, 39, 50], mobiles: [lundi-du-jeune] }

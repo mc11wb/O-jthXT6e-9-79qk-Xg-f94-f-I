@@ -13,7 +13,7 @@
 {%- assign bm_open_ok = site.data.pays | where: "id", bm_open | first -%}
 {%- unless bm_open_ok -%}{%- assign bm_open = site.data.pays.first.id -%}{%- endunless -%}
 {%- assign bm_active = site.data.pays | where: "statut", "actif" -%}
-{%- assign bm_published = site.data.machines.size -%}
+{%- assign bm_t = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en -%}
 <section class="bm" id="distributeurs" aria-labelledby="bm-title">
   <div class="bm-top">
     <div>
@@ -32,6 +32,12 @@
   {%- for c in site.data.pays %}
   {%- capture c_name %}in {{ c.en_dans | default: c.en }}{% endcapture -%}{%- if bm_fr -%}{%- assign c_name = c.dans -%}{%- endif -%}
   {%- assign c_machines = site.data.machines | where: "pays", c.id -%}
+  {%- comment -%} machines en service : celles dont la mise en service n'est pas dans le futur {%- endcomment -%}
+  {%- assign c_actives = 0 -%}
+  {%- for m in c_machines -%}
+    {%- assign c_d = 0 -%}{%- if m.mise_en_service -%}{%- assign c_d = m.mise_en_service | date: "%Y%m%d" | plus: 0 -%}{%- endif -%}
+    {%- if c_d <= rs_auj -%}{%- assign c_actives = c_actives | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
   {%- if page.machine -%}
     {%- assign c_first = c_machines | where: "id", page.machine -%}
     {%- assign c_rest = c_machines | where_exp: "m", "m.id != page.machine" -%}
@@ -40,7 +46,7 @@
   <div class="bm-panel" role="tabpanel" id="bmp-{{ c.id }}" aria-labelledby="bmt-{{ c.id }}" data-pays="{{ c.id }}"{% unless c.id == bm_open %} hidden{% endunless %}>
     {%- if c_machines.size > 0 %}
     <div class="bm-sub">
-      <p>{% if bm_fr %}{{ c_machines.size }} distributeurs en libre-service {{ c_name }}.{% else %}{{ c_machines.size }} self-service machines {{ c_name }}.{% endif %}</p>
+      <p>{% if bm_fr %}{{ c_actives }} distributeurs en libre-service {{ c_name }}.{% else %}{{ c_actives }} self-service machines {{ c_name }}.{% endif %}</p>
       <button type="button" class="bm-find" data-again="{% if bm_fr %}Actualiser{% else %}Refresh{% endif %}">{% if bm_fr %}Trouver le plus proche{% else %}Find the nearest{% endif %}</button>
     </div>
     <p class="bm-msg" role="status" aria-live="polite"></p>
@@ -50,14 +56,15 @@
       <li class="bm-row" data-lat="{{ mx_lat }}" data-lng="{{ mx_lng }}">
         <a href="{% if bm_fr %}{{ m.url }}{% else %}{{ m.url_en }}{% endif %}">
           <span class="bm-nm">{{ mx_nom }}<small>{{ mx_adresse }}{% if mx_temp %} · {{ mx_bref }}{% endif %}</small></span>
-          <span class="bm-side"><span class="bm-dist"></span>{% if m.live %}<span class="bm-live">{% if bm_fr %}Stock en direct{% else %}Live stock{% endif %}</span>{% endif %}</span>
+          {%- assign c_d = 0 -%}{%- if m.mise_en_service -%}{%- assign c_d = m.mise_en_service | date: "%Y%m%d" | plus: 0 -%}{%- endif %}
+          <span class="bm-side"><span class="bm-dist"></span>{% if c_d > rs_auj %}{% capture c_date %}{% include date.html d=m.mise_en_service sans_annee=true %}{% endcapture %}<span class="bm-soon">{{ bm_t.des_le | replace: "%date%", c_date }}</span>{% elsif m.live %}<span class="bm-live">{% if bm_fr %}Stock en direct{% else %}Live stock{% endif %}</span>{% endif %}</span>
         </a>
       </li>
       {%- endfor %}
     </ul>
     <div class="bm-actions">
       <a href="{{ bm_base }}stock.html?pays={{ c.id }}">{% if bm_fr %}Voir le stock en direct{% else %}See live stock{% endif %}</a>
-      <a href="{{ bm_base }}distributeurs-geneve.html">{% if bm_fr %}Adresses et horaires{% else %}Addresses and opening hours{% endif %}</a>
+      <a href="{{ bm_base }}{% if c.id == "be" %}distributeurs-belgique.html{% else %}distributeurs-geneve.html{% endif %}">{% if bm_fr %}Adresses et horaires{% else %}Addresses and opening hours{% endif %}</a>
     </div>
     {%- elsif c.statut == "actif" %}
     <div class="bm-note">

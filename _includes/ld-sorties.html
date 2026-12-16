@@ -1,0 +1,20 @@
+{%- comment -%}
+  DONNÉES STRUCTURÉES : la liste des sorties à venir de _data/sorties.yml
+  (ItemList). Paramètre nom = le nom de la liste.
+{%- endcomment -%}
+{%- assign lo_lang = page.lang | default: "en" -%}
+{%- assign lo_auj = site.time | date: "%Y%m%d" | plus: 0 -%}
+{%- assign lo_tri = site.data.sorties.liste | sort: "date" -%}
+{%- assign lo_av = "" | split: "" -%}
+{%- for s in lo_tri -%}{%- assign lo_d = s.date | date: "%Y%m%d" | plus: 0 -%}{%- if lo_d >= lo_auj -%}{%- assign lo_av = lo_av | push: s -%}{%- endif -%}{%- endfor -%}
+    {
+      "@type": "ItemList",
+      "name": {{ include.nom | jsonify }},
+      "numberOfItems": {{ lo_av.size }},
+      "itemListElement": [
+        {%- for s in lo_av %}
+        {%- capture lo_desc -%}{% include sortie-date.html s=s %}{% assign lo_n = s.note[lo_lang] | default: s.note.en %}{% if lo_n and lo_n != "" %} · {{ lo_n }}{% endif %}{%- endcapture %}
+        { "@type": "ListItem", "position": {{ forloop.index }}, "name": {{ s.titre[lo_lang] | default: s.titre.en | jsonify }}, "description": {{ lo_desc | strip | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }

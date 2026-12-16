@@ -1,10 +1,12 @@
 # Pages Belgique (_layouts/belgique.html) : une page par machine + la page
+# %n%, %m%, %N% et %villes% : nombre de machines belges en service et liste des lieux,
+# calculés depuis _data/machines.yml par _includes/be-texte.html.
 # « distributeurs-belgique.html ». Les adresses viennent de _data/machines.yml.
 # %nom% %adresse% %ville% sont remplacés par les données de la machine.
 fr:
   accueil_plus: "+5 machines bientôt dans d'autres magasins Carrefour"
   stock_bientot: "Stock live bientôt"
-  stock_txt: "Le stock de nos 5 machines belges, lu en direct dans les rails. Chaque machine a aussi sa page, avec l'adresse et l'itinéraire."
+  stock_txt: "Le stock de nos %n% machines belges, lu en direct dans les rails. Chaque machine a aussi sa page, avec l'adresse et l'itinéraire."
   # Stock Live, onglet Belgique (_includes/stock-be.html)
   sl_machines: "Machines actives"
   sl_instock: "Produits en stock"
@@ -23,10 +25,11 @@ fr:
   live_vide_court: "Épuisé"
   live_ko: "Le stock en direct est injoignable pour le moment. Réessayez dans quelques minutes."
   live_moins: "Voir moins"
-  liste_titre: "Distributeurs de cartes Pokémon en Belgique : 5 Carrefour | BoosterStop"
-  liste_desc: "Les 5 distributeurs BoosterStop en Belgique : Woluwe-Saint-Lambert, Gosselies, Malines, Korbeek-Lo et La Louvière. Boosters Pokémon, One Piece et Magic scellés, en libre-service chez Carrefour."
+  liste_titre: "Distributeurs de cartes Pokémon en Belgique : %n% Carrefour | BoosterStop"
+  liste_desc: "%n% distributeurs BoosterStop en Belgique : %villes%. Boosters scellés chez Carrefour, stock en direct."
+  liste_desc_long: "%n% distributeurs BoosterStop en Belgique, chez Carrefour, à Bruxelles, en Flandre et en Wallonie. Boosters Pokémon, One Piece et Magic scellés, stock en direct."
   liste_h1: "Nos distributeurs en Belgique"
-  liste_lead: "Cinq machines BoosterStop sont en service en Belgique, dans des magasins Carrefour : à Bruxelles, en Flandre et en Wallonie. Boosters, displays et coffrets scellés, issus des distributeurs officiels, en libre-service."
+  liste_lead: "%N% machines BoosterStop sont en service en Belgique, dans des magasins Carrefour : à Bruxelles, en Flandre et en Wallonie. Boosters, displays et coffrets scellés, issus des distributeurs officiels, en libre-service."
   voir_page: "Voir la machine"
   ensuite_h: "Et ensuite ?"
   ensuite_txt: "Cinq nouvelles machines arrivent très bientôt en Belgique, toujours dans des magasins Carrefour."
@@ -35,7 +38,8 @@ fr:
   commerce_lien: "Accueillir une machine"
   fil: "Fil d'Ariane"
   fil_liste: "Distributeurs en Belgique"
-  desc: "Boosters Pokémon, One Piece et Magic scellés en libre-service dans le %nom%, %adresse%. Produits de distributeurs officiels, accès aux heures du magasin."
+  desc: "Boosters Pokémon, One Piece et Magic scellés, en libre-service dans le %nom%, %adresse%."
+  desc_live: "Boosters Pokémon, One Piece et Magic scellés, en libre-service dans le %nom%, %adresse%. Stock en direct."
   ou: "Dans le %nom%, %adresse%."
   ou2: "Boosters, displays et coffrets scellés en libre-service, issus des distributeurs officiels."
   live_titre: "Disponible en ce moment"
@@ -63,15 +67,15 @@ fr:
     - { q: "Où acheter des cartes Pokémon à %ville% ?", a: "Dans le distributeur BoosterStop du %nom%, %adresse%. Il fonctionne en libre-service pendant les heures d'ouverture du magasin." }
     - { q: "Les cartes sont-elles authentiques ?", a: "Oui. Tous les produits proviennent de distributeurs officiels, dans leur emballage d'origine scellé." }
     - { q: "Peut-on voir le stock avant de venir ?", a: "Oui. L'inventaire en direct de la machine est affiché sur cette page et sur la page Stock Live." }
-    - { q: "Y a-t-il d'autres distributeurs en Belgique ?", a: "Oui, cinq au total, tous dans des magasins Carrefour : Woluwe-Saint-Lambert, Gosselies, Malines, Korbeek-Lo et La Louvière." }
+    - { q: "Y a-t-il d'autres distributeurs en Belgique ?", a: "Oui, %m% au total, tous dans des magasins Carrefour : %villes%." }
   liste_faq:
-    - { q: "Où trouver un distributeur de cartes Pokémon en Belgique ?", a: "Dans l'un des cinq distributeurs BoosterStop installés chez Carrefour : Woluwe-Saint-Lambert (Bruxelles), Gosselies, Malines, Korbeek-Lo et La Louvière." }
+    - { q: "Où trouver un distributeur de cartes Pokémon en Belgique ?", a: "Dans l'un des %m% distributeurs BoosterStop installés chez Carrefour : %villes%." }
     - { q: "Les produits sont-ils officiels ?", a: "Oui. Tout est scellé d'origine et acheté aux distributeurs officiels de chaque licence." }
 
 nl:
   accueil_plus: "+5 automaten binnenkort in andere Carrefour-winkels"
   stock_bientot: "Live voorraad binnenkort"
-  stock_txt: "De voorraad van onze 5 Belgische automaten, live uitgelezen uit de vakken. Elke automaat heeft ook een eigen pagina met het adres en de routebeschrijving."
+  stock_txt: "De voorraad van onze %n% Belgische automaten, live uitgelezen uit de vakken. Elke automaat heeft ook een eigen pagina met het adres en de routebeschrijving."
   # Stock Live, onglet Belgique (_includes/stock-be.html)
   sl_machines: "Actieve automaten"
   sl_instock: "Producten op voorraad"
@@ -90,10 +94,11 @@ nl:
   live_vide_court: "Uitverkocht"
   live_ko: "De live voorraad is nu niet bereikbaar. Probeer het over enkele minuten opnieuw."
   live_moins: "Minder tonen"
-  liste_titre: "Pokémon-kaartautomaten in België: 5 Carrefour-winkels | BoosterStop"
-  liste_desc: "De 5 BoosterStop-automaten in België: Sint-Lambrechts-Woluwe, Gosselies, Mechelen, Korbeek-Lo en La Louvière. Verzegelde Pokémon-, One Piece- en Magic-boosters in selfservice bij Carrefour."
+  liste_titre: "Pokémon-kaartautomaten in België: %n% Carrefour-winkels | BoosterStop"
+  liste_desc: "De %n% BoosterStop-automaten in België: %villes%. Verzegelde boosters bij Carrefour, live voorraad."
+  liste_desc_long: "%n% BoosterStop-automaten in België, bij Carrefour, in Brussel, Vlaanderen en Wallonië. Verzegelde Pokémon-, One Piece- en Magic-boosters, live voorraad."
   liste_h1: "Onze automaten in België"
-  liste_lead: "Vijf BoosterStop-automaten zijn in gebruik in België, in Carrefour-winkels: in Brussel, Vlaanderen en Wallonië. Verzegelde boosters, displays en boxen van officiële distributeurs, in selfservice."
+  liste_lead: "%N% BoosterStop-automaten zijn in gebruik in België, in Carrefour-winkels: in Brussel, Vlaanderen en Wallonië. Verzegelde boosters, displays en boxen van officiële distributeurs, in selfservice."
   voir_page: "Bekijk de automaat"
   ensuite_h: "En daarna?"
   ensuite_txt: "Binnenkort komen er vijf nieuwe automaten bij in België, opnieuw in Carrefour-winkels."
@@ -102,7 +107,8 @@ nl:
   commerce_lien: "Een automaat plaatsen"
   fil: "Kruimelpad"
   fil_liste: "Automaten in België"
-  desc: "Verzegelde Pokémon-, One Piece- en Magic-boosters in selfservice in de %nom%, %adresse%. Producten van officiële distributeurs, toegankelijk tijdens de openingsuren."
+  desc: "Verzegelde Pokémon-, One Piece- en Magic-boosters in selfservice in de %nom%, %adresse%."
+  desc_live: "Verzegelde Pokémon-, One Piece- en Magic-boosters in selfservice in de %nom%, %adresse%. Live voorraad."
   ou: "In de %nom%, %adresse%."
   ou2: "Verzegelde boosters, displays en boxen in selfservice, van officiële distributeurs."
   live_titre: "Nu beschikbaar"
@@ -130,15 +136,15 @@ nl:
     - { q: "Waar koop ik Pokémon-kaarten in %ville%?", a: "In de BoosterStop-automaat van de %nom%, %adresse%. Hij werkt in selfservice tijdens de openingsuren van de winkel." }
     - { q: "Zijn de kaarten echt?", a: "Ja. Alle producten komen van officiële distributeurs, in hun originele verzegelde verpakking." }
     - { q: "Kan ik de voorraad bekijken voor ik kom?", a: "Ja. De live voorraad van de automaat staat op deze pagina en op de pagina Live voorraad." }
-    - { q: "Zijn er nog andere automaten in België?", a: "Ja, vijf in totaal, allemaal in Carrefour-winkels: Sint-Lambrechts-Woluwe, Gosselies, Mechelen, Korbeek-Lo en La Louvière." }
+    - { q: "Zijn er nog andere automaten in België?", a: "Ja, %m% in totaal, allemaal in Carrefour-winkels: %villes%." }
   liste_faq:
-    - { q: "Waar vind ik een Pokémon-kaartautomaat in België?", a: "In een van de vijf BoosterStop-automaten bij Carrefour: Sint-Lambrechts-Woluwe (Brussel), Gosselies, Mechelen, Korbeek-Lo en La Louvière." }
+    - { q: "Waar vind ik een Pokémon-kaartautomaat in België?", a: "In een van de %m% BoosterStop-automaten bij Carrefour: %villes%." }
     - { q: "Zijn de producten officieel?", a: "Ja. Alles is fabrieksverzegeld en gekocht bij de officiële distributeurs van elke licentie." }
 
 en:
   accueil_plus: "+5 machines coming soon in more Carrefour stores"
   stock_bientot: "Live stock soon"
-  stock_txt: "The stock of our 5 Belgian machines, read live from the slots. Each machine also has its own page with the address and directions."
+  stock_txt: "The stock of our %n% Belgian machines, read live from the slots. Each machine also has its own page with the address and directions."
   # Stock Live, onglet Belgique (_includes/stock-be.html)
   sl_machines: "Machines live"
   sl_instock: "Products in stock"
@@ -157,10 +163,11 @@ en:
   live_vide_court: "Sold out"
   live_ko: "Live stock is unreachable right now. Please try again in a few minutes."
   live_moins: "Show less"
-  liste_titre: "Pokémon card vending machines in Belgium: 5 Carrefour stores | BoosterStop"
-  liste_desc: "The 5 BoosterStop machines in Belgium: Woluwe-Saint-Lambert, Gosselies, Mechelen, Korbeek-Lo and La Louvière. Sealed Pokémon, One Piece and Magic boosters, self-service at Carrefour."
+  liste_titre: "Pokémon card vending machines in Belgium: %n% Carrefour stores | BoosterStop"
+  liste_desc: "The %n% BoosterStop machines in Belgium: %villes%. Sealed boosters at Carrefour, live stock."
+  liste_desc_long: "%n% BoosterStop machines in Belgium, at Carrefour stores in Brussels, Flanders and Wallonia. Sealed Pokémon, One Piece and Magic boosters, live stock."
   liste_h1: "Our machines in Belgium"
-  liste_lead: "Five BoosterStop machines are running in Belgium, inside Carrefour stores: in Brussels, Flanders and Wallonia. Sealed boosters, displays and boxes from official distributors, self-service."
+  liste_lead: "%N% BoosterStop machines are running in Belgium, inside Carrefour stores: in Brussels, Flanders and Wallonia. Sealed boosters, displays and boxes from official distributors, self-service."
   voir_page: "See the machine"
   ensuite_h: "What's next?"
   ensuite_txt: "Five more machines are arriving very soon in Belgium, again inside Carrefour stores."
@@ -169,7 +176,8 @@ en:
   commerce_lien: "Host a machine"
   fil: "Breadcrumb"
   fil_liste: "Machines in Belgium"
-  desc: "Sealed Pokémon, One Piece and Magic boosters, self-service inside %nom%, %adresse%. Products from official distributors, open during store hours."
+  desc: "Sealed Pokémon, One Piece and Magic boosters, self-service inside %nom%, %adresse%."
+  desc_live: "Sealed Pokémon, One Piece and Magic boosters, self-service inside %nom%, %adresse%. Live stock."
   ou: "Inside %nom%, %adresse%."
   ou2: "Sealed boosters, displays and boxes, self-service, from official distributors."
   live_titre: "Available right now"
@@ -197,16 +205,16 @@ en:
     - { q: "Where can I buy Pokémon cards in %ville%?", a: "At the BoosterStop machine inside %nom%, %adresse%. It works in self-service during the store's opening hours." }
     - { q: "Are the cards authentic?", a: "Yes. Every product comes from official distributors, in its original sealed packaging." }
     - { q: "Can I check the stock before I go?", a: "Yes. The machine's live inventory is shown on this page and on the Live Stock page." }
-    - { q: "Are there other machines in Belgium?", a: "Yes, five in total, all inside Carrefour stores: Woluwe-Saint-Lambert, Gosselies, Mechelen, Korbeek-Lo and La Louvière." }
+    - { q: "Are there other machines in Belgium?", a: "Yes, %m% in total, all inside Carrefour stores: %villes%." }
   liste_faq:
-    - { q: "Where can I find a Pokémon card vending machine in Belgium?", a: "At one of the five BoosterStop machines inside Carrefour stores: Woluwe-Saint-Lambert (Brussels), Gosselies, Mechelen, Korbeek-Lo and La Louvière." }
+    - { q: "Where can I find a Pokémon card vending machine in Belgium?", a: "At one of the %m% BoosterStop machines inside Carrefour stores: %villes%." }
     - { q: "Are the products official?", a: "Yes. Everything is factory-sealed and bought from each license's official distributors." }
 
 # العربية
 ar:
   accueil_plus: "+5 أجهزة قريباً في متاجر كارفور أخرى"
   stock_bientot: المخزون المباشر قريباً
-  stock_txt: "مخزون أجهزتنا الخمسة في بلجيكا، يُقرأ مباشرة من الخانات. لكل جهاز أيضاً صفحته الخاصة مع العنوان والاتجاهات."
+  stock_txt: "مخزون أجهزتنا في بلجيكا (%n%)، يُقرأ مباشرة من الخانات. لكل جهاز أيضاً صفحته الخاصة مع العنوان والاتجاهات."
   # Stock Live, onglet Belgique (_includes/stock-be.html)
   sl_machines: "أجهزة تعمل"
   sl_instock: "منتجات متوفرة"
@@ -225,10 +233,10 @@ ar:
   live_vide_court: "نفد المخزون"
   live_ko: "تعذّر الوصول إلى المخزون المباشر حالياً. حاول مجدداً بعد دقائق."
   live_moins: "عرض أقل"
-  liste_titre: 'أجهزة بيع بطاقات بوكيمون في بلجيكا: 5 متاجر كارفور | BoosterStop'
-  liste_desc: 'أجهزة BoosterStop الخمسة في بلجيكا: Woluwe-Saint-Lambert وGosselies وMechelen وKorbeek-Lo وLa Louvière. عبوات بوستر مختومة من بوكيمون وون بيس وماجيك، بالخدمة الذاتية في كارفور.'
+  liste_titre: 'أجهزة بيع بطاقات بوكيمون في بلجيكا: %n% متاجر كارفور | BoosterStop'
+  liste_desc: 'أجهزة BoosterStop في بلجيكا (%n%): %villes%. عبوات بوستر مختومة من بوكيمون وون بيس وماجيك، بالخدمة الذاتية في كارفور.'
   liste_h1: أجهزتنا في بلجيكا
-  liste_lead: 'خمسة أجهزة BoosterStop تعمل في بلجيكا داخل متاجر كارفور: في بروكسل وفلاندرز ووالونيا. عبوات بوستر وصناديق ديسبلاي وصناديق مختومة من الموزعين الرسميين، بالخدمة الذاتية.'
+  liste_lead: '%n% من أجهزة BoosterStop تعمل في بلجيكا داخل متاجر كارفور: في بروكسل وفلاندرز ووالونيا. عبوات بوستر وصناديق ديسبلاي وصناديق مختومة من الموزعين الرسميين، بالخدمة الذاتية.'
   voir_page: شاهد الجهاز
   ensuite_h: ما التالي؟
   ensuite_txt: "خمسة أجهزة جديدة تصل قريباً جداً إلى بلجيكا، داخل متاجر كارفور أيضاً."
@@ -269,9 +277,9 @@ ar:
   - q: هل يمكنني التحقق من المخزون قبل الذهاب؟
     a: 'نعم. المخزون المباشر للجهاز معروض في هذه الصفحة وفي صفحة المخزون المباشر.'
   - q: هل توجد أجهزة أخرى في بلجيكا؟
-    a: 'نعم، خمسة في المجموع، كلها داخل متاجر كارفور: Woluwe-Saint-Lambert وGosselies وMechelen وKorbeek-Lo وLa Louvière.'
+    a: 'نعم، %n% في المجموع، كلها داخل متاجر كارفور: %villes%.'
   liste_faq:
   - q: أين أجد جهاز بيع بطاقات بوكيمون في بلجيكا؟
-    a: 'في أحد أجهزة BoosterStop الخمسة داخل متاجر كارفور: Woluwe-Saint-Lambert (بروكسل) وGosselies وMechelen وKorbeek-Lo وLa Louvière.'
+    a: 'في أحد أجهزة BoosterStop داخل متاجر كارفور (%n%): %villes%.'
   - q: هل المنتجات رسمية؟
     a: نعم. كل شيء مختوم من المصنع ومشترى من الموزعين الرسميين لكل ترخيص.

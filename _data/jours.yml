@@ -1,0 +1,43 @@
+# Jours de la semaine, du lundi au dimanche, pour les horaires des machines
+# (_includes/horaires.html). Une ligne par usage :
+#   court     cartes et listes : « 09:00–19:00 · sam. 09:00–18:00 »
+#   bulle     bulles de la carte : « Lun–Ven 09h00–18h00 »
+#   bulle_fin fin d'une plage dans une bulle (« Ma–vr » en néerlandais)
+#   texte     llms.txt : « lun-ven 09:00-18:00 »
+#   long      tableaux des pages machines
+fr:
+  court: ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
+  bulle: [Lun, Mar, Mer, Jeu, Ven, Sam, Dim]
+  bulle_fin: [Lun, Mar, Mer, Jeu, Ven, Sam, Dim]
+  texte: [lun, mar, mer, jeu, ven, sam, dim]
+  long: [Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi, Dimanche]
+  ferme: Fermé
+  dimanche_ferme: dimanche fermé
+  tous: "7 j/7"
+en:
+  court: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+  bulle: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+  bulle_fin: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+  texte: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+  long: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+  ferme: Closed
+  dimanche_ferme: closed on Sundays
+  tous: "every day"
+nl:
+  court: [ma, di, wo, do, vr, za, zo]
+  bulle: [Ma, Di, Wo, Do, Vr, Za, Zo]
+  bulle_fin: [ma, di, wo, do, vr, za, zo]
+  texte: [ma, di, wo, do, vr, za, zo]
+  long: [Maandag, Dinsdag, Woensdag, Donderdag, Vrijdag, Zaterdag, Zondag]
+  ferme: Gesloten
+  dimanche_ferme: zondag gesloten
+  tous: "elke dag"
+ar:
+  court: [الاثنين, الثلاثاء, الأربعاء, الخميس, الجمعة, السبت, الأحد]
+  bulle: [الاثنين, الثلاثاء, الأربعاء, الخميس, الجمعة, السبت, الأحد]
+  bulle_fin: [الاثنين, الثلاثاء, الأربعاء, الخميس, الجمعة, السبت, الأحد]
+  texte: [الاثنين, الثلاثاء, الأربعاء, الخميس, الجمعة, السبت, الأحد]
+  long: [الاثنين, الثلاثاء, الأربعاء, الخميس, الجمعة, السبت, الأحد]
+  ferme: مغلق
+  dimanche_ferme: مغلق يوم الأحد
+  tous: "كل يوم"
