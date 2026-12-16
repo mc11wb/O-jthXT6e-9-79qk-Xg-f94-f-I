@@ -62,7 +62,7 @@ Nevertheless, Radiance could give Renekton a new way to approach the game. Rathe
 
 We built an example deck to capitalise on Coalesced Energy. The goal is to find it early and use Renekton's ability to develop the board quickly. Try it and see how it performs: import it on [Rift Atlas](https://riftatlas.com/) with the code **5JVEYH** or through [this direct link](https://play.riftatlas.com/p/5JVEYH).
 
-![Renekton Energy decklist for Riftbound Radiance, shown on Rift Atlas](/assets/blog/riftbound-radiance-renekton-energy-decklist.jpg)
+![Renekton Energy decklist for Riftbound Radiance, shown on Rift Atlas](/assets/blog/riftbound-radiance-renekton-energy-decklist.jpg){: width="1378" height="775" loading="lazy" decoding="async"}
 
 **Legend:** Renekton, Butcher of the Sands · **Champion:** Renekton, Rage Fueled
 

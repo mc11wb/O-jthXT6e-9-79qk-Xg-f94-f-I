@@ -2,244 +2,21 @@
 lang: en
 page: stock
 ---
-{%- include machine.html id="thonex" -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 {% include head.html %}
 <title>Live stock of our TCG vending machines | BoosterStop</title>
-<meta name="description" content="Real-time stock of the BoosterStop machines in Geneva, slot by slot. See what is inside each machine, request a restock or suggest a new product.">
+<meta name="description" content="Real-time stock of the BoosterStop machines in Switzerland and Belgium, slot by slot. See what is inside each machine, request a restock or suggest a product.">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BoosterStop">
 <meta property="og:title" content="Live stock | BoosterStop">
-<meta property="og:description" content="Real-time inventory of every connected BoosterStop machine in Geneva.">
+<meta property="og:description" content="Real-time inventory of every connected BoosterStop machine, in Switzerland and Belgium.">
 <meta property="og:url" content="https://boosterstop.com/stock.html">
 <meta property="og:image" content="https://boosterstop.com/logo.png">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --black: #120F2A; --white: #f4f2ee; --yellow: #FFD000;
-    --yellow-dim: rgba(255,208,0,0.12); --gray: #1E1A3A;
-    --gray-mid: #2e2a50; --text-muted: #8888aa; --radius: 4px;
-    --red: #E8183C; --red-dim: rgba(232,24,60,0.12);
-    --green: #22c55e; --orange: #f59e0b;
-  }
-  html { scroll-behavior: smooth; }
-  body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.6; font-size: 15px; background-image: radial-gradient(ellipse at 80% 10%, rgba(232,24,60,0.06) 0%, transparent 50%), radial-gradient(ellipse at 20% 80%, rgba(42,31,94,0.3) 0%, transparent 60%); }
-
-  /* NAV : surcharge du header commun (site.css) — nav collante propre à cette page */
-  nav { position: sticky; top: 0; left: auto; right: auto; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(18,15,42,0.95); backdrop-filter: blur(12px); }
-  .nav-logo { display: flex; align-items: center; text-decoration: none; }
-  .nav-logo img { height: 26px; width: auto; }
-  .nav-right { display: flex; align-items: center; gap: 24px; }
-  nav ul { list-style: none; display: flex; gap: 24px; }
-  nav ul a { color: var(--text-muted); text-decoration: none; font-size: 13px; letter-spacing: 0.5px; transition: color 0.2s; }
-  nav ul a:hover { color: var(--white); }
-  nav ul a.active { color: var(--red); }
-
-  /* PAGE HEADER */
-  .page-header { max-width: 1200px; margin: 0 auto; padding: 48px 48px 24px; }
-  .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(38px, 5vw, 58px); line-height: 1; }
-  .page-title span { color: var(--red); }
-  .page-sub { color: var(--text-muted); font-size: 14px; margin-top: 10px; max-width: 640px; }
-  .header-meta { display: flex; align-items: center; gap: 18px; margin-top: 18px; flex-wrap: wrap; }
-  .last-update { font-size: 12px; color: var(--text-muted); letter-spacing: 0.5px; }
-  .last-update b { color: var(--yellow); font-weight: 500; }
-  .refresh-btn { background: none; border: 1px solid var(--gray-mid); color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 16px; border-radius: 2px; cursor: pointer; transition: all 0.2s; }
-  .refresh-btn:hover { border-color: var(--red); color: var(--red); }
-
-  /* COUNTRY TABS */
-  .country-tabs-wrap { position: relative; max-width: 1200px; margin: 0 auto; padding: 0 48px; }
-  .country-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--gray-mid); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .country-tabs::-webkit-scrollbar { display: none; }
-  .country-tab { background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: 1px; padding: 12px 18px; cursor: pointer; transition: all 0.2s; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
-  .country-tab:hover { color: var(--white); }
-  .country-tab.active { color: var(--red); border-bottom-color: var(--red); }
-  .country-tab .soon-pill { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; background: var(--gray); border: 1px solid var(--gray-mid); color: var(--text-muted); padding: 2px 7px; border-radius: 20px; }
-
-  /* STATS BAR */
-  .stats-bar { max-width: 1200px; margin: 0 auto; padding: 24px 48px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
-  .stat { background: var(--gray); padding: 18px 22px; border-top: 2px solid var(--red); }
-  .stat-value { font-family: 'Bebas Neue', sans-serif; font-size: 34px; line-height: 1; }
-  .stat-value.green { color: var(--green); }
-  .stat-value.orange { color: var(--orange); }
-  .stat-value.red { color: var(--red); }
-  .stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-top: 6px; }
-
-  /* MACHINE SELECTOR + MAP */
-  .machine-select-zone { max-width: 1200px; margin: 0 auto; padding: 28px 48px 0; }
-  .zone-label { font-size: 11px; letter-spacing: 4px; color: var(--red); text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
-  .zone-label::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--red); }
-  .machine-tabs { display: flex; gap: 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-bottom: 0; }
-  .machine-tabs::-webkit-scrollbar { display: none; }
-  .machine-tab { flex: 1; min-width: 150px; background: var(--gray); border: 1px solid var(--gray-mid); border-bottom: none; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: 12.5px; letter-spacing: 0.5px; padding: 13px 16px; cursor: pointer; transition: all 0.2s; border-radius: var(--radius) var(--radius) 0 0; display: flex; align-items: center; gap: 9px; white-space: nowrap; text-align: left; }
-  .machine-tab:hover:not(.active) { color: var(--white); border-color: rgba(232,24,60,0.4); }
-  .machine-tab.active { background: rgba(232,24,60,0.08); border-color: var(--red); color: var(--white); font-weight: 400; }
-  .mt-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gray-mid); flex-shrink: 0; transition: all 0.2s; }
-  .machine-tab.active .mt-dot { background: var(--red); box-shadow: 0 0 8px rgba(232,24,60,0.7); }
-  .mt-label { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-  .mt-name { font-size: 12.5px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mt-sub { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
-  .machine-tab.active .mt-sub { color: var(--red); }
-  /* Machine installée mais stock live pas encore connecté */
-  .machine-tab.soon .mt-dot { background: transparent; border: 1px dashed var(--text-muted); }
-  .machine-tab.soon.active .mt-dot { background: var(--yellow); border: none; box-shadow: 0 0 8px rgba(255,208,0,0.6); }
-  .mt-soon { font-size: 8.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--yellow); }
-  .machine-soon-msg { border: 1px dashed var(--gray-mid); border-radius: var(--radius); padding: 44px 28px; text-align: center; }
-  .machine-soon-msg .msm-icon { font-size: 34px; margin-bottom: 10px; }
-  .machine-soon-msg .msm-title { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 1.5px; color: var(--white); }
-  .machine-soon-msg .msm-sub { color: var(--text-muted); font-size: 13.5px; max-width: 440px; margin: 8px auto 0; line-height: 1.7; }
-  .stock-map-wrap { border: 1px solid var(--gray-mid); border-radius: 0 0 0 0; overflow: hidden; height: 300px; position: relative; }
-  #stockMap { width: 100%; height: 100%; }
-  .machine-tab[hidden] { display: none; }
-
-  /* SÉLECTEUR DE VILLE (carte Suisse) : Genève / Lausanne, posé sur la carte */
-  .map-cities { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 2; display: flex; gap: 6px; }
-  .map-city { background: rgba(18,15,42,0.94); border: 1px solid var(--gray-mid); color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 14px; border-radius: 2px; cursor: pointer; transition: color 0.2s, border-color 0.2s; line-height: 1; }
-  .map-city:hover { color: var(--white); border-color: rgba(232,24,60,0.5); }
-  .map-city.active { border-color: var(--red); color: var(--red); }
-  .map-city:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-  .map-city-n { display: inline-block; margin-inline-start: 7px; min-width: 18px; padding: 2px 5px; border-radius: 2px; background: rgba(255,255,255,0.07); color: var(--white); font-size: 10px; letter-spacing: 0; text-align: center; }
-  .map-city.active .map-city-n { background: rgba(232,24,60,0.18); color: var(--red); }
-  @media (max-width: 768px) {
-    .map-cities { top: 10px; inset-inline-start: 10px; gap: 5px; }
-    .map-city { font-size: 10px; letter-spacing: 1px; padding: 7px 10px; }
-  }
-  .selected-machine-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: var(--gray); border: 1px solid var(--gray-mid); border-top: none; border-radius: 0 0 var(--radius) var(--radius); padding: 14px 20px; }
-  .smc-left { display: flex; align-items: center; gap: 12px; }
-  .smc-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px rgba(232,24,60,0.7); }
-  .smc-name { font-size: 14px; font-weight: 500; color: var(--white); }
-  .smc-addr { font-size: 12px; color: var(--text-muted); }
-  .smc-note { font-size: 12.5px; line-height: 1.45; color: var(--yellow); margin-top: 4px; max-width: 60ch; }
-  .smc-note:empty { display: none; }
-  .smc-hint { font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; }
-
-  /* GOOGLE MAPS POPUP */
-  .gm-style .gm-style-iw-c { background: #1E1A3A !important; border: 1px solid var(--red) !important; border-radius: 4px !important; padding: 0 !important; box-shadow: 0 4px 24px rgba(0,0,0,0.8) !important; }
-  .gm-style-iw-chr { display: none !important; }
-  .gm-style .gm-style-iw-d { overflow: hidden !important; }
-  .bs-map-pop { padding: 10px 14px; font-family: 'DM Sans', sans-serif; }
-  .bs-map-pop-name { font-size: 12px; font-weight: 500; color: #f4f2ee; }
-  .bs-map-pop-addr { font-size: 11px; color: #888; margin-top: 2px; }
-  .bs-map-pop-btn { display: block; margin-top: 8px; background: rgba(232,24,60,0.1); border: 1px solid rgba(232,24,60,0.4); color: #E8183C; font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 10px; border-radius: 2px; text-align: center; cursor: pointer; transition: background 0.2s; }
-  .bs-map-pop-btn:hover { background: rgba(232,24,60,0.2); }
-
-  /* MACHINE VIEW / FLOORS */
-  .machine-view { max-width: 1200px; margin: 0 auto; padding: 28px 48px 60px; }
-  .mv-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-  .mv-title { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 1px; }
-  .mv-title span { color: var(--red); }
-  .new-product-btn { background: var(--yellow); color: var(--black); border: none; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 18px; border-radius: 2px; cursor: pointer; transition: opacity 0.2s, transform 0.15s; }
-  .new-product-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-  .floor { margin-bottom: 22px; }
-  .floor-label { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
-  .floor-label::after { content: ''; flex: 1; height: 1px; background: var(--gray-mid); }
-  .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-  .slot { background: var(--gray); border: 1px solid var(--gray-mid); border-radius: var(--radius); padding: 10px; cursor: pointer; transition: border-color 0.2s, transform 0.15s; position: relative; overflow: hidden; }
-  .slot:hover { border-color: rgba(232,24,60,0.55); transform: translateY(-2px); }
-  .slot-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
-  .slot-num { font-size: 10px; letter-spacing: 1.5px; color: var(--text-muted); }
-  .slot-dot { width: 8px; height: 8px; border-radius: 50%; }
-  .slot-dot.ok { background: var(--green); box-shadow: 0 0 6px rgba(34,197,94,0.6); }
-  .slot-dot.low { background: var(--orange); box-shadow: 0 0 6px rgba(245,158,11,0.6); }
-  .slot-dot.empty { background: var(--red); box-shadow: 0 0 6px rgba(232,24,60,0.6); }
-  .slot-dot.unconfigured { background: var(--gray-mid); }
-  .slot-img { width: 100%; height: 72px; object-fit: contain; background: rgba(0,0,0,0.25); border-radius: 2px; margin-bottom: 7px; }
-  .slot-img.ph { display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--gray-mid); }
-  .slot-name { font-size: 11.5px; line-height: 1.35; color: var(--white); min-height: 30px; margin-bottom: 7px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .slot-name.muted { color: var(--text-muted); font-style: italic; }
-  .slot-bar { height: 3px; background: rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden; margin-bottom: 6px; }
-  .slot-bar i { display: block; height: 100%; border-radius: 3px; }
-  .slot-bar i.ok { background: var(--green); }
-  .slot-bar i.low { background: var(--orange); }
-  .slot-bar i.empty { background: var(--red); }
-  .slot-foot { display: flex; align-items: center; justify-content: space-between; }
-  .slot-count { font-size: 11px; color: var(--text-muted); }
-  .slot-count b { color: var(--white); font-weight: 500; }
-  .slot-price { font-family: 'Bebas Neue', sans-serif; font-size: 15px; color: var(--yellow); letter-spacing: 0.5px; }
-
-  /* STATE MESSAGES */
-  .state-msg { max-width: 1200px; margin: 0 auto; padding: 60px 48px; text-align: center; color: var(--text-muted); font-size: 14px; }
-  .state-msg .spin { display: inline-block; width: 26px; height: 26px; border: 2px solid var(--gray-mid); border-top-color: var(--red); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 14px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* COMING SOON COUNTRY */
-  .coming-soon-country { max-width: 1200px; margin: 0 auto; padding: 60px 48px 90px; display: none; }
-  .csc-inner { border: 1px dashed var(--gray-mid); border-radius: var(--radius); padding: 56px 32px; text-align: center; }
-  .csc-flag { font-size: 44px; margin-bottom: 12px; }
-  .csc-title { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 2px; }
-  .csc-sub { color: var(--text-muted); font-size: 14px; max-width: 460px; margin: 10px auto 24px; line-height: 1.7; }
-  .notify-form { display: flex; gap: 8px; max-width: 380px; margin: 0 auto; }
-  .notify-form input { flex: 1; background: var(--gray); border: 1px solid var(--gray-mid); border-radius: var(--radius); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 13px; padding: 12px 14px; outline: none; transition: border-color 0.2s; }
-  .notify-form input:focus { border-color: var(--red); }
-  .notify-form input::placeholder { color: #555; }
-  .notify-form button { background: var(--red); color: var(--white); border: none; font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; padding: 12px 18px; border-radius: var(--radius); cursor: pointer; transition: opacity 0.2s; white-space: nowrap; }
-  .notify-form button:hover { opacity: 0.9; }
-  .notify-ok { display: none; color: var(--green); font-size: 13px; margin-top: 12px; }
-  .be-stock-links { list-style: none; margin: 18px auto 0; padding: 0; max-width: 520px; text-align: left; }
-  .be-stock-links li { padding: 9px 0; border-top: 1px solid var(--gray-mid); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; }
-  .be-stock-links a { color: var(--white); text-underline-offset: 3px; }
-  .be-stock-links span { color: var(--text-muted); }
-  .csc-partner { margin-top: 22px; font-size: 13.5px; color: var(--text-muted); }
-  .csc-partner a { color: var(--white); text-underline-offset: 3px; }
-  .csc-partner a:hover { color: var(--yellow); }
-
-  /* MODALS */
-  .modal-overlay { position: fixed; inset: 0; z-index: 500; background: rgba(10,8,24,0.8); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; }
-  .modal-overlay.open { display: flex; }
-  .modal { width: 100%; max-width: 460px; background: var(--gray); border: 1px solid var(--gray-mid); border-top: 2px solid var(--red); border-radius: var(--radius); padding: 26px; position: relative; max-height: 90vh; overflow-y: auto; }
-  .modal-close { position: absolute; top: 12px; right: 14px; background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; line-height: 1; }
-  .modal-close:hover { color: var(--white); }
-  .modal h3 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 1px; margin-bottom: 4px; }
-  .modal h3 span { color: var(--red); }
-  .modal .m-sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; }
-  .m-field { margin-bottom: 14px; }
-  .m-field label { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
-  .m-field input, .m-field textarea { width: 100%; background: var(--black); border: 1px solid var(--gray-mid); border-radius: var(--radius); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 13.5px; padding: 12px 14px; outline: none; transition: border-color 0.2s; }
-  .m-field input:focus, .m-field textarea:focus { border-color: var(--red); }
-  .m-field textarea { min-height: 74px; resize: vertical; }
-  .m-field input::placeholder, .m-field textarea::placeholder { color: #555; }
-  .m-submit { width: 100%; background: var(--red); color: var(--white); border: none; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 14px; border-radius: var(--radius); cursor: pointer; transition: opacity 0.2s; }
-  .m-submit:hover { opacity: 0.9; }
-  .m-submit:disabled { opacity: 0.5; cursor: not-allowed; }
-  .m-ok { display: none; text-align: center; padding: 12px 0 4px; color: var(--green); font-size: 13.5px; }
-
-  /* SLOT DETAIL MODAL */
-  .sm-img { width: 100%; height: 150px; object-fit: contain; background: rgba(0,0,0,0.25); border-radius: var(--radius); margin-bottom: 14px; }
-  .sm-name { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
-  .sm-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
-  .sm-meta b { color: var(--yellow); font-weight: 500; }
-  .sm-stockline { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; }
-  .sm-stockline b { color: var(--white); }
-  .sm-bar { height: 6px; background: rgba(255,255,255,0.07); border-radius: 6px; overflow: hidden; margin-bottom: 18px; }
-  .sm-bar i { display: block; height: 100%; border-radius: 6px; background: var(--green); }
-
-  /* NAV MOBILE : sur cette page la barre du bas apparaît dès 900px (768px ailleurs, cf. site.css) */
-  @media (max-width:900px){
-    nav ul{display:none;}
-    body{padding-bottom:68px;}
-    .mob-nav{display:flex;}
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    .page-header { padding: 32px 20px 16px; }
-    .country-tabs-wrap { padding: 0 20px; }
-    .stats-bar { padding: 18px 20px 0; grid-template-columns: 1fr 1fr; }
-    .machine-select-zone { padding: 20px 20px 0; }
-    .machine-tab { min-width: 132px; padding: 11px 12px; font-size: 11.5px; gap: 7px; }
-    .mt-name { font-size: 11.5px; }
-    .mt-sub { font-size: 9px; }
-    .stock-map-wrap { height: 220px; }
-    .machine-view { padding: 20px 20px 50px; }
-    .slots { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
-    .coming-soon-country { padding: 40px 20px 70px; }
-    .notify-form { flex-direction: column; }
-    .state-msg { padding: 48px 20px; }
-  }
-</style>
+<link rel="stylesheet" href="/assets/stock.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 
@@ -259,7 +36,7 @@ page: stock
 <!-- COUNTRY TABS -->
 <div class="country-tabs-wrap">
   <div class="country-tabs">
-    <button class="country-tab active" onclick="switchCountry('ch', this)">🇨🇭 <span>Switzerland: Geneva</span></button>
+    <button class="country-tab active" onclick="switchCountry('ch', this)">🇨🇭 <span>Switzerland</span></button>
     <button class="country-tab" onclick="switchCountry('be', this)">🇧🇪 <span>Belgium</span></button>
     <button class="country-tab" onclick="switchCountry('fr', this)">🇫🇷 <span>France</span> <span class="soon-pill">Soon</span></button>
     <button class="country-tab" onclick="switchCountry('uae', this)">🇦🇪 <span>UAE</span> <span class="soon-pill">Soon</span></button>
@@ -269,7 +46,7 @@ page: stock
 <!-- CH PANEL -->
 <div id="panel-ch">
   <div class="stats-bar">
-    <div class="stat"><div class="stat-value" id="stat-machines">8</div><div class="stat-label">Machines live</div></div>
+    <div class="stat"><div class="stat-value" id="stat-machines">{{ rs_ch.size }}</div><div class="stat-label">Machines live</div></div>
     <div class="stat"><div class="stat-value green" id="stat-instock">—</div><div class="stat-label">Products in stock</div></div>
     <div class="stat"><div class="stat-value orange" id="stat-low">—</div><div class="stat-label">Running low</div></div>
     <div class="stat"><div class="stat-value red" id="stat-empty">—</div><div class="stat-label">Sold out slots</div></div>
@@ -278,46 +55,17 @@ page: stock
   <div class="machine-select-zone">
     <div class="zone-label">Pick a machine</div>
     <div class="machine-tabs" id="machineTabs">
-      <a class="machine-tab active" href="?machine=rive" onclick="event.preventDefault(); selectMachine(0)">
-        <span class="mt-dot"></span>
-        <span class="mt-label"><span class="mt-name">Rive</span><span class="mt-sub">La Poste · 1204</span></span>
-      </a>
-      <a class="machine-tab" href="?machine=charmilles" onclick="event.preventDefault(); selectMachine(1)">
-        <span class="mt-dot"></span>
-        <span class="mt-label"><span class="mt-name">Charmilles</span><span class="mt-sub">La Poste · 1203</span></span>
-      </a>
-      <a class="machine-tab" href="?machine=petit-lancy" onclick="event.preventDefault(); selectMachine(2)">
-        <span class="mt-dot"></span>
-        <span class="mt-label"><span class="mt-name">Petit-Lancy</span><span class="mt-sub">La Poste · 1213</span></span>
-      </a>
-      <a class="machine-tab" href="?machine=plainpalais" onclick="event.preventDefault(); selectMachine(3)">
-        <span class="mt-dot"></span>
-        <span class="mt-label"><span class="mt-name">Plainpalais</span><span class="mt-sub">La Poste · 1205</span></span>
-      </a>
-      <a class="machine-tab" href="?machine=thonex" onclick="event.preventDefault(); selectMachine(4)">
-        <span class="mt-dot"></span>
-        <span class="mt-label"><span class="mt-name">{{ mx_court }}</span><span class="mt-sub">La Poste · {{ mx_cp }}</span></span>
-      </a>
-      <a class="machine-tab" href="?machine=carouge" onclick="event.preventDefault(); selectMachine(5)">
-        <span class="mt-dot"></span>
-        <span class="mt-label"><span class="mt-name">Carouge</span><span class="mt-sub">La Poste · 1227</span></span>
-      </a>
-      <a class="machine-tab" href="?machine=king-jouet-carouge" onclick="event.preventDefault(); selectMachine(6)">
-        <span class="mt-dot"></span>
-        <span class="mt-label"><span class="mt-name">King Jouet</span><span class="mt-sub">Carouge · 1227</span></span>
-      </a>
-      <a class="machine-tab" href="?machine=king-jouet-ecublens" onclick="event.preventDefault(); selectMachine(7)">
-        <span class="mt-dot"></span>
-        <span class="mt-label"><span class="mt-name">King Jouet</span><span class="mt-sub">Ecublens · 1024</span></span>
-      </a>
+{% include stock-ch-onglets.html %}
     </div>
-    <div class="stock-map-wrap"><div id="stockMap"></div><div class="map-cities" role="group" aria-label="City"><button type="button" class="map-city active" data-zone="ge" aria-pressed="true" onclick="setStockCity('ge')">Geneva<span class="map-city-n" data-zone-count="ge"></span></button><button type="button" class="map-city" data-zone="vd" aria-pressed="false" onclick="setStockCity('vd')">Lausanne<span class="map-city-n" data-zone-count="vd"></span></button></div></div>
+    <div class="stock-map-wrap"><div id="stockMap"></div>{% include ch-villes.html fn="setStockCity" %}</div>
     <div class="selected-machine-card" id="selectedMachineCard">
       <div class="smc-left">
         <span class="smc-dot"></span>
         <div>
           <div class="smc-name" id="smcName">La Poste de Rive</div>
           <div class="smc-addr" id="smcAddr">Rue du Vieux-Collège 3, 1204 Genève</div>
+          {%- assign so_m0 = site.data.machines | where: "pays", "ch" | first %}
+          <div class="smc-addr smc-hours" id="smcHours">{% include horaires.html o=so_m0.ouverture style="carte" %}</div>
           <div class="smc-note" id="smcNote"></div>
         </div>
       </div>
@@ -419,21 +167,7 @@ const FORMSPREE = {
   notify_fr: 'https://formspree.io/f/xdarzbye',   // ancien endpoint Belgique, réutilisé pour la France
   notify_uae: 'https://formspree.io/f/mqevbnwb'
 };
-{%- include machine.html id="thonex" %}
-const MACHINES = [
-  { slug: 'rive', name: 'La Poste de Rive', addr: 'Rue du Vieux-Collège 3, 1204 Genève', lat: 46.201946, lng: 6.1504446, worker: 0 },
-  { slug: 'charmilles', name: 'La Poste des Charmilles', addr: "Promenade de l'Europe 11, 1203 Genève", lat: 46.2080238, lng: 6.1230909, worker: 1 },
-  { slug: 'petit-lancy', name: 'La Poste du Petit-Lancy', addr: 'Rue des Bossons 88b, 1213 Petit-Lancy', lat: 46.1889447, lng: 6.1104449, worker: 2 },
-  { slug: 'plainpalais', name: 'La Poste de Plainpalais', addr: 'Rue Pictet-de-Bock 6, 1205 Genève', lat: 46.1938474, lng: 6.1426527, worker: 5 },
-  // Thônex : nom, adresse et coordonnées lus dans _data/machines.yml (déplacement temporaire compris)
-  { slug: 'thonex', name: {{ mx_nom | jsonify }}, addr: {{ mx_adresse | jsonify }}, lat: {{ mx_lat }}, lng: {{ mx_lng }}, worker: 7{% if mx_temp %}, note: {{ mx_note | jsonify }}{% endif %} },
-  { slug: 'carouge', name: 'La Poste de Carouge', addr: 'Boulevard des Promenades 16, 1227 Carouge', lat: 46.1834815, lng: 6.1374843, worker: 4 },
-  { slug: 'king-jouet-carouge', name: 'King Jouet Carouge', addr: 'Avenue Cardinal-Mermillod 36, 1227 Carouge', lat: 46.1859644, lng: 6.1431141, worker: 3 },
-  // ancienne machine de La Poste de Meyrin (Worker 6), déménagée chez King Jouet Le Croset
-  { slug: 'king-jouet-ecublens', name: 'King Jouet Ecublens', addr: 'Chemin du Croset 7, 1024 Ecublens', lat: 46.5338498, lng: 6.5648668, worker: 6, zone: 'vd' }
-];
-// worker = index appelé sur le Cloudflare Worker. null = machine installée,
-// mais stock live pas encore connecté → message « bientôt » à la place des étages.
+{% include stock-ch-data.html %}
 const FLOORS = [
   { label: { en: 'Floor 1 (top)', fr: 'Étage 1 (haut)' }, min: 10, max: 19 },
   { label: { en: 'Floor 2', fr: 'Étage 2' }, min: 20, max: 29 },
@@ -534,8 +268,8 @@ function initStockMap() {
 
   fitStockMap();
 }
-// Cadrage sur la zone de la machine choisie : les machines de Genève ensemble,
-// Ecublens (zone 'vd', à 50 km) seule, pour ne pas écraser Genève dans un coin.
+// Cadrage sur le canton de la machine choisie : les machines d'un canton ensemble,
+// pour ne pas écraser Genève dans un coin de la carte.
 let stockMapZone = null;
 function fitStockMap() {
   if (!stockMapRef) return;
@@ -569,8 +303,8 @@ function selectBeMachine(btn) {
   btn.classList.add('active');
 }
 
-/* ---------- Sélecteur de ville (Genève / Lausanne) ----------
-   Les onglets et la carte ne montrent que la ville de la machine choisie. */
+/* ---------- Sélecteur de canton ----------
+   Les onglets et la carte ne montrent que le canton de la machine choisie. */
 let lastGeMachine = 0;
 function stockZoneOf(i) { return (MACHINES[i] && MACHINES[i].zone) || 'ge'; }
 function setStockCity(zone) {
@@ -605,6 +339,7 @@ function selectMachine(i, scroll) {
   currentMachine = i;
   document.getElementById('smcName').textContent = MACHINES[i].name;
   document.getElementById('smcAddr').textContent = MACHINES[i].addr;
+  var smcH = document.getElementById('smcHours'); if (smcH) smcH.textContent = MACHINES[i].hours || '';
   document.getElementById('smcNote').textContent = MACHINES[i].note || '';
   updateMachineTabs();
   updateMarkerStyles();
@@ -653,9 +388,7 @@ function renderFloors() {
   if (MACHINES[currentMachine].soon) {
     box.innerHTML = '<div class="machine-soon-msg"><div class="msm-icon">🚀</div>'
       + '<div class="msm-title">' + (currentLang === 'fr' ? 'Machine en cours d\'installation' : 'Machine on its way') + '</div>'
-      + '<p class="msm-sub">' + (currentLang === 'fr'
-          ? "Cette machine est mise en service le 30 septembre. Son inventaire en temps réel apparaîtra ici dès qu'elle sera connectée."
-          : 'This machine goes live on 30 September. Its real-time inventory will appear here as soon as it is connected.') + '</p></div>';
+      + '<p class="msm-sub">' + MACHINES[currentMachine].soonMsg + '</p></div>';
     return;
   }
   if (MACHINES[currentMachine].worker === null) {
@@ -840,6 +573,7 @@ function copyMachineLink(btn) {
     currentMachine = wanted;
     document.getElementById('smcName').textContent = MACHINES[wanted].name;
     document.getElementById('smcAddr').textContent = MACHINES[wanted].addr;
+    var smcH0 = document.getElementById('smcHours'); if (smcH0) smcH0.textContent = MACHINES[wanted].hours || '';
     document.getElementById('smcNote').textContent = MACHINES[wanted].note || '';
     updateMachineTabs();
   }

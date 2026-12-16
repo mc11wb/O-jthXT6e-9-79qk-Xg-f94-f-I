@@ -8,110 +8,23 @@ page: distributeurs-geneve
 <html lang="fr">
 <head>
 {% include head.html %}
-<title>Distributeurs TCG à Genève et en Belgique | BoosterStop</title>
-<meta name="description" content="Nos 7 distributeurs à Genève, 1 chez King Jouet Ecublens près de Lausanne et 5 machines Carrefour en Belgique. Adresses, horaires et stock en direct.">
+<title>Distributeurs TCG à Genève et en Suisse romande | BoosterStop</title>
+<meta name="description" content="Nos {{ rs_ge.size }} distributeurs à Genève, {{ rs_hors.size }} ailleurs en Suisse romande et {{ rs_be.size }} machines Carrefour en Belgique. Adresses, horaires et stock en direct.">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BoosterStop">
-<meta property="og:title" content="Où trouver nos distributeurs à Genève">
-<meta property="og:description" content="Nos 7 distributeurs à Genève, 1 chez King Jouet Ecublens près de Lausanne et 5 machines Carrefour en Belgique. Adresses, horaires et stock en direct.">
+<meta property="og:title" content="Où trouver nos distributeurs à Genève et en Suisse romande">
+<meta property="og:description" content="Nos {{ rs_ge.size }} distributeurs à Genève, {{ rs_hors.size }} ailleurs en Suisse romande et {{ rs_be.size }} machines Carrefour en Belgique. Adresses, horaires et stock en direct.">
 <meta property="og:url" content="https://boosterstop.com/fr/distributeurs-geneve.html">
 <meta property="og:locale" content="fr_CH">
 <meta property="og:image" content="https://boosterstop.com/front%20transparent.png">
 <meta name="geo.region" content="CH-GE">
 <meta name="geo.placename" content="Genève">
+{% include machine-style.html %}
 <style>
-/* Pages distributeur.
-   site.css ne stylise pas body : chaque page le déclare, comme les autres
-   pages du site. Et attention, site.css cible l'ÉLÉMENT nav en
-   position:fixed — d'où les <div role="navigation"> plus bas. */
-body{
-  margin:0; background:var(--black); color:var(--white);
-  font-family:'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height:1.55; -webkit-font-smoothing:antialiased;
-}
-/* préfixe bsm- pour ne rien heurter dans site.css */
-.bsm-wrap{max-width:980px;margin:0 auto;padding:0 24px}
-.bsm-head{padding:130px 0 44px;border-bottom:1px solid var(--gray-mid)}
-.bsm-crumbs{font-size:13px;color:var(--text-muted);margin-bottom:22px}
-.bsm-crumbs a{color:var(--text-muted);text-decoration:none}
-.bsm-crumbs a:hover{color:var(--white)}
-.bsm-now{display:inline-block;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1.2px;
-  color:var(--black);background:var(--yellow);padding:3px 11px;border-radius:2px;margin-bottom:16px}
-.bsm-now.shut{background:var(--red);color:#fff}
-.bsm-now:empty{display:none}
-.bsm-head h1{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:1px;line-height:1.02;
-  font-size:clamp(38px,6.5vw,68px);margin:0 0 14px}
-.bsm-where{color:var(--text-muted);font-size:17px;max-width:48ch;line-height:1.65;margin:0}
-.bsm-live{margin:40px 0;border:1px solid var(--gray-mid);border-left:3px solid var(--red);background:var(--gray)}
-.bsm-live-top{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;
-  padding:18px 22px;border-bottom:1px solid var(--gray-mid)}
-.bsm-live-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.6px}
-.bsm-stamp{font-size:13px;color:var(--text-muted)}
-.bsm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--text-muted);margin-right:8px}
-.bsm-dot.on{background:#31D07A}
-.bsm-rows{list-style:none;margin:0;padding:0}
-.bsm-rows li{display:flex;justify-content:space-between;gap:18px;align-items:center;
-  padding:14px 22px;border-bottom:1px solid var(--gray-mid)}
-.bsm-rows li:last-child{border-bottom:0}
-.bsm-nm{font-size:15px}
-.bsm-nm small{display:block;color:var(--text-muted);font-size:13px;margin-top:2px}
-.bsm-pr{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--yellow);white-space:nowrap}
-.bsm-msg{padding:22px;color:var(--text-muted);font-size:15px;line-height:1.6}
-.bsm-toggle{display:block;width:100%;padding:14px 22px;background:none;border:0;
-  border-top:1px solid var(--gray-mid);color:var(--text-muted);font-family:inherit;
-  font-size:14px;text-align:left;cursor:pointer}
-.bsm-toggle:hover{color:var(--white);background:rgba(255,255,255,.03)}
-.bsm-toggle::after{content:' \25BE'}
-.bsm-toggle[aria-expanded="true"]::after{content:' \25B4'}
-.bsm-all{display:block;padding:15px 22px;border-top:1px solid var(--gray-mid);
-  font-size:14px;color:var(--red);text-decoration:none}
-.bsm-all:hover{background:rgba(232,24,60,.06)}
-.bsm-facts{display:grid;gap:34px;padding:42px 0;border-top:1px solid var(--gray-mid);grid-template-columns:1fr}
-@media(min-width:720px){.bsm-facts{grid-template-columns:1fr 1fr}}
-.bsm-facts h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:22px;letter-spacing:.8px;
-  color:var(--yellow);margin:0 0 10px}
-.bsm-facts address{font-style:normal;line-height:1.7;margin:0}
-.bsm-tel{margin:10px 0 0;font-size:15px}
-.bsm-tel a{color:var(--yellow);text-decoration:none}
-.bsm-tel a:hover{text-decoration:underline}
-.bsm-hours{border-collapse:collapse;font-size:15px;width:100%;max-width:300px}
-.bsm-hours td{padding:5px 0;border-bottom:1px solid var(--gray-mid)}
-.bsm-hours td+td{text-align:right;color:var(--text-muted)}
-.bsm-hours tr.shut td+td{color:var(--red)}
-.bsm-holi{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--text-muted);max-width:34ch}
-.bsm-note{margin:0 0 10px;color:var(--text-muted);font-size:15px}
-.bsm-go{display:inline-block;background:var(--red);color:#fff;text-decoration:none;
-  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.8px;padding:10px 24px;
-  border-radius:var(--radius);margin-top:16px}
-.bsm-go:hover{background:#ff2b4e}
-.bsm-sec{padding:42px 0;border-top:1px solid var(--gray-mid)}
-.bsm-sec h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:1px;
-  font-size:clamp(26px,4vw,38px);margin:0 0 16px}
-.bsm-sec p{max-width:62ch;line-height:1.7;color:#cfcce0}
-.bsm-near{list-style:none;padding:0;margin:16px 0 0}
-.bsm-near li{padding:10px 0;border-bottom:1px solid var(--gray-mid)}
-.bsm-near a{color:var(--yellow);text-decoration:none;font-size:16px}
-.bsm-near a:hover{text-decoration:underline}
-.bsm-near span{color:var(--text-muted);font-size:14px}
-.bsm-faq dt{font-weight:600;margin-top:24px}
-.bsm-faq dd{margin:6px 0 0;color:#cfcce0;max-width:62ch;line-height:1.7}
-/* hub */
-.bsm-grid{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px;
-  grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.bsm-card{display:block;padding:20px;border:1px solid var(--gray-mid);border-radius:var(--radius);
-  text-decoration:none;color:inherit;background:var(--gray)}
-.bsm-card:hover{border-color:var(--yellow)}
-/* Déplacement temporaire d'une machine (bloc « temporaire » de _data/machines.yml) */
-.bsm-temp{margin:22px 0 0;padding:14px 18px;max-width:62ch;border:1px solid var(--yellow);border-left-width:4px;
-  background:rgba(255,208,0,.08);color:var(--white);font-size:15.5px;line-height:1.55}
-.bsm-temp b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:17px;letter-spacing:1px;
-  color:var(--yellow);margin-bottom:2px}
-.bsm-card b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:24px;
-  letter-spacing:.6px;color:var(--white);margin-bottom:6px}
-.bsm-card span{display:block;color:var(--text-muted);font-size:14px;line-height:1.55}
-.bsm-card em{display:block;font-style:normal;color:var(--yellow);font-size:13px;margin-top:8px}
+/* bandeau « emplacement provisoire » : marge propre à cette page */
+.bsm-temp{margin:22px 0 0;padding:14px 18px;max-width:62ch;border:1px solid var(--yellow);border-left-width:4px; background:rgba(255,208,0,.08);color:var(--white);font-size:15.5px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -121,10 +34,10 @@ body{
 
 <header class="bsm-head">
   <div class="bsm-crumbs" role="navigation" aria-label="Fil d&apos;Ariane">
-    <a href="/fr/">BoosterStop</a> › Où trouver nos distributeurs à Genève
+    <a href="/fr/">BoosterStop</a> › Où trouver nos distributeurs à Genève et en Suisse romande
   </div>
-  <h1>Où trouver nos distributeurs à Genève</h1>
-  <p class="bsm-where">Sept machines en libre-service dans le canton, dont six installées dans une agence La Poste et une chez King Jouet Carouge, plus une huitième chez King Jouet Ecublens, près de Lausanne. Cinq autres arrivent très bientôt en Suisse romande. Chaque page donne l&#x27;adresse exacte, les horaires d&#x27;accès et, pour les machines connectées, le stock lu en direct dans les rails. Nos cinq machines belges, dans des magasins Carrefour, sont listées plus bas.</p>
+  <h1>Où trouver nos distributeurs à Genève et en Suisse romande</h1>
+  <p class="bsm-where">{% include reseau-phrase.html p="ge" %} {% include reseau-phrase.html p="hors" %} {% include reseau-phrase.html p="annonce" %} Chaque page donne l&#x27;adresse exacte, les horaires d&#x27;accès et, pour les machines connectées, le stock lu en direct dans les rails. Nos {{ rs_m_be }} machines belges, dans des magasins Carrefour, sont listées plus bas.</p>
   {%- if mx_temp %}
   <p class="bsm-temp" role="note"><b>Emplacement provisoire</b>{{ mx_note }}</p>
   {%- endif %}
@@ -132,34 +45,25 @@ body{
 
 <section class="bsm-sec" style="border-top:0;padding-top:28px">
   <ul class="bsm-grid">
-    <li><a class="bsm-card" href="/fr/distributeur-geneve-rive.html"><b>Rive</b><span>Rue du Vieux-Collège 3<br>1204 Genève<br>09:00–18:00 · sam. 09:00–12:00</span><em>Stock en direct</em></a></li>
-    <li><a class="bsm-card" href="/fr/distributeur-geneve-charmilles.html"><b>Les Charmilles</b><span>Promenade de l&#x27;Europe 11<br>1203 Genève<br>09:00–19:00 · sam. 09:00–17:00</span><em>Stock en direct</em></a></li>
-    <li><a class="bsm-card" href="/fr/distributeur-petit-lancy.html"><b>Petit-Lancy</b><span>Rue des Bossons 88b<br>1213 Petit-Lancy<br>08:00–18:00 · sam. 09:00–13:00</span><em>Stock en direct</em></a></li>
-    <li><a class="bsm-card" href="/fr/distributeur-geneve-plainpalais.html"><b>Plainpalais</b><span>Rue Pictet-de-Bock 6<br>1205 Genève<br>08:00–18:00 · sam. 09:00–16:00</span><em>Stock en direct</em></a></li>
-    <li><a class="bsm-card" href="/fr/distributeur-thonex.html"><b>{{ mx_court }}</b><span>{{ mx_rue }}<br>{{ mx_cp }} {{ mx_ville }}<br>{{ mx_sem_o }}–{{ mx_sem_f }} · sam. {{ mx_sam_o }}–{{ mx_sam_f }}{% if mx_temp %}<br>{{ mx_bref }}{% endif %}</span><em>Stock en direct</em></a></li>
-    <li><a class="bsm-card" href="/fr/distributeur-carouge.html"><b>Carouge</b><span>Boulevard des Promenades 16<br>1227 Carouge<br>08:00–18:00 · sam. 08:30–12:00</span><em>Stock en direct</em></a></li>
-    <li><a class="bsm-card" href="/fr/stock.html?machine=king-jouet-carouge"><b>King Jouet Carouge</b><span>Avenue Cardinal-Mermillod 36<br>1227 Carouge<br>09:00–19:00 · sam. 09:00–18:00</span><em>Stock en direct</em></a></li>
+    {%- include hub-cartes.html groupe="ge" %}
   </ul>
 </section>
 
 <section class="bsm-sec" id="vaud">
-  <h2>Près de Lausanne</h2>
-  <p>Notre premier distributeur du canton de Vaud se trouve chez King Jouet Le Croset, dans le centre commercial du Croset à Ecublens, juste à l'ouest de Lausanne.</p>
+  <h2>Ailleurs en Suisse romande</h2>
+  <p>Hors du canton de Genève, le réseau passe par des magasins King Jouet, dans les cantons de Vaud, de Fribourg et de Neuchâtel.</p>
   <ul class="bsm-grid">
-    <li><a class="bsm-card" href="/fr/distributeur-ecublens.html"><b>King Jouet Ecublens</b><span>Chemin du Croset 7<br>1024 Ecublens<br>09:00–19:30 · ven. 09:00–20:00 · sam. 08:00–18:00</span><em>Stock en direct</em></a></li>
+    {%- include hub-cartes.html groupe="hors" %}
   </ul>
 </section>
 
 <section class="bsm-sec" id="belgique">
   <h2>Nos distributeurs en Belgique</h2>
-  <p>Cinq machines en libre-service dans des hypermarchés Carrefour, de Bruxelles à la province d'Anvers, au Brabant flamand et au Hainaut. L'accès suit les horaires du magasin ; chaque page donne l'adresse, l'emplacement de la machine dans le magasin et un lien Google Maps.</p>
+  <p>{% include nb.html n=rs_be.size maj=true %} machines en libre-service dans des hypermarchés Carrefour, de Bruxelles à la province d'Anvers, au Brabant flamand et au Hainaut. L'accès suit les horaires du magasin ; chaque page donne l'adresse, l'emplacement de la machine dans le magasin et un lien Google Maps.</p>
   <ul class="bsm-grid">
-    {%- assign bsm_be = site.data.machines | where: "pays", "be" -%}
-    {%- for o in bsm_be %}
-    <li><a class="bsm-card" href="{{ o.url }}"><b>{{ o.court }}</b><span>{{ o.nom }}<br>{{ o.adresse }}<br>{{ o.region.fr }}</span><em>{% if o.worker %}Stock en direct{% else %}Horaires du magasin{% endif %}</em></a></li>
-    {%- endfor %}
+    {%- include hub-cartes.html groupe="be" %}
   </ul>
-  <p style="margin-top:20px"><a href="/fr/distributeurs-belgique.html">Tous les distributeurs belges →</a></p>
+  <p style="margin-top:20px"><a href="{% include lien.html f="distributeurs-belgique.html" %}">Tous les distributeurs belges →</a></p>
 </section>
 
 <section class="bsm-sec">
@@ -183,7 +87,11 @@ body{
     <li><a href="/fr/cartes-pokemon-geneve.html#quartier-paquis">Les Pâquis</a><span> : Rive, 1,2 km</span></li>
     <li><a href="/fr/cartes-pokemon-geneve.html#quartier-champel">Champel</a><span> : Plainpalais, 1,2 km</span></li>
     <li><a href="/fr/cartes-pokemon-geneve.html#quartier-chene-bougeries">Chêne-Bougeries</a><span> : {% if qz_ev %}{{ mx_court }}, 1,9 km{% else %}Thônex, 1,4 km{% endif %}</span></li>
+    {%- comment -%} Vernier sort de cette liste dès que sa machine (King Jouet Vernier) est en service {%- endcomment -%}
+    {%- assign qz_vernier = rs_ch | where: "id", "king-jouet-vernier" | first %}
+    {%- unless qz_vernier %}
     <li><a href="/fr/cartes-pokemon-geneve.html#quartier-vernier">Vernier</a><span> : Les Charmilles, 1,5 km</span></li>
+    {%- endunless %}
     <li><a href="/fr/cartes-pokemon-geneve.html#quartier-plan-les-ouates">Plan-les-Ouates</a><span> : Petit-Lancy, 2,5 km</span></li>
   </ul>
 </section>
@@ -200,65 +108,11 @@ body{
       "@type": "CollectionPage",
       "@id": "https://boosterstop.com/fr/distributeurs-geneve.html#page",
       "url": "https://boosterstop.com/fr/distributeurs-geneve.html",
-      "name": "Distributeurs TCG à Genève et en Belgique | BoosterStop",
-      "description": "Les 7 distributeurs automatiques BoosterStop du canton de Genève : Rive, Charmilles, Petit-Lancy, Plainpalais, Thônex, Carouge et King Jouet Carouge, celui de King Jouet Ecublens près de Lausanne, plus nos 5 machines Carrefour en Belgique. Adresses, horaires et stock en direct.",
+      "name": "Distributeurs TCG à Genève et en Suisse romande | BoosterStop",
+      "description": "Les {{ rs_ch.size }} distributeurs automatiques BoosterStop de Suisse romande, dont {{ rs_ge.size }} dans le canton de Genève, plus nos {{ rs_be.size }} machines Carrefour en Belgique. Adresses, horaires et stock en direct.",
       "inLanguage": "fr"
     },
-    {
-      "@type": "ItemList",
-      "name": "Où trouver nos distributeurs à Genève",
-      "numberOfItems": 8,
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "BoosterStop La Poste de Rive",
-          "item": "https://boosterstop.com/fr/distributeur-geneve-rive.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "BoosterStop La Poste des Charmilles",
-          "item": "https://boosterstop.com/fr/distributeur-geneve-charmilles.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "BoosterStop La Poste du Petit-Lancy",
-          "item": "https://boosterstop.com/fr/distributeur-petit-lancy.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "BoosterStop La Poste de Plainpalais",
-          "item": "https://boosterstop.com/fr/distributeur-geneve-plainpalais.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": "BoosterStop La Poste de Thônex",
-          "item": "https://boosterstop.com/fr/distributeur-thonex.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 6,
-          "name": "BoosterStop La Poste de Carouge",
-          "item": "https://boosterstop.com/fr/distributeur-carouge.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 7,
-          "name": "BoosterStop King Jouet Carouge",
-          "item": "https://boosterstop.com/fr/#where"
-        },
-        {
-          "@type": "ListItem",
-          "position": 8,
-          "name": "BoosterStop King Jouet Ecublens",
-          "item": "https://boosterstop.com/fr/distributeur-ecublens.html"
-        }
-      ]
-    },
+{% include ld-machines-ch.html nom="Où trouver nos distributeurs à Genève et en Suisse romande" %},
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -271,7 +125,7 @@ body{
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Où trouver nos distributeurs à Genève"
+          "name": "Où trouver nos distributeurs à Genève et en Suisse romande"
         }
       ]
     }

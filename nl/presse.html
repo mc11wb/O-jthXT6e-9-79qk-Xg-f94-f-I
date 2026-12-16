@@ -17,51 +17,7 @@ page: presse
 <meta property="og:url" content="https://boosterstop.com/nl/presse.html">
 <meta property="og:locale" content="en_CH">
 <meta property="og:image" content="https://boosterstop.com/front%20transparent.png">
-<style>
-.pr-wrap{max-width:900px;margin:0 auto;padding:0 24px}
-body{margin:0;background:var(--black);color:var(--white);
-  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
-  line-height:1.55;-webkit-font-smoothing:antialiased}
-.pr-head{padding:130px 0 40px;border-bottom:1px solid var(--gray-mid)}
-.pr-head h1{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:1px;
-  line-height:1.02;font-size:clamp(38px,6.5vw,64px);margin:0 0 16px}
-.pr-lead{color:var(--text-muted);font-size:17px;max-width:56ch;line-height:1.65;margin:0}
-.pr-sec{padding:40px 0;border-top:1px solid var(--gray-mid)}
-.pr-sec:first-of-type{border-top:0}
-.pr-sec h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:1px;
-  font-size:clamp(26px,4vw,36px);margin:0 0 18px}
-.pr-sec p{max-width:62ch;line-height:1.7;color:#cfcce0}
-.pr-facts{list-style:none;padding:0;margin:0;display:grid;gap:0}
-.pr-facts li{display:grid;grid-template-columns:1fr;gap:2px;padding:13px 0;
-  border-bottom:1px solid var(--gray-mid)}
-@media(min-width:640px){.pr-facts li{grid-template-columns:220px 1fr;gap:20px}}
-.pr-facts b{font-weight:500;color:var(--text-muted);font-size:14px}
-.pr-facts span{color:var(--white);font-size:15px;line-height:1.6}
-.pr-lieux{list-style:none;padding:0;margin:0}
-.pr-lieux li{padding:11px 0;border-bottom:1px solid var(--gray-mid)}
-.pr-lieux a{color:var(--yellow);text-decoration:none;font-size:16px}
-.pr-lieux a:hover{text-decoration:underline}
-.pr-lieux span{color:var(--text-muted);font-size:14px}
-.pr-contact{background:var(--gray);border-left:3px solid var(--red);padding:24px;
-  border-radius:var(--radius);margin-top:8px}
-.pr-contact a{color:var(--yellow);text-decoration:none}
-.pr-contact a:hover{text-decoration:underline}
-.pr-contact p{margin:0 0 6px;color:var(--white)}
-.pr-note{font-size:14px;color:var(--text-muted);max-width:62ch}
-.pr-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:32px 0 0;
-  border-bottom:1px solid var(--gray-mid)}
-.pr-tabs button{background:none;border:0;border-bottom:2px solid transparent;
-  color:var(--text-muted);font-family:'Bebas Neue',sans-serif;font-size:19px;
-  letter-spacing:1px;padding:10px 16px;cursor:pointer;margin-bottom:-1px}
-.pr-tabs button:hover{color:var(--white)}
-.pr-tabs button[aria-selected="true"]{color:var(--white);border-bottom-color:var(--red)}
-.pr-panel[hidden]{display:none}
-.pr-soon{background:var(--gray);border-left:3px solid var(--yellow);
-  padding:22px;border-radius:var(--radius);margin-top:8px}
-.pr-soon p{margin:0 0 10px;color:#cfcce0;max-width:60ch}
-.pr-soon p:last-child{margin-bottom:0}
-.pr-soon strong{color:var(--white)}
-</style>
+<link rel="stylesheet" href="/assets/presse.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 {% include nav.html %}
@@ -95,7 +51,7 @@ body{margin:0;background:var(--black);color:var(--white);
     <li><b>Rechtspersoon</b><span>247 Distribution SNC, Genève, Zwitserland</span></li>
     <li><b>Merk</b><span>BoosterStop</span></li>
     <li><b>Activiteit</b><span>Netwerk van kaartautomaten</span></li>
-    <li><b>Aanwezigheid</b><span>Kanton Genève: zes automaten in postkantoren van La Poste en één bij King Jouet Carouge. Kanton Vaud: één automaat bij King Jouet Ecublens</span></li>
+    <li><b>Aanwezigheid</b><span>{% include reseau-phrase.html p="ge" %} {% include reseau-phrase.html p="hors" %} {% include reseau-phrase.html p="annonce" %}</span></li>
     <li><b>Licenties</b><span>24, waaronder Pokémon, One Piece, Magic: The Gathering, Disney Lorcana, Yu-Gi-Oh!, plus sportkaarten</span></li>
     <li><b>Talen van de kaarten</b><span>Frans, Engels, Japans, Chinees, Koreaans, Duits, Spaans en Portugees, afhankelijk van de set</span></li>
     <li><b>Betaling</b><span>Cash met wisselgeld in munten en biljetten, TWINT, contactloze kaart en smartphone</span></li>
@@ -108,16 +64,7 @@ body{margin:0;background:var(--black);color:var(--white);
   <section class="pr-sec">
     <h2>Onze automaten in Zwitserland</h2>
     <p class="pr-note">Elke locatie heeft een eigen pagina, met het exacte adres, de toegangsuren en de live voorraad waar de automaat verbonden is.</p>
-    <ul class="pr-lieux">
-    <li><a href="/distributeur-geneve-rive.html">Rive</a><span>, Rue du Vieux-Collège 3, 1204 Genève</span></li>
-    <li><a href="/distributeur-geneve-charmilles.html">Les Charmilles</a><span>, Promenade de l&#x27;Europe 11, 1203 Genève</span></li>
-    <li><a href="/distributeur-petit-lancy.html">Petit-Lancy</a><span>, Rue des Bossons 88b, 1213 Petit-Lancy</span></li>
-    <li><a href="/distributeur-geneve-plainpalais.html">Plainpalais</a><span>, Rue Pictet-de-Bock 6, 1205 Genève</span></li>
-    {%- include machine.html id="thonex" %}
-    <li><a href="/distributeur-thonex.html">{{ mx_court }}</a><span>, {{ mx_adresse }}{% if mx_temp %} · {{ mx_bref }}{% endif %}</span></li>
-    <li><a href="/distributeur-carouge.html">Carouge</a><span>, Boulevard des Promenades 16, 1227 Carouge</span></li>
-    <li><a href="/distributeur-ecublens.html">King Jouet Ecublens</a><span>, Chemin du Croset 7, 1024 Ecublens</span></li>
-    </ul>
+{% include presse-machines.html %}
   </section>
 
   <section class="pr-sec">

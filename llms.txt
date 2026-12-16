@@ -1,9 +1,13 @@
 ---
 layout: null
+lang: fr
 ---
+{%- comment -%} Les chiffres, adresses et horaires viennent de _data/machines.yml (reseau.html) {%- endcomment -%}
+{%- include reseau.html -%}
+{%- assign ll_poste = rs_poste | map: "court" -%}{%- assign ll_kj = rs_kj | map: "lieu" -%}{%- assign ll_kj2 = rs_ch_avenir | where: "hote", "king-jouet" | map: "lieu" -%}
 # BoosterStop
 
-> BoosterStop est le premier réseau de distributeurs automatiques dédié aux jeux de cartes à collectionner (TCG). Exploité par 247 Distribution SNC (Genève, Suisse), il propose des boosters, displays et boîtes collector 100% scellés, issus exclusivement de distributeurs officiels. Sept machines sont installées dans le canton de Genève, six à l'intérieur de filiales de La Poste Suisse et une chez King Jouet Carouge, et une huitième chez King Jouet Ecublens, près de Lausanne (canton de Vaud). Cinq machines sont actives en Belgique. Le réseau se déploie vers la Suisse romande, la France et les Émirats Arabes Unis.
+> BoosterStop est le premier réseau de distributeurs automatiques dédié aux jeux de cartes à collectionner (TCG). Exploité par 247 Distribution SNC (Genève, Suisse), il propose des boosters, displays et boîtes collector 100% scellés, issus exclusivement de distributeurs officiels. {% include reseau-phrase.html p="ge" %} {% include reseau-phrase.html p="hors" %} {% include reseau-phrase.html p="annonce" %} {% include nb.html n=rs_be.size maj=true %} machines sont actives en Belgique. Le réseau se déploie vers la Suisse romande, la France et les Émirats Arabes Unis.
 
 Le site est bilingue : les pages en anglais sont à la racine, les pages en français sous `/fr/`. Les deux versions sont reliées par des balises hreflang et ont un contenu équivalent.
 
@@ -13,7 +17,7 @@ Le site est bilingue : les pages en anglais sont à la racine, les pages en fran
 - **Téléphone** : +41 22 886 01 58
 - **Courriel** : contact@boosterstop.com
 - **Profils** : [Instagram](https://www.instagram.com/boosterstoptcg/), [TikTok](https://www.tiktok.com/@boosterstop_tcg), [LinkedIn](https://www.linkedin.com/company/boosterstop/)
-- **Marchés** : Suisse (actif), Belgique (actif, 5 machines), Émirats Arabes Unis (lancement imminent), France (à l'étude)
+- **Marchés** : Suisse (actif), Belgique (actif, {{ rs_be.size }} machines), Émirats Arabes Unis (lancement imminent), France (à l'étude)
 - **Licences proposées** : 24 licences dont Pokémon, One Piece, Yu-Gi-Oh!, Magic: The Gathering (y compris les crossovers Universes Beyond), Disney Lorcana, Dragon Ball Super Fusion World, Riftbound: League of Legends, Gundam Card Game, Digimon, Naruto, Star Wars Unlimited, Union Arena, Cyberpunk TCG, Azuki TCG, Vibes TCG, Safir Cards, ainsi que des cartes de sport (football, NBA, NFL, NHL, F1)
 - **Langues des cartes** : français, anglais, japonais, chinois, coréen, allemand, espagnol, portugais, selon les sets
 - **Moyens de paiement** : espèces avec monnaie rendue en pièces et en billets, TWINT, carte sans contact, smartphone
@@ -21,38 +25,51 @@ Le site est bilingue : les pages en anglais sont à la racine, les pages en fran
 
 ## Nos partenaires (lieux qui accueillent les machines)
 
-- **La Poste Suisse** : 6 filiales du canton de Genève (Rive, Les Charmilles, Petit-Lancy, Plainpalais, Thônex, Carouge).
-- **King Jouet** : 2 magasins de jouets, à Carouge (Genève) et à Ecublens, près de Lausanne (Le Croset).
-- **Carrefour Belgique** : 5 supermarchés (Woluwe-Saint-Lambert, Gosselies près de Charleroi, Zemst près de Malines, Korbeek-Lo, La Louvière), 5 autres très bientôt ; Carrefour accueillera aussi les 3 premières machines françaises, à Lille.
+- **La Poste Suisse** : {{ rs_poste.size }} filiales du canton de Genève ({% include liste.html items=ll_poste %}).
+- **King Jouet** : {{ rs_kj.size }} magasins de jouets en Suisse romande ({% include liste.html items=ll_kj %}){% if ll_kj2.size > 0 %} ; {{ ll_kj2.size }} de plus le {{ rs_avenir_date }} ({% include liste.html items=ll_kj2 %}){% endif %}.
+- **Carrefour Belgique** : {{ rs_be.size }} supermarchés (Woluwe-Saint-Lambert, Gosselies près de Charleroi, Zemst près de Malines, Korbeek-Lo, La Louvière), 5 autres très bientôt ; Carrefour accueillera aussi les 3 premières machines françaises, à Lille.
 
 Chaque machine suit les horaires d'ouverture du lieu qui l'accueille.
 
-## Prochaines ouvertures (annoncées en novembre 2026)
+## Prochaines ouvertures
 
-- **Suisse romande** : 5 nouvelles machines très bientôt, de Genève à Lausanne et Montreux, chez King Jouet, La Poste et d'autres partenaires.
+{% if rs_ch_avenir.size > 0 -%}
+- **Suisse romande** : {% include reseau-phrase.html p="annonce" %} Adresses et horaires plus bas.
+{% endif -%}
 - **Belgique** : 5 nouvelles machines très bientôt, dans des magasins Carrefour.
 - **France** : 3 machines très bientôt à Lille, dans des magasins Carrefour, puis l'Île-de-France, l'Auvergne-Rhône-Alpes et l'Occitanie.
 - **Émirats arabes unis** : 25 machines entre Dubaï et Abu Dhabi, 5 début décembre 2026 et 20 en janvier 2027.
 
 Les adresses exactes seront publiées à l'ouverture de chaque machine. Plan complet : https://boosterstop.com/fr/expansion.html
 
-## Les huit distributeurs en Suisse (Genève et Ecublens)
+## Les {{ rs_m_ch }} distributeurs en Suisse
 
-Chaque machine est accessible en libre-service pendant les heures d'ouverture du lieu qui l'héberge. Fermeture les jours fériés du canton concerné : à Genève, dont le Jeûne genevois et le 31 décembre ; à Ecublens (Vaud), dont le 2 janvier et le lundi du Jeûne fédéral.
+Chaque machine est accessible en libre-service pendant les heures d'ouverture du lieu qui l'héberge. Fermeture les jours fériés du canton concerné : à Genève, dont le Jeûne genevois et le 31 décembre ; dans le canton de Vaud, dont le 2 janvier et le lundi du Jeûne fédéral.
 
-Les huit machines ont leur inventaire consultable en direct sur le site :
+Les machines connectées ont leur inventaire consultable en direct sur le site :
 
-- **La Poste de Rive**, Rue du Vieux-Collège 3, 1204 Genève · lun-ven 09:00-18:00, sam 09:00-12:00, dimanche fermé · [page](https://boosterstop.com/fr/distributeur-geneve-rive.html)
-- **La Poste des Charmilles**, Promenade de l'Europe 11, 1203 Genève · lun-ven 09:00-19:00, sam 09:00-17:00, dimanche fermé · [page](https://boosterstop.com/fr/distributeur-geneve-charmilles.html)
-- **La Poste du Petit-Lancy**, Rue des Bossons 88b, 1213 Petit-Lancy · lun-ven 08:00-18:00, sam 09:00-13:00, dimanche fermé · [page](https://boosterstop.com/fr/distributeur-petit-lancy.html)
-- **La Poste de Plainpalais**, Rue Pictet-de-Bock 6, 1205 Genève · lun-ven 08:00-18:00, sam 09:00-16:00, dimanche fermé · [page](https://boosterstop.com/fr/distributeur-geneve-plainpalais.html)
-{% include machine.html id="thonex" -%}
-- **{{ mx_nom }}**, {{ mx_adresse }} · lun-ven {{ mx_sem_o }}-{{ mx_sem_f }}, sam {{ mx_sam_o }}-{{ mx_sam_f }}, dimanche fermé{% if mx_temp %} · emplacement provisoire de la machine de {{ mx_origine }}, déplacée pendant les travaux de l'agence{% endif %} · [page](https://boosterstop.com/fr/distributeur-thonex.html)
-- **La Poste de Carouge**, Boulevard des Promenades 16, 1227 Carouge · lun-ven 08:00-18:00, sam 08:30-12:00, dimanche fermé · [page](https://boosterstop.com/fr/distributeur-carouge.html)
-- **King Jouet Carouge**, Avenue Cardinal-Mermillod 36, 1227 Carouge · lun-ven 09:00-19:00, sam 09:00-18:00, dimanche fermé · [stock en direct](https://boosterstop.com/fr/stock.html?machine=king-jouet-carouge)
-- **King Jouet Ecublens (Le Croset)**, Chemin du Croset 7, 1024 Ecublens · lun-jeu 09:00-19:30, ven 09:00-20:00, sam 08:00-18:00, dimanche fermé · [page](https://boosterstop.com/fr/distributeur-ecublens.html)
+{% for m in rs_ch -%}
+{%- include machine.html id=m.id -%}
+- **{{ mx_nom }}**, {{ mx_adresse }} · {% include horaires.html o=mx_ouv style="texte" %}{% if mx_temp %} · emplacement provisoire de la machine de {{ mx_origine }}, déplacée pendant les travaux de l'agence{% endif %} · {% if m.fichier %}[page](https://boosterstop.com/fr/{{ m.fichier }}){% else %}[stock en direct](https://boosterstop.com/fr/stock.html?machine={{ m.id }}){% endif %}
+{% endfor %}
+{%- if rs_ch_avenir.size > 0 %}
+### Mises en service à venir
 
-Vue d'ensemble : [tous les distributeurs de Genève](https://boosterstop.com/fr/distributeurs-geneve.html) · [version anglaise](https://boosterstop.com/distributeurs-geneve.html)
+{% for m in rs_ch_avenir -%}
+{%- include machine.html id=m.id -%}
+- **{{ mx_nom }}**, {{ mx_adresse }} · mise en service le {% include date.html d=m.mise_en_service %} · {% include horaires.html o=mx_ouv style="texte" %} · [page](https://boosterstop.com/fr/{{ m.fichier }})
+{% endfor %}
+{%- endif %}
+Vue d'ensemble : [tous les distributeurs de Genève et de Suisse romande](https://boosterstop.com/fr/distributeurs-geneve.html) · [version anglaise](https://boosterstop.com/distributeurs-geneve.html)
+
+## Les {{ rs_m_be }} distributeurs en Belgique
+
+Dans des magasins Carrefour, en libre-service pendant les heures d'ouverture du magasin.
+
+{% for m in rs_be -%}
+- **{{ m.nom }}**{% unless m.nom contains m.court %} ({{ m.court }}){% endunless %}, {{ m.adresse }} · {% include horaires.html o=m.ouverture style="texte" %} · [page](https://boosterstop.com/fr/{{ m.fichier }})
+{% endfor %}
+Vue d'ensemble : [tous les distributeurs belges](https://boosterstop.com/fr/distributeurs-belgique.html) · [version néerlandaise](https://boosterstop.com/nl/distributeurs-belgique.html)
 
 ## Quartiers genevois sans machine
 
@@ -62,7 +79,7 @@ Pour chaque quartier encore dépourvu de distributeur, une page indique la machi
 ## Pages principales (français)
 
 - [Accueil](https://boosterstop.com/fr/) : présentation du réseau, carte des emplacements, fonctionnement, garanties d'authenticité, formulaire de contact et section partenariat pour les propriétaires d'espaces.
-- [Tous les distributeurs à Genève](https://boosterstop.com/fr/distributeurs-geneve.html) : les huit emplacements, avec adresse, horaires et lien vers le stock en direct de chaque machine.
+- [Tous les distributeurs à Genève](https://boosterstop.com/fr/distributeurs-geneve.html) : tous les emplacements suisses et belges, avec adresse, horaires et lien vers le stock en direct de chaque machine.
 - [Licences TCG à Genève](https://boosterstop.com/fr/licences-geneve.html) : catalogue détaillé des 24 licences disponibles, avec pour chacune une description, ses éditions populaires et son niveau de rareté.
 - [Stock en direct](https://boosterstop.com/fr/stock.html) : inventaire en temps réel de chaque machine, rail par rail, avec prix et quantités restantes.
 - [Expansion du réseau](https://boosterstop.com/fr/expansion.html) : villes et quartiers où BoosterStop est actif ou prévu.
@@ -101,11 +118,11 @@ Mêmes pages, sans le préfixe `/fr/` : [Accueil](https://boosterstop.com/), [Di
 
 ## Questions fréquentes
 
-- **Où acheter des cartes Pokémon à Genève ?** BoosterStop exploite sept distributeurs automatiques dans le canton, dont six situés dans une filiale de La Poste : Rive, Les Charmilles, Petit-Lancy, Plainpalais, Thônex et Carouge, plus un chez King Jouet Carouge. Un huitième se trouve près de Lausanne, chez King Jouet Ecublens.
+- **Où acheter des cartes Pokémon à Genève ?** {% include reseau-phrase.html p="ge" %} {% include reseau-phrase.html p="hors" %} {% include reseau-phrase.html p="annonce" %}
 - **Les produits sont-ils authentiques ?** Oui. Tout est scellé d'usine et provient de distributeurs officiels. Rien n'est pesé, fouillé, altéré ni trié.
 - **Peut-on vérifier le stock avant de se déplacer ?** Oui. La page Stock en direct et chaque page d'emplacement affichent l'inventaire lu directement dans la machine.
 - **Comment payer ?** En espèces, avec monnaie rendue en pièces et en billets, par TWINT, ou en sans contact par carte et smartphone. Le produit sort immédiatement.
-- **Quels sont les horaires ?** Ceux de la filiale La Poste qui héberge la machine, variables selon l'emplacement. Fermeture les jours fériés genevois.
+- **Quels sont les horaires ?** Ceux du lieu qui héberge la machine (filiale La Poste, magasin King Jouet ou Carrefour), variables selon l'emplacement et indiqués plus haut. En Suisse, fermeture les jours fériés du canton concerné.
 - **Un problème avec une machine ?** Téléphone +41 22 886 01 58, en indiquant l'emplacement et l'heure. Remboursement ou remplacement après vérification du journal de la machine.
 - **BoosterStop rachète-t-il des cartes ?** Oui, uniquement des produits scellés et des cartes gradées Pokémon ou One Piece, vendus depuis la Suisse ou un pays européen. La demande se fait sur la page [Rachat](https://boosterstop.com/fr/rachat-pokemon-one-piece.html).
 - **Peut-on accueillir une machine ?** Oui. BoosterStop cherche des partenaires (centres commerciaux, gares, cinémas, lieux à fort passage). L'installation, le réassort et la maintenance sont entièrement pris en charge, sans investissement pour l'hôte.
@@ -115,7 +132,7 @@ Mêmes pages, sans le préfixe `/fr/` : [Accueil](https://boosterstop.com/), [Di
 - [Sitemap XML](https://boosterstop.com/sitemap.xml) : toutes les URL du site, avec leurs annotations hreflang pour les pages bilingues.
 
 ## Pages par licence et calendrier des sorties
-- [Sorties TCG 2026-2027](https://boosterstop.com/fr/sorties-tcg-geneve.html) : dates officielles des sets Pokémon, One Piece, Magic, Yu-Gi-Oh!, Riftbound, Lorcana, Dragon Ball et Match Attax, de septembre 2026 à mars 2027.
+- [Sorties TCG 2026-2027](https://boosterstop.com/fr/sorties-tcg-geneve.html) : dates officielles des sets Pokémon, One Piece, Magic, Yu-Gi-Oh!, Riftbound, Lorcana, Dragon Ball et des autres licences, à venir et récemment sortis.
 - [Cartes One Piece à Genève](https://boosterstop.com/fr/cartes-one-piece-geneve.html)
 - [Cartes Magic à Genève](https://boosterstop.com/fr/cartes-magic-geneve.html)
 - [Cartes Yu-Gi-Oh! à Genève](https://boosterstop.com/fr/cartes-yu-gi-oh-geneve.html)
@@ -150,13 +167,11 @@ Mêmes pages, sans le préfixe `/fr/` : [Accueil](https://boosterstop.com/), [Di
 - The site is available in English (https://boosterstop.com/), French (https://boosterstop.com/fr/), Dutch (https://boosterstop.com/nl/) and Arabic (https://boosterstop.com/ar/, right-to-left, ahead of the UAE launch in Dubai). Geneva-specific pages (neighbourhoods, licences, machine pages, blog) exist in English and French.
 
 ## Belgium
-- [Our machines in Belgium](https://boosterstop.com/distributeurs-belgique.html): five BoosterStop TCG vending machines inside Carrefour stores, in Brussels, Flanders and Wallonia. Also in French (https://boosterstop.com/fr/distributeurs-belgique.html) and Dutch (https://boosterstop.com/nl/distributeurs-belgique.html).
-- [Carrefour Tomberg (Woluwe-Saint-Lambert)](https://boosterstop.com/distributeur-bruxelles-woluwe.html): Rue Tomberg 96-114, 1200 Woluwe-Saint-Lambert, Belgium.
-- [Carrefour Gosselies (Gosselies, Charleroi)](https://boosterstop.com/distributeur-gosselies.html): Rue de Tahon 16, 6041 Gosselies, Belgium.
-- [Carrefour Zemst (Mechelen)](https://boosterstop.com/distributeur-mechelen-zemst.html): Zemstbaan 242, 2800 Mechelen, Belgium.
-- [Carrefour Korbeek-Lo (Korbeek-Lo)](https://boosterstop.com/distributeur-korbeek-lo.html): Vlinderlaan 1C, 3360 Korbeek-Lo, Belgium.
-- [Carrefour La Louvière (La Louvière)](https://boosterstop.com/distributeur-la-louviere.html): Rue Albert Ier 21, 7100 La Louvière, Belgium.
-
+- [Our machines in Belgium](https://boosterstop.com/distributeurs-belgique.html): {{ rs_be.size }} BoosterStop TCG vending machines inside Carrefour stores, in Brussels, Flanders and Wallonia. Also in French (https://boosterstop.com/fr/distributeurs-belgique.html) and Dutch (https://boosterstop.com/nl/distributeurs-belgique.html).
+{% for m in rs_be -%}
+{%- assign ll_c = m.court_en | default: m.court -%}
+- [{{ m.nom }}{% unless m.nom contains ll_c %} ({{ ll_c }}){% endunless %}](https://boosterstop.com/{{ m.fichier }}): {{ m.adresse_en | default: m.adresse }}, Belgium. Open {% include horaires.html o=m.ouverture style="texte" lang="en" %}.
+{% endfor %}
 ## Stock snapshot
 - Each Geneva machine page and the Live Stock page show the machine's products as text, from a snapshot refreshed every morning. The live view on the page is loaded from the machine in real time.
 

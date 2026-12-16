@@ -6,7 +6,7 @@ page: rachat-pokemon-one-piece
 <html lang="ar" dir="rtl">
 <head>
 {% include head.html %}
-<title>بِع منتجات بوكيمون وون بيس المختومة والبطاقات المصنّفة | BoosterStop</title>
+<title>بِع منتجات بوكيمون وون بيس المختومة والبطاقات المصنّفة</title>
 <meta name="description" content="بِع صناديق بوستر بوكيمون وون بيس، وصناديق Elite Trainer، والبطاقات المصنّفة من PSA أو CGC أو PCA. نشتري من سويسرا وأوروبا. عرض مجاني ودون التزام.">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -22,124 +22,7 @@ page: rachat-pokemon-one-piece
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="CH-GE">
 <meta name="geo.placename" content="Genève">
-<style>
-body{margin:0;background:var(--black);color:var(--white);
-  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
-  line-height:1.55;-webkit-font-smoothing:antialiased}
-.rc-wrap{max-width:900px;margin:0 auto;padding:0 24px}
-.rc-head{padding:130px 0 44px;border-bottom:1px solid var(--gray-mid)}
-.rc-crumbs{font-size:13px;color:var(--text-muted);margin-bottom:20px}
-.rc-crumbs a{color:var(--text-muted);text-decoration:none}
-.rc-crumbs a:hover{color:var(--white)}
-.rc-head h1{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:1px;
-  line-height:1.02;font-size:clamp(38px,6.4vw,64px);margin:0 0 18px;max-width:17ch}
-.rc-lead{color:#cfcce0;font-size:17px;max-width:58ch;line-height:1.65;margin:0}
-/* The three criteria: same pills as the form questions */
-.rc-facts{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.rc-facts li{border:1px solid var(--gray-mid);border-radius:999px;padding:7px 15px 7px 13px;
-  font-size:14px;color:var(--white);background:var(--gray)}
-.rc-facts li::before{content:'✓';color:var(--yellow);font-weight:700;margin-right:8px}
-.rc-cta{display:inline-block;margin-top:28px;background:var(--red);color:#fff;text-decoration:none;
-  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.8px;padding:12px 28px;
-  border-radius:var(--radius)}
-.rc-cta:hover{background:#ff2b4e}
-.rc-cta:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
-
-.rc-sec{padding:44px 0;border-top:1px solid var(--gray-mid)}
-.rc-head + .rc-sec{border-top:0}
-.rc-sec h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:1px;
-  font-size:clamp(26px,4vw,36px);margin:0 0 18px;line-height:1.1}
-.rc-sec > p{max-width:62ch;line-height:1.7;color:#cfcce0;margin:0 0 18px}
-.rc-sec a{color:var(--yellow)}
-
-.rc-cols{display:grid;gap:20px;grid-template-columns:1fr}
-@media(min-width:700px){.rc-cols{grid-template-columns:1fr 1fr}}
-.rc-col{border:1px solid var(--gray-mid);border-top:3px solid var(--yellow);
-  border-radius:var(--radius);padding:20px 22px 18px;background:var(--gray)}
-.rc-col h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:25px;
-  letter-spacing:.6px;color:var(--yellow);margin:0 0 6px}
-.rc-col ul{list-style:none;margin:0;padding:0}
-.rc-col li{padding:10px 0;border-bottom:1px solid var(--gray-mid);font-size:15px;color:#e4e1ee}
-.rc-col li:last-child{border-bottom:0}
-.rc-cond{margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--text-muted)}
-
-.rc-no{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-.rc-no li{font-size:14px;color:var(--text-muted);border:1px dashed var(--gray-mid);
-  border-radius:999px;padding:7px 15px 7px 13px}
-.rc-no li::before{content:'✕';color:var(--red);margin-right:8px}
-
-.rc-steps{list-style:none;counter-reset:st;padding:0;margin:0}
-.rc-steps li{counter-increment:st;display:grid;grid-template-columns:52px 1fr;column-gap:16px;
-  padding:18px 0;border-bottom:1px solid var(--gray-mid)}
-.rc-steps li:first-child{padding-top:4px}
-.rc-steps li:last-child{border-bottom:0}
-.rc-steps li::before{content:counter(st);grid-row:1 / span 2;font-family:'Bebas Neue',sans-serif;
-  font-size:46px;line-height:.9;color:var(--yellow)}
-.rc-steps b{font-size:16px;font-weight:700;color:var(--white)}
-.rc-steps span{color:#cfcce0;font-size:15px;line-height:1.65;max-width:58ch;margin-top:4px}
-
-/* Form: sorting first, details second */
-.rc-form{background:var(--gray);border:1px solid var(--gray-mid);border-radius:var(--radius)}
-.rc-tri{padding:24px 24px 6px}
-.rc-q{border:0;margin:0 0 20px;padding:0;min-width:0}
-.rc-q legend,.rc-lbl{display:block;font-size:14px;color:var(--text-muted);margin:0 0 10px;padding:0}
-.rc-chips{display:flex;flex-wrap:wrap;gap:8px}
-.rc-chip{position:relative;display:inline-block}
-.rc-chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.rc-chip span{display:inline-block;border:1px solid var(--gray-mid);border-radius:999px;
-  padding:9px 17px;font-size:15px;color:#e4e1ee;background:var(--black);
-  transition:border-color .15s,background-color .15s}
-.rc-chip input:hover + span{border-color:var(--text-muted)}
-.rc-chip input:checked + span{border-color:var(--yellow);background:rgba(255,208,0,.13);color:var(--white)}
-.rc-chip input[data-refus]:checked + span{border-color:var(--red);background:rgba(232,24,60,.13)}
-.rc-chip input:focus-visible + span{outline:2px solid var(--yellow);outline-offset:2px}
-.rc-verdict{margin:0;padding:15px 24px;border-top:1px solid var(--gray-mid);
-  border-left:4px solid var(--gray-mid);font-size:15px;line-height:1.6;color:var(--text-muted)}
-.rc-verdict.ok{border-left-color:var(--yellow);color:var(--white)}
-.rc-verdict.no{border-left-color:var(--red);color:var(--white)}
-.rc-details{padding:6px 24px 26px;border-top:1px solid var(--gray-mid)}
-.rc-form label:not(.rc-chip):not(.rc-consent){display:block;font-size:14px;color:var(--text-muted);margin:16px 0 6px}
-.rc-form input[type=text],.rc-form input[type=email],.rc-form input[type=tel],.rc-form input[type=url],
-.rc-form select,.rc-form textarea{width:100%;box-sizing:border-box;background:var(--black);
-  border:1px solid var(--gray-mid);border-radius:var(--radius);color:var(--white);
-  font-family:inherit;font-size:16px;padding:11px 13px}
-.rc-form select{max-width:340px}
-.rc-form input:focus,.rc-form select:focus,.rc-form textarea:focus{outline:0;border-color:var(--yellow)}
-.rc-form textarea{min-height:130px;resize:vertical;line-height:1.55}
-.rc-form ::placeholder{color:#6f6c8c}
-.rc-hint{font-size:13px;line-height:1.55;color:var(--text-muted);margin:7px 0 0}
-.rc-row{display:grid;column-gap:16px;grid-template-columns:1fr}
-@media(min-width:640px){.rc-row{grid-template-columns:1fr 1fr}}
-.rc-consent{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;font-size:14px;
-  line-height:1.55;color:var(--text-muted);cursor:pointer}
-.rc-consent input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--yellow)}
-.rc-consent a{color:var(--text-muted)}
-.rc-submit{margin-top:22px;background:var(--red);color:#fff;border:0;
-  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.8px;
-  padding:12px 30px;border-radius:var(--radius);cursor:pointer}
-.rc-submit:hover{background:#ff2b4e}
-.rc-submit:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
-.rc-submit:disabled{opacity:.45;cursor:not-allowed}
-.rc-done{padding:28px 24px;border-left:4px solid #31D07A}
-.rc-done b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;
-  letter-spacing:.6px;margin-bottom:6px}
-.rc-done p{margin:0;color:#cfcce0;max-width:56ch;line-height:1.65}
-.rc-sec .rc-contact{margin:18px 0 0;font-size:15px;color:var(--text-muted)}
-.rc-contact a{color:var(--yellow);text-decoration:none}
-.rc-contact a:hover{text-decoration:underline}
-.rc-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-
-.rc-faq dt{font-weight:700;margin-top:24px}
-.rc-faq dt:first-child{margin-top:0}
-.rc-faq dd{margin:6px 0 0;color:#cfcce0;max-width:62ch;line-height:1.7}
-@media(max-width:480px){
-  .rc-head{padding-top:110px}
-  .rc-tri,.rc-details{padding-left:18px;padding-right:18px}
-  .rc-verdict{padding-left:18px;padding-right:18px}
-  .rc-form select{max-width:none}
-}
-@media(prefers-reduced-motion:reduce){.rc-chip span{transition:none}}
-</style>
+<link rel="stylesheet" href="/assets/rachat.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 {% include nav.html %}
@@ -320,7 +203,7 @@ body{margin:0;background:var(--black);color:var(--white);
     <dt>هل تشترون مجموعات كبيرة؟</dt>
     <dd>ننظر في كل الكميات، من منتج واحد إلى كرتونة مختومة.</dd>
     <dt>من هي BoosterStop؟</dt>
-    <dd>تدير BoosterStop شركة 247 Distribution SNC في جنيف. نشغّل شبكة أجهزة بيع بطاقات التداول في سويسرا وبلجيكا، منها سبعة أجهزة في كانتون جنيف وجهاز قرب لوزان يمكنك <a href="/ar/stock.html">التحقق من مخزونها مباشرة</a>.</dd>
+    <dd>تدير BoosterStop شركة 247 Distribution SNC في جنيف. نشغّل شبكة أجهزة بيع بطاقات التداول في سويسرا وبلجيكا، منها {% include nb.html n=rs_ge.size %} في كانتون جنيف و{% include nb.html n=rs_hors.size %} في بقية سويسرا الناطقة بالفرنسية يمكنك <a href="/ar/stock.html">التحقق من مخزونها مباشرة</a>.</dd>
   </dl>
 </section>
 

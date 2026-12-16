@@ -62,7 +62,7 @@ Reste que Radiance pourrait offrir à Renekton une nouvelle façon d'aborder la 
 
 Nous avons construit un deck d'exemple pour exploiter Coalesced Energy. L'objectif : la trouver tôt et utiliser la capacité de Renekton pour développer le plateau rapidement. Testez-le et voyez ce qu'il donne : importez-le sur [Rift Atlas](https://riftatlas.com/) avec le code **5JVEYH** ou via [ce lien direct](https://play.riftatlas.com/p/5JVEYH).
 
-![Decklist Renekton Energy pour Riftbound Radiance, affichée sur Rift Atlas](/assets/blog/riftbound-radiance-renekton-energy-decklist.jpg)
+![Decklist Renekton Energy pour Riftbound Radiance, affichée sur Rift Atlas](/assets/blog/riftbound-radiance-renekton-energy-decklist.jpg){: width="1378" height="775" loading="lazy" decoding="async"}
 
 **Légende :** Renekton, Butcher of the Sands · **Champion :** Renekton, Rage Fueled
 
