@@ -1,6 +1,6 @@
 # Pays du réseau — encart « Nos distributeurs » du blog.
 # statut: actif | bientot
-# Pour un article ciblé, mettre « pays: ch » (ou be, ae, fr, pt, at) dans son front matter :
+# Pour un article ciblé, mettre « pays: ch » (ou be, ae, fr, pt) dans son front matter :
 # l'encart s'ouvre sur ce pays. Sans « pays », l'article est généraliste (Suisse par défaut).
 # alerte: stock (pays annoncé seulement) : le lien « Être prévenu de l'ouverture » mène au
 # formulaire « Prévenez-moi » de Stock Live (stock.html?pays=<id>) au lieu de la page newsletter.
@@ -40,9 +40,3 @@
   drapeau: "🇵🇹"
   statut: bientot
   alerte: stock
-- id: at
-  dans: "en Autriche"
-  fr: Autriche
-  en: Austria
-  drapeau: "🇦🇹"
-  statut: bientot

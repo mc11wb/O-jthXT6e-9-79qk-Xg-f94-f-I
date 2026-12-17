@@ -89,4 +89,6 @@ a.city:focus-visible,.region-cta:focus-visible,.hero-sub a:focus-visible,.faq-it
   .hero{padding:120px 22px 30px;}
   .wrap,.ask,.faq,.also{padding-left:22px;padding-right:22px;}
   .ask-form{grid-template-columns:1fr;}
+  /* une étiquette d'état plus large que l'écran passe sur deux lignes au lieu de faire déborder la page */
+  .status{white-space:normal;line-height:1.55;max-width:100%;}
 }

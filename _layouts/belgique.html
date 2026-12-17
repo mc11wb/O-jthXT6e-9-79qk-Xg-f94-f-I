@@ -199,7 +199,7 @@
 
 <section class="bsm-sec">
   <h2>{{ bt.ensuite_h }}</h2>
-  <p>{{ bt.ensuite_txt }} <a href="{% include lien.html f="expansion.html" %}#belgique">{{ bt.ensuite_lien }}</a>. {{ bt.commerce_txt }} <a href="{% include lien.html f="installer-un-distributeur.html" %}">{{ bt.commerce_lien }}</a>.</p>
+  <p>{{ bt.ensuite_txt | replace: "%quand%", ouv_be }} <a href="{% include lien.html f="expansion.html" %}#belgique">{{ bt.ensuite_lien }}</a>. {{ bt.commerce_txt }} <a href="{% include lien.html f="installer-un-distributeur.html" %}">{{ bt.commerce_lien }}</a>.</p>
 </section>
 
 <section class="bsm-sec">

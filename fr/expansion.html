@@ -31,7 +31,7 @@ page: expansion
 <div class="hero">
   <div class="hero-eyebrow">Expansion du réseau</div>
   <h1><span>Des machines TCG, </span><span class="accent">bientôt près de chez vous.</span></h1>
-  <p class="hero-sub">Actif en Suisse et en Belgique, avec {{ rs_ch_avenir.size | plus: 8 }} nouvelles machines très bientôt : {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} en Suisse romande le {{ rs_avenir_jour }}, {% endif %}5 en Belgique et 3 à Lille, plus 25 aux Émirats entre Dubaï et Abu Dhabi dès décembre. Ensuite l'Île-de-France, l'Auvergne-Rhône-Alpes et l'Occitanie. Le Portugal est aussi au programme. Les prochaines villes sont choisies par une seule chose : votre demande. Ailleurs, nous cherchons des <a href="#partenaires">partenaires locaux</a>.</p>
+  <p class="hero-sub">Actif en Suisse et en Belgique, avec {{ rs_ch_avenir.size | plus: 8 }} nouvelles machines annoncées : {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} en Suisse romande le {{ rs_avenir_jour }}, puis {% endif %}5 en Belgique et 3 à Lille, plus 25 aux Émirats entre Dubaï et Abu Dhabi, {{ ouv_debut }}. Ensuite l'Île-de-France, l'Auvergne-Rhône-Alpes et l'Occitanie. Le Portugal est aussi au programme. Les prochaines villes sont choisies par une seule chose : votre demande. Ailleurs, nous cherchons des <a href="#partenaires">partenaires locaux</a>.</p>
   <div class="hero-stats">
     <div class="hstat"><b>5</b><span>pays</span></div>
     <div class="hstat"><b>{{ rs_ch.size }}</b><span>machines en Suisse</span></div>
@@ -121,9 +121,9 @@ page: expansion
 <section class="region" id="belgique">
   <div class="region-head">
     <h2><span class="rflag">🇧🇪</span> <span>Belgique : Bruxelles, Flandre &amp; Wallonie</span></h2>
-    <span class="status st-live">Actif : 5 machines · 5 bientôt</span>
+    <span class="status st-live">Actif : 5 machines · 5 {{ ouv_be }}</span>
   </div>
-  <p class="region-intro">BoosterStop est désormais actif en Belgique : 5 machines sont en service, avec boosters Pokémon, One Piece, Magic et boîtes collector scellés en libre-service, issus exclusivement de distributeurs officiels. Elles sont installées dans cinq magasins Carrefour : Woluwe-Saint-Lambert, Gosselies, Malines, Korbeek-Lo et La Louvière. Cinq nouvelles machines arrivent très bientôt, toujours dans des magasins Carrefour. Vous cherchez un distributeur de cartes Pokémon ou One Piece dans votre commune ? Demandez-le ci-dessous.</p>
+  <p class="region-intro">BoosterStop est désormais actif en Belgique : 5 machines sont en service, avec boosters Pokémon, One Piece, Magic et boîtes collector scellés en libre-service, issus exclusivement de distributeurs officiels. Elles sont installées dans cinq magasins Carrefour : Woluwe-Saint-Lambert, Gosselies, Malines, Korbeek-Lo et La Louvière. Cinq nouvelles machines arrivent {{ ouv_be }}, toujours dans des magasins Carrefour. Vous cherchez un distributeur de cartes Pokémon ou One Piece dans votre commune ? Demandez-le ci-dessous.</p>
     <div class="group">
       <div class="group-label">En service aujourd'hui : Carrefour</div>
       <div class="cities">
@@ -177,11 +177,11 @@ page: expansion
 <section class="region" id="france">
   <div class="region-head">
     <h2><span class="rflag">🇫🇷</span> <span>France : Lille, Île-de-France, Rhône-Alpes &amp; Occitanie</span></h2>
-    <span class="status st-soon">Bientôt : 3 machines</span>
+    <span class="status st-soon">3 machines {{ ouv_fr }}</span>
   </div>
-  <p class="region-intro">BoosterStop arrive en France : 3 machines sont attendues très bientôt à Lille, dans des magasins Carrefour, suivies de près par l'Île-de-France, l'Auvergne-Rhône-Alpes et l'Occitanie. Près de Genève, Annemasse, Annecy, Thonon ou Ferney sont à quelques minutes de nos machines suisses. Vous cherchez un magasin de cartes TCG à Lille, Paris ou Lyon ? Dites-le-nous : la demande décide de nos prochaines ouvertures.</p>
+  <p class="region-intro">BoosterStop arrive en France : 3 machines sont attendues {{ ouv_fr }} à Lille, dans des magasins Carrefour, suivies de près par l'Île-de-France, l'Auvergne-Rhône-Alpes et l'Occitanie. Près de Genève, Annemasse, Annecy, Thonon ou Ferney sont à quelques minutes de nos machines suisses. Vous cherchez un magasin de cartes TCG à Lille, Paris ou Lyon ? Dites-le-nous : la demande décide de nos prochaines ouvertures.</p>
     <div class="group">
-      <div class="group-label">Lille : 3 machines très bientôt</div>
+      <div class="group-label">Lille : 3 machines {{ ouv_fr }}</div>
       <div class="cities">
       <span class="city">Lille</span>
       <span class="city">Roubaix</span>
@@ -260,9 +260,9 @@ page: expansion
 <section class="region" id="uae">
   <div class="region-head">
     <h2><span class="rflag">🇦🇪</span> <span>Émirats Arabes Unis : Dubaï, Abu Dhabi &amp; Sharjah</span></h2>
-    <span class="status st-soon">25 machines dès décembre</span>
+    <span class="status st-soon">25 machines {{ ouv_ae }}</span>
   </div>
-  <p class="region-intro">BoosterStop arrive aux Émirats avec 25 machines entre Dubaï et Abu Dhabi : les 5 premières ouvrent début décembre, les 20 autres en janvier. De Dubai Marina à Yas Island, nos machines apporteront du Pokémon, One Piece, Magic et plus, scellés, dans les malls et lieux à fort passage, avec la même garantie distributeurs officiels, en libre-service. Dites-nous quel quartier doit être servi en premier.</p>
+  <p class="region-intro">BoosterStop arrive aux Émirats {{ ouv_ae }}, avec 25 machines entre Dubaï et Abu Dhabi. De Dubai Marina à Yas Island, nos machines apporteront du Pokémon, One Piece, Magic et plus, scellés, dans les malls et lieux à fort passage, avec la même garantie distributeurs officiels, en libre-service. Dites-nous quel quartier doit être servi en premier.</p>
     <div class="group">
       <div class="group-label">Dubaï : quartiers</div>
       <div class="cities">
@@ -405,7 +405,7 @@ page: expansion
 </details>
 <details class="faq-item">
   <summary>Où acheter des cartes Pokémon près d'Annemasse, Annecy ou Thonon ?</summary>
-  <p>Les machines de Genève sont à 15-50 minutes de la plupart des villes de France voisine (Annemasse, Saint-Julien, Ferney, Thonon, Annecy) et vendent des produits Pokémon, One Piece et Magic scellés en libre-service. En France même, 3 machines arrivent très bientôt à Lille, puis en Île-de-France, en Auvergne-Rhône-Alpes et en Occitanie.</p>
+  <p>Les machines de Genève sont à 15-50 minutes de la plupart des villes de France voisine (Annemasse, Saint-Julien, Ferney, Thonon, Annecy) et vendent des produits Pokémon, One Piece et Magic scellés en libre-service. En France même, 3 machines arrivent {{ ouv_fr }} à Lille, puis en Île-de-France, en Auvergne-Rhône-Alpes et en Occitanie.</p>
 </details>
 <details class="faq-item">
   <summary>Y a-t-il un distributeur BoosterStop en Belgique ?</summary>
@@ -413,7 +413,7 @@ page: expansion
 </details>
 <details class="faq-item">
   <summary>Les machines BoosterStop seront-elles disponibles à Dubaï et Abu Dhabi ?</summary>
-  <p>Oui : 25 machines ouvrent entre Dubaï et Abu Dhabi, 5 début décembre et 20 autres en janvier, avec Dubaï (Marina, Downtown, Business Bay…), Abu Dhabi (Yas Island, Al Reem…) et Sharjah dans la feuille de route. Même principe qu'à Genève : produits 100% scellés issus de distributeurs officiels, disponibles en libre-service.</p>
+  <p>Oui : 25 machines ouvrent entre Dubaï et Abu Dhabi {{ ouv_ae }}, avec Dubaï (Marina, Downtown, Business Bay…), Abu Dhabi (Yas Island, Al Reem…) et Sharjah dans la feuille de route. Même principe qu'à Genève : produits 100% scellés issus de distributeurs officiels, disponibles en libre-service.</p>
 </details>
 <details class="faq-item">
   <summary>BoosterStop arrive-t-il au Portugal ?</summary>
@@ -1030,7 +1030,7 @@ async function submitCity() {
           "name": "Où acheter des cartes Pokémon près d'Annemasse, Annecy ou Thonon ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Les machines de Genève sont à 15-50 minutes de la plupart des villes de France voisine (Annemasse, Saint-Julien, Ferney, Thonon, Annecy) et vendent des produits Pokémon, One Piece et Magic scellés en libre-service. En France même, 3 machines arrivent très bientôt à Lille, puis en Île-de-France, en Auvergne-Rhône-Alpes et en Occitanie."
+            "text": "Les machines de Genève sont à 15-50 minutes de la plupart des villes de France voisine (Annemasse, Saint-Julien, Ferney, Thonon, Annecy) et vendent des produits Pokémon, One Piece et Magic scellés en libre-service. En France même, 3 machines arrivent {{ ouv_fr }} à Lille, puis en Île-de-France, en Auvergne-Rhône-Alpes et en Occitanie."
           }
         },
         {
@@ -1046,7 +1046,7 @@ async function submitCity() {
           "name": "Les machines BoosterStop seront-elles disponibles à Dubaï et Abu Dhabi ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui : 25 machines ouvrent entre Dubaï et Abu Dhabi, 5 début décembre et 20 autres en janvier, avec Dubaï (Marina, Downtown, Business Bay…), Abu Dhabi (Yas Island, Al Reem…) et Sharjah dans la feuille de route. Même principe qu'à Genève : produits 100% scellés issus de distributeurs officiels, disponibles en libre-service."
+            "text": "Oui : 25 machines ouvrent entre Dubaï et Abu Dhabi {{ ouv_ae }}, avec Dubaï (Marina, Downtown, Business Bay…), Abu Dhabi (Yas Island, Al Reem…) et Sharjah dans la feuille de route. Même principe qu'à Genève : produits 100% scellés issus de distributeurs officiels, disponibles en libre-service."
           }
         },
         {

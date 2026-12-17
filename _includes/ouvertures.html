@@ -1,0 +1,27 @@
+{%- comment -%}
+  OUVERTURES ANNONCÉES : le « quand » des annonces Belgique, France (Lille) et
+  Émirats, écrit depuis _data/ouvertures.yml dans la langue de la page.
+  Appelé par reseau.html : ces variables existent donc dans toutes les pages,
+  tous les gabarits et tous les includes.
+
+    ouv_be     Belgique          « en février 2027 »
+    ouv_fr     France (Lille)    « en février 2027 »
+    ouv_ae     Émirats           « dès février 2027 »
+    ouv_debut  le premier de ces mois encore à venir, « dès février 2027 » :
+               pour une phrase qui cite les trois pays à la fois
+
+  Un mois passé n'est plus affiché : la variable vaut « prochainement »
+  (« soon », « binnenkort », « قريباً »). Les phrases qui s'en servent sont
+  écrites pour rester correctes dans les deux cas.
+  Dans un texte de _data (belgique.yml), l'emplacement s'écrit %quand%.
+{%- endcomment -%}
+{%- capture ouv_be -%}{%- include ouverture-quand.html m=site.data.ouvertures.be -%}{%- endcapture -%}
+{%- capture ouv_fr -%}{%- include ouverture-quand.html m=site.data.ouvertures.fr -%}{%- endcapture -%}
+{%- capture ouv_ae -%}{%- include ouverture-quand.html m=site.data.ouvertures.ae forme="des" -%}{%- endcapture -%}
+{%- assign ouv_auj = site.time | date: "%Y-%m" -%}
+{%- assign ouv_tous = site.data.ouvertures.be | append: "," | append: site.data.ouvertures.fr | append: "," | append: site.data.ouvertures.ae | split: "," | sort -%}
+{%- assign ouv_min = "" -%}
+{%- for ouv_x in ouv_tous -%}
+  {%- if ouv_min == "" and ouv_x >= ouv_auj -%}{%- assign ouv_min = ouv_x -%}{%- endif -%}
+{%- endfor -%}
+{%- capture ouv_debut -%}{%- include ouverture-quand.html m=ouv_min forme="des" -%}{%- endcapture -%}

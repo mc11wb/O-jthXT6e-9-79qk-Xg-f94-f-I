@@ -1,0 +1,25 @@
+{%- comment -%}
+  Écrit le « quand » d'une ouverture annoncée, dans la langue de la page.
+  Paramètres : m = mois "AAAA-MM" (_data/ouvertures.yml) ; forme = "en" (défaut) ou "des".
+    forme "en"  : « en février 2027 » · « in February 2027 » · « in februari 2027 » · « في فبراير 2027 »
+    forme "des" : « dès février 2027 » · « from February 2027 » · « vanaf februari 2027 » · « ابتداءً من فبراير 2027 »
+  Mois passé, absent ou mal écrit : « prochainement » · « soon » · « binnenkort » · « قريباً ».
+  Ne produit aucun espace autour du texte.
+{%- endcomment -%}
+{%- assign oq_l = page.lang | default: "en" -%}
+{%- unless site.data.nombres[oq_l] -%}{%- assign oq_l = "en" -%}{%- endunless -%}
+{%- assign oq_n = include.m | remove: "-" | plus: 0 -%}
+{%- assign oq_auj = site.time | date: "%Y%m" | plus: 0 -%}
+{%- assign oq_p = include.m | split: "-" -%}
+{%- assign oq_i = oq_p[1] | plus: 0 | minus: 1 -%}
+{%- assign oq_nom = "" -%}
+{%- if oq_n >= oq_auj and oq_i >= 0 and oq_i < 12 -%}{%- assign oq_nom = site.data.nombres[oq_l].mois[oq_i] -%}{%- endif -%}
+{%- if oq_nom != "" -%}
+  {%- if include.forme == "des" -%}
+    {%- case oq_l -%}{%- when "fr" -%}dès {{ oq_nom }} {{ oq_p[0] }}{%- when "nl" -%}vanaf {{ oq_nom }} {{ oq_p[0] }}{%- when "ar" -%}ابتداءً من {{ oq_nom }} {{ oq_p[0] }}{%- else -%}from {{ oq_nom }} {{ oq_p[0] }}{%- endcase -%}
+  {%- else -%}
+    {%- case oq_l -%}{%- when "fr" -%}en {{ oq_nom }} {{ oq_p[0] }}{%- when "nl" -%}in {{ oq_nom }} {{ oq_p[0] }}{%- when "ar" -%}في {{ oq_nom }} {{ oq_p[0] }}{%- else -%}in {{ oq_nom }} {{ oq_p[0] }}{%- endcase -%}
+  {%- endif -%}
+{%- else -%}
+  {%- case oq_l -%}{%- when "fr" -%}prochainement{%- when "nl" -%}binnenkort{%- when "ar" -%}قريباً{%- else -%}soon{%- endcase -%}
+{%- endif -%}

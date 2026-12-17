@@ -35,7 +35,7 @@ page: expansion
 <div class="hero">
   <div class="hero-eyebrow">Uitbreiding van het netwerk</div>
   <h1><span>TCG-automaten, </span><span class="accent">binnenkort bij jou in de buurt.</span></h1>
-  <p class="hero-sub">Actief in Zwitserland en België, met binnenkort {{ rs_ch_avenir.size | plus: 8 }} nieuwe automaten: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} in Franstalig Zwitserland op {{ rs_avenir_jour }}, {% endif %}5 in België en 3 in Lille, plus 25 in de Emiraten tussen Dubai en Abu Dhabi vanaf december. Daarna Île-de-France, Auvergne-Rhône-Alpes en Occitanie. Ook Portugal staat op de planning. De volgende steden worden door één ding bepaald: jullie vraag. Elders zoeken we <a href="#partenaires">lokale partners</a>.</p>
+  <p class="hero-sub">Actief in Zwitserland en België, met {{ rs_ch_avenir.size | plus: 8 }} aangekondigde nieuwe automaten: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} in Franstalig Zwitserland op {{ rs_avenir_jour }}, gevolgd door {% endif %}5 in België en 3 in Lille, plus 25 in de Emiraten tussen Dubai en Abu Dhabi, {{ ouv_debut }}. Daarna Île-de-France, Auvergne-Rhône-Alpes en Occitanie. Ook Portugal staat op de planning. De volgende steden worden door één ding bepaald: jullie vraag. Elders zoeken we <a href="#partenaires">lokale partners</a>.</p>
   <div class="hero-stats">
     <div class="hstat"><b>5</b><span>landen</span></div>
     <div class="hstat"><b>{{ rs_ch.size }}</b><span>automaten in Zwitserland</span></div>
@@ -125,9 +125,9 @@ page: expansion
 <section class="region" id="belgique">
   <div class="region-head">
     <h2><span class="rflag">🇧🇪</span> <span>België: Brussel, Vlaanderen &amp; Wallonië</span></h2>
-    <span class="status st-live">Actief: 5 automaten · 5 binnenkort</span>
+    <span class="status st-live">Actief: 5 automaten · 5 {{ ouv_be }}</span>
   </div>
-  <p class="region-intro">BoosterStop is nu actief in België: 5 automaten zijn in gebruik, met verzegelde boosters en verzamelboxen van Pokémon, One Piece en Magic in selfservice, uitsluitend van officiële distributeurs. Ze staan in vijf Carrefour-winkels: Sint-Lambrechts-Woluwe, Gosselies, Mechelen, Korbeek-Lo en La Louvière. Binnenkort komen er vijf nieuwe automaten bij, opnieuw in Carrefour-winkels. Zoek je een automaat met Pokémon- of One Piece-kaarten in jouw gemeente? Vraag hem hieronder aan.</p>
+  <p class="region-intro">BoosterStop is nu actief in België: 5 automaten zijn in gebruik, met verzegelde boosters en verzamelboxen van Pokémon, One Piece en Magic in selfservice, uitsluitend van officiële distributeurs. Ze staan in vijf Carrefour-winkels: Sint-Lambrechts-Woluwe, Gosselies, Mechelen, Korbeek-Lo en La Louvière. Er komen {{ ouv_be }} vijf nieuwe automaten bij, opnieuw in Carrefour-winkels. Zoek je een automaat met Pokémon- of One Piece-kaarten in jouw gemeente? Vraag hem hieronder aan.</p>
     <div class="group">
       <div class="group-label">Vandaag in gebruik: Carrefour</div>
       <div class="cities">
@@ -181,11 +181,11 @@ page: expansion
 <section class="region" id="france">
   <div class="region-head">
     <h2><span class="rflag">🇫🇷</span> <span>Frankrijk: Lille, Île-de-France, Rhône-Alpes &amp; Occitanie</span></h2>
-    <span class="status st-soon">Binnenkort: 3 automaten</span>
+    <span class="status st-soon">3 automaten {{ ouv_fr }}</span>
   </div>
-  <p class="region-intro">BoosterStop komt naar Frankrijk: binnenkort staan er 3 automaten in Lille, in Carrefour-winkels, kort daarna gevolgd door Île-de-France, Auvergne-Rhône-Alpes en Occitanie. Bij Genève liggen Annemasse, Annecy, Thonon en Ferney op enkele minuten van onze Zwitserse automaten. Zoek je een kaartwinkel in Lille, Parijs of Lyon? Laat het ons weten: de vraag bepaalt waar we hierna openen.</p>
+  <p class="region-intro">BoosterStop komt naar Frankrijk: {{ ouv_fr }} staan er 3 automaten in Lille, in Carrefour-winkels, kort daarna gevolgd door Île-de-France, Auvergne-Rhône-Alpes en Occitanie. Bij Genève liggen Annemasse, Annecy, Thonon en Ferney op enkele minuten van onze Zwitserse automaten. Zoek je een kaartwinkel in Lille, Parijs of Lyon? Laat het ons weten: de vraag bepaalt waar we hierna openen.</p>
     <div class="group">
-      <div class="group-label">Lille: binnenkort 3 automaten</div>
+      <div class="group-label">Lille: 3 automaten {{ ouv_fr }}</div>
       <div class="cities">
       <span class="city">Lille</span>
       <span class="city">Roubaix</span>
@@ -264,9 +264,9 @@ page: expansion
 <section class="region" id="uae">
   <div class="region-head">
     <h2><span class="rflag">🇦🇪</span> <span>Verenigde Arabische Emiraten: Dubai, Abu Dhabi &amp; Sharjah</span></h2>
-    <span class="status st-soon">25 automaten vanaf december</span>
+    <span class="status st-soon">25 automaten {{ ouv_ae }}</span>
   </div>
-  <p class="region-intro">BoosterStop komt naar de Emiraten met 25 automaten tussen Dubai en Abu Dhabi: de eerste 5 openen begin december, de andere 20 in januari. Van Dubai Marina tot Yas Island brengen onze automaten verzegelde producten van Pokémon, One Piece, Magic en meer naar winkelcentra en drukbezochte plekken, met dezelfde garantie van officiële distributeurs, in selfservice. Vertel ons welke wijk er als eerste een moet krijgen.</p>
+  <p class="region-intro">BoosterStop komt {{ ouv_ae }} naar de Emiraten, met 25 automaten tussen Dubai en Abu Dhabi. Van Dubai Marina tot Yas Island brengen onze automaten verzegelde producten van Pokémon, One Piece, Magic en meer naar winkelcentra en drukbezochte plekken, met dezelfde garantie van officiële distributeurs, in selfservice. Vertel ons welke wijk er als eerste een moet krijgen.</p>
     <div class="group">
       <div class="group-label">Dubai: wijken</div>
       <div class="cities">
@@ -409,7 +409,7 @@ page: expansion
 </details>
 <details class="faq-item">
   <summary>Waar koop ik Pokémon-kaarten in de buurt van Annemasse, Annecy of Thonon?</summary>
-  <p>De Geneefse automaten liggen op 15 à 50 minuten van het grootste deel van het aangrenzende Frankrijk (Annemasse, Saint-Julien, Ferney, Thonon, Annecy) en verkopen verzegelde producten van Pokémon, One Piece en Magic in selfservice, zonder douane voor persoonlijke aankopen binnen de vrijstellingen. In Frankrijk zelf komen er binnenkort 3 automaten in Lille, daarna in Île-de-France, Auvergne-Rhône-Alpes en Occitanie.</p>
+  <p>De Geneefse automaten liggen op 15 à 50 minuten van het grootste deel van het aangrenzende Frankrijk (Annemasse, Saint-Julien, Ferney, Thonon, Annecy) en verkopen verzegelde producten van Pokémon, One Piece en Magic in selfservice, zonder douane voor persoonlijke aankopen binnen de vrijstellingen. In Frankrijk zelf komen er {{ ouv_fr }} drie automaten in Lille, daarna in Île-de-France, Auvergne-Rhône-Alpes en Occitanie.</p>
 </details>
 <details class="faq-item">
   <summary>Is er een BoosterStop-automaat in België?</summary>
@@ -417,7 +417,7 @@ page: expansion
 </details>
 <details class="faq-item">
   <summary>Komen er BoosterStop-automaten in Dubai en Abu Dhabi?</summary>
-  <p>Ja: er openen 25 automaten tussen Dubai en Abu Dhabi, 5 begin december en nog 20 in januari, met Dubai (Marina, Downtown, Business Bay…), Abu Dhabi (Yas Island, Al Reem…) en Sharjah op de planning. Hetzelfde principe als in Genève: 100% verzegelde producten van officiële distributeurs, beschikbaar in selfservice.</p>
+  <p>Ja: er openen 25 automaten tussen Dubai en Abu Dhabi, {{ ouv_ae }}, met Dubai (Marina, Downtown, Business Bay…), Abu Dhabi (Yas Island, Al Reem…) en Sharjah op de planning. Hetzelfde principe als in Genève: 100% verzegelde producten van officiële distributeurs, beschikbaar in selfservice.</p>
 </details>
 <details class="faq-item">
   <summary>Komt BoosterStop naar Portugal?</summary>

@@ -197,7 +197,7 @@ page: index
         <div class="map-location-item incoming">
           <div class="map-location-dot incoming-dot"></div>
           <div>
-            <div class="map-location-name">{{ hb_t.accueil_plus }}</div>
+            <div class="map-location-name">{{ hb_t.accueil_plus | replace: "%quand%", ouv_be }}</div>
             <a href="{% include lien.html f="distributeurs-belgique.html" %}" class="map-stock-link">🇧🇪 {{ hb_t.fil_liste }}</a>
           </div>
         </div>
@@ -210,7 +210,7 @@ page: index
       <div class="map-coming-soon-msg">
         <div class="coming-soon-icon">🇫🇷</div>
         <div class="coming-soon-title">France: Lille first</div>
-        <div class="coming-soon-sub">3 machines arriving very soon in Lille, in Carrefour stores. Then Île-de-France, Auvergne-Rhône-Alpes and Occitanie.</div>
+        <div class="coming-soon-sub">3 machines arriving {{ ouv_fr }} in Lille, in Carrefour stores. Then Île-de-France, Auvergne-Rhône-Alpes and Occitanie.</div>
         <a href="/expansion.html#france" class="map-stock-link">🌍 Lille, Paris, Lyon, Toulouse… see the plan</a>
       </div>
     </div>
@@ -221,7 +221,7 @@ page: index
       <div class="map-coming-soon-msg">
         <div class="coming-soon-icon">🇦🇪</div>
         <div class="coming-soon-title">UAE: 25 machines</div>
-        <div class="coming-soon-sub">5 machines in early December, then 20 more in January, between Dubai and Abu Dhabi.</div>
+        <div class="coming-soon-sub">The machines open {{ ouv_ae }}, between Dubai and Abu Dhabi.</div>
         <a href="/expansion.html#uae" class="map-stock-link">🌍 Dubai, Abu Dhabi, Sharjah… see the plan</a>
       </div>
     </div>
@@ -320,7 +320,7 @@ page: index
     </details>
     <details class="faq-item">
       <summary>Where are the next BoosterStop machines opening?</summary>
-      <div class="faq-a">{% include reseau-phrase.html p="annonce" %}{% if rs_prochaines.size > 0 %}{{ " " }}{% endif %}Five more machines are arriving very soon in Carrefour stores in Belgium, and three in Lille, also in Carrefour stores. Île-de-France, Auvergne-Rhône-Alpes and Occitanie follow shortly. In the United Arab Emirates, 25 machines are opening between Dubai and Abu Dhabi: 5 in early December and 20 more in January. Portugal is also among the next openings. Every planned city is on the <a href="{% include lien.html f="expansion.html" %}">expansion page</a>.</div>
+      <div class="faq-a">{% include reseau-phrase.html p="annonce" %}{% if rs_prochaines.size > 0 %}{{ " " }}{% endif %}In Belgium, five more machines are arriving {{ ouv_be }} in Carrefour stores. In Lille, three more open {{ ouv_fr }}, also in Carrefour stores; Île-de-France, Auvergne-Rhône-Alpes and Occitanie follow shortly. In the United Arab Emirates, 25 machines are opening between Dubai and Abu Dhabi {{ ouv_ae }}. Portugal is also among the next openings. Every planned city is on the <a href="{% include lien.html f="expansion.html" %}">expansion page</a>.</div>
     </details>
     <details class="faq-item">
       <summary>Which games can I find in the machines?</summary>
@@ -668,7 +668,7 @@ window.initMap = function() {
       zoom: 5, center: { lat: 46.6, lng: 2.4 },
       disableDefaultUI: true, gestureHandling: 'none', styles: darkStyles
     });
-    // Lille : 3 machines Carrefour très bientôt (point à l'échelle de la ville, pas d'adresse)
+    // Lille : 3 machines Carrefour annoncées, mois dans _data/ouvertures.yml (point à l'échelle de la ville, pas d'adresse)
     new google.maps.Marker({
       position: { lat: 50.6292, lng: 3.0573 }, map: frMap, title: "Lille · Coming soon: 3 machines",
       icon: { path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: '#120F2A', fillOpacity: 1, strokeColor: '#FFD000', strokeWeight: 2.5 }
@@ -703,7 +703,7 @@ window.initMap = function() {
       zoom: 7, center: { lat: 24.5, lng: 54.5 },
       disableDefaultUI: true, gestureHandling: 'none', styles: darkStyles
     });
-    // Dubaï et Abu Dhabi : 25 machines (5 début décembre, 20 en janvier), points à l'échelle de la ville
+    // Dubaï et Abu Dhabi : 25 machines annoncées, mois dans _data/ouvertures.yml ; points à l'échelle de la ville
     [{ lat: 25.2048, lng: 55.2708, n: 'Dubai' }, { lat: 24.4539, lng: 54.3773, n: 'Abu Dhabi' }].forEach(function(c) {
       new google.maps.Marker({
         position: { lat: c.lat, lng: c.lng }, map: aeMap, title: c.n + ' · Coming soon',
@@ -776,7 +776,7 @@ document.addEventListener('DOMContentLoaded', function() {
           "name": "Where are the next BoosterStop machines opening?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "{% include reseau-phrase.html p="annonce" %}{% if rs_prochaines.size > 0 %}{{ " " }}{% endif %}Five more machines are arriving very soon in Carrefour stores in Belgium, and three in Lille, also in Carrefour stores. Île-de-France, Auvergne-Rhône-Alpes and Occitanie follow shortly. In the United Arab Emirates, 25 machines are opening between Dubai and Abu Dhabi: 5 in early December and 20 more in January. Portugal is also among the next openings. Every planned city is on the expansion page."
+            "text": "{% include reseau-phrase.html p="annonce" %}{% if rs_prochaines.size > 0 %}{{ " " }}{% endif %}In Belgium, five more machines are arriving {{ ouv_be }} in Carrefour stores. In Lille, three more open {{ ouv_fr }}, also in Carrefour stores; Île-de-France, Auvergne-Rhône-Alpes and Occitanie follow shortly. In the United Arab Emirates, 25 machines are opening between Dubai and Abu Dhabi {{ ouv_ae }}. Portugal is also among the next openings. Every planned city is on the expansion page."
           }
         },
         {

@@ -198,7 +198,7 @@ page: index
         <div class="map-location-item incoming">
           <div class="map-location-dot incoming-dot"></div>
           <div>
-            <div class="map-location-name">{{ hb_t.accueil_plus }}</div>
+            <div class="map-location-name">{{ hb_t.accueil_plus | replace: "%quand%", ouv_be }}</div>
             <a href="{% include lien.html f="distributeurs-belgique.html" %}" class="map-stock-link">🇧🇪 {{ hb_t.fil_liste }}</a>
           </div>
         </div>
@@ -211,7 +211,7 @@ page: index
       <div class="map-coming-soon-msg">
         <div class="coming-soon-icon">🇫🇷</div>
         <div class="coming-soon-title">فرنسا: ليل أولاً</div>
-        <div class="coming-soon-sub">3 أجهزة تصل قريباً جداً إلى ليل داخل متاجر كارفور. ثم إيل دو فرانس وأوفيرن رون ألب وأوكسيتانيا.</div>
+        <div class="coming-soon-sub">3 أجهزة تصل {{ ouv_fr }} إلى ليل داخل متاجر كارفور. ثم إيل دو فرانس وأوفيرن رون ألب وأوكسيتانيا.</div>
         <a href="/ar/expansion.html#france" class="map-stock-link">🌍 ليل، باريس، ليون، تولوز… اطلع على الخطة</a>
       </div>
     </div>
@@ -222,7 +222,7 @@ page: index
       <div class="map-coming-soon-msg">
         <div class="coming-soon-icon">🇦🇪</div>
         <div class="coming-soon-title">الإمارات: 25 جهازاً</div>
-        <div class="coming-soon-sub">5 أجهزة في بداية ديسمبر، ثم 20 جهازاً إضافياً في يناير، بين دبي وأبوظبي.</div>
+        <div class="coming-soon-sub">تُفتتح الأجهزة {{ ouv_ae }}، بين دبي وأبوظبي.</div>
         <a href="/ar/expansion.html#uae" class="map-stock-link">🌍 دبي، أبوظبي، الشارقة… اطلع على الخطة</a>
       </div>
     </div>
@@ -321,7 +321,7 @@ page: index
     </details>
     <details class="faq-item">
       <summary>أين تُفتتح أجهزة BoosterStop القادمة؟</summary>
-      <div class="faq-a">{% include reseau-phrase.html p="annonce" %}{% if rs_prochaines.size > 0 %}{{ " " }}{% endif %}خمسة أجهزة جديدة تصل قريباً جداً إلى متاجر كارفور في بلجيكا، وثلاثة في ليل داخل متاجر كارفور أيضاً. وتليها قريباً إيل دو فرانس وأوفيرن رون ألب وأوكسيتانيا. وفي الإمارات العربية المتحدة، تُفتتح 25 جهازاً بين دبي وأبوظبي: 5 في بداية ديسمبر و20 أخرى في يناير. والبرتغال أيضاً ضمن الافتتاحات القادمة. كل المدن المخطط لها في <a href="{% include lien.html f="expansion.html" %}">صفحة التوسع</a>.</div>
+      <div class="faq-a">{% include reseau-phrase.html p="annonce" %}{% if rs_prochaines.size > 0 %}{{ " " }}{% endif %}في بلجيكا، تصل خمسة أجهزة جديدة {{ ouv_be }} إلى متاجر كارفور. وفي ليل، تُفتتح ثلاثة أجهزة {{ ouv_fr }} داخل متاجر كارفور أيضاً، وتليها قريباً إيل دو فرانس وأوفيرن رون ألب وأوكسيتانيا. وفي الإمارات العربية المتحدة، تُفتتح 25 جهازاً بين دبي وأبوظبي {{ ouv_ae }}. والبرتغال أيضاً ضمن الافتتاحات القادمة. كل المدن المخطط لها في <a href="{% include lien.html f="expansion.html" %}">صفحة التوسع</a>.</div>
     </details>
     <details class="faq-item">
       <summary>ما الألعاب التي أجدها في الأجهزة؟</summary>
@@ -382,7 +382,7 @@ page: index
       "name": "أين تُفتتح أجهزة BoosterStop القادمة؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "{% include reseau-phrase.html p="annonce" %}{% if rs_prochaines.size > 0 %}{{ " " }}{% endif %}خمسة أجهزة جديدة تصل قريباً جداً إلى متاجر كارفور في بلجيكا، وثلاثة في ليل داخل متاجر كارفور أيضاً. وتليها قريباً إيل دو فرانس وأوفيرن رون ألب وأوكسيتانيا. وفي الإمارات العربية المتحدة، تُفتتح 25 جهازاً بين دبي وأبوظبي: 5 في بداية ديسمبر و20 أخرى في يناير. والبرتغال أيضاً ضمن الافتتاحات القادمة. كل المدن المخطط لها في صفحة التوسع."
+        "text": "{% include reseau-phrase.html p="annonce" %}{% if rs_prochaines.size > 0 %}{{ " " }}{% endif %}في بلجيكا، تصل خمسة أجهزة جديدة {{ ouv_be }} إلى متاجر كارفور. وفي ليل، تُفتتح ثلاثة أجهزة {{ ouv_fr }} داخل متاجر كارفور أيضاً، وتليها قريباً إيل دو فرانس وأوفيرن رون ألب وأوكسيتانيا. وفي الإمارات العربية المتحدة، تُفتتح 25 جهازاً بين دبي وأبوظبي {{ ouv_ae }}. والبرتغال أيضاً ضمن الافتتاحات القادمة. كل المدن المخطط لها في صفحة التوسع."
       }
     },
     {
@@ -752,7 +752,7 @@ window.initMap = function() {
       zoom: 5, center: { lat: 46.6, lng: 2.4 },
       disableDefaultUI: true, gestureHandling: 'none', styles: darkStyles
     });
-    // Lille : 3 machines Carrefour très bientôt (point à l'échelle de la ville, pas d'adresse)
+    // Lille : 3 machines Carrefour annoncées, mois dans _data/ouvertures.yml (point à l'échelle de la ville, pas d'adresse)
     new google.maps.Marker({
       position: { lat: 50.6292, lng: 3.0573 }, map: frMap, title: "Lille · قريباً: 3 أجهزة",
       icon: { path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: '#120F2A', fillOpacity: 1, strokeColor: '#FFD000', strokeWeight: 2.5 }
@@ -787,7 +787,7 @@ window.initMap = function() {
       zoom: 7, center: { lat: 24.5, lng: 54.5 },
       disableDefaultUI: true, gestureHandling: 'none', styles: darkStyles
     });
-    // Dubaï et Abu Dhabi : 25 machines (5 début décembre, 20 en janvier), points à l'échelle de la ville
+    // Dubaï et Abu Dhabi : 25 machines annoncées, mois dans _data/ouvertures.yml ; points à l'échelle de la ville
     [{ lat: 25.2048, lng: 55.2708, n: 'Dubai' }, { lat: 24.4539, lng: 54.3773, n: 'Abu Dhabi' }].forEach(function(c) {
       new google.maps.Marker({
         position: { lat: c.lat, lng: c.lng }, map: aeMap, title: c.n + ' · قريباً',

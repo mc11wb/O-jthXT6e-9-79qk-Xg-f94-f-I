@@ -121,6 +121,13 @@ Exemple en cours : en novembre 2026, la machine de La Poste de Thônex est insta
 - Ajouter une sortie = une entrée dans `liste`. Après une vérification des dates, mettre à jour `verifie` en haut du fichier : c'est la date affichée sous « Dates vérifiées le ».
 - `_includes/sorties.html` (les deux listes du calendrier), `licence-sorties.html` (le bloc « Sorties récentes et à venir » d'une page licence, appelé avec `lic="pokemon"`), `prochaine-sortie.html` (la réponse « quand sort le prochain set »), `ld-sorties.html` (données structurées).
 
+## Ouvertures annoncées (Belgique, Lille, Émirats)
+
+- Le mois des trois annonces est dans `_data/ouvertures.yml` : `be` (5 nouvelles machines Carrefour en Belgique), `fr` (3 machines à Lille), `ae` (25 machines entre Dubaï et Abu Dhabi), au format `"AAAA-MM"`. **Une ouverture qui glisse = une ligne à changer** : l'accueil, la page Expansion, la page Belgique et `llms.txt` suivent dans les quatre langues.
+- `_includes/ouvertures.html`, appelé par `reseau.html`, fournit à toutes les pages `ouv_be` et `ouv_fr` (« en février 2027 »), `ouv_ae` (« dès février 2027 ») et `ouv_debut` (le premier de ces mois encore à venir, pour une phrase qui cite les trois pays). Dans un texte de `_data/belgique.yml`, l'emplacement s'écrit `%quand%`.
+- **Un mois passé n'est plus affiché** : le 1er du mois suivant, le site écrit « prochainement » (« soon », « binnenkort », « قريباً ») à la place, tout seul. Il reste alors à mettre le nouveau mois, ou à ajouter les machines ouvertes dans `_data/machines.yml` et à retirer l'annonce. Écrire toute nouvelle phrase pour qu'elle reste correcte dans les deux cas (« arrivent en février 2027 » / « arrivent prochainement »).
+- Les libellés « Bientôt » des onglets et des bandeaux ne portent pas de date : ils ne changent pas.
+
 ## Feuilles de style
 
 - Le CSS de chaque famille de pages est dans `assets/` et non plus recopié dans les pages : `accueil.css`, `stock.css`, `licence.css` (les pages `cartes-…`), `machine.css` (pages machines suisses et belges, page Distributeurs), `catalogue.css` (`licences-geneve`), `expansion.css`, `installer.css`, `rachat.css`, `presse.css`, `privacy.css`, `sorties.css`, `lieu.css`, `partenaire.css`, `newsletter.css`. Le navigateur les garde en cache d'une page à l'autre.

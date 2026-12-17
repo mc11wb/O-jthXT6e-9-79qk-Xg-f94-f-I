@@ -1,0 +1,23 @@
+# ============================================================
+# OUVERTURES ANNONCÉES : le mois affiché sur tout le site.
+#
+# Une ouverture qui glisse = une ligne à changer ici, au format
+# "AAAA-MM". Les quatre langues suivent : accueil, page Expansion,
+# page Belgique, llms.txt.
+#
+#   be : Belgique, 5 nouvelles machines dans des magasins Carrefour
+#   fr : France, 3 machines à Lille dans des magasins Carrefour
+#   ae : Émirats, 25 machines entre Dubaï et Abu Dhabi
+#
+# Ce que le site écrit (_includes/ouvertures.html) :
+#   be, fr : « en février 2027 »
+#   ae     : « dès février 2027 » (les 25 machines n'ouvrent pas forcément le même mois)
+#
+# Une fois le mois passé, le site n'affiche plus de date : il écrit
+# « prochainement » à la place, tout seul, le 1er du mois suivant.
+# Il reste alors à mettre ici le nouveau mois, ou à ajouter les
+# machines ouvertes dans _data/machines.yml.
+# ============================================================
+be: "2027-02"
+fr: "2027-02"
+ae: "2027-02"

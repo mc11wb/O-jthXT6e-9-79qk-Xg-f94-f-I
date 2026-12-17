@@ -69,9 +69,9 @@ Overview: [all machines in Belgium](https://boosterstop.com/distributeurs-belgiq
 {% if rs_ch_avenir.size > 0 -%}
 - **Suisse romande**: {% include reseau-phrase.html p="annonce" %} Addresses and hours are listed above.
 {% endif -%}
-- **Belgium**: 5 more machines very soon, in Carrefour stores.
-- **France**: 3 machines very soon in Lille, in Carrefour stores, then Île-de-France, Auvergne-Rhône-Alpes and Occitanie.
-- **United Arab Emirates**: 25 machines between Dubai and Abu Dhabi, 5 in early December 2026 and 20 in January 2027.
+- **Belgium**: 5 more machines {{ ouv_be }}, in Carrefour stores.
+- **France**: 3 machines in Lille {{ ouv_fr }}, in Carrefour stores, then Île-de-France, Auvergne-Rhône-Alpes and Occitanie.
+- **United Arab Emirates**: 25 machines between Dubai and Abu Dhabi, {{ ouv_ae }}.
 - **Portugal**: announced as a next country. No address or date has been published yet.
 
 Exact addresses are published when each machine opens. Full plan: [expansion page](https://boosterstop.com/expansion.html).

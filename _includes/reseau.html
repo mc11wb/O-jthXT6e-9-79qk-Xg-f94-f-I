@@ -22,6 +22,8 @@
     rs_avenir_jour   « 1er janvier »
     rs_avenir_iso    « 2027-01-01 »
     rs_prochaines    les machines suisses qui ouvrent ce jour-là
+  Ouvertures annoncées en Belgique, en France et aux Émirats (voir ouvertures.html)
+    ouv_be, ouv_fr   « en février 2027 »      ouv_ae, ouv_debut   « dès février 2027 »
 {%- endcomment -%}
 {%- assign rs_lang = page.lang | default: "en" -%}
 {%- assign rs_nb = site.data.nombres[rs_lang] | default: site.data.nombres.en -%}
@@ -79,3 +81,5 @@
   {%- capture rs_avenir_date -%}{%- include date.html d=rs_avenir_iso -%}{%- endcapture -%}
   {%- capture rs_avenir_jour -%}{%- include date.html d=rs_avenir_iso sans_annee=true -%}{%- endcapture -%}
 {%- endif -%}
+{%- comment -%} Ouvertures annoncées hors de Suisse : ouv_be, ouv_fr, ouv_ae, ouv_debut (_data/ouvertures.yml) {%- endcomment -%}
+{%- include ouvertures.html -%}
