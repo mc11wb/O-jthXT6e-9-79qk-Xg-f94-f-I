@@ -100,7 +100,6 @@ suisse:
     stock_cta: Voir tout le stock en direct
     # --- newsletter ---
     nl_titre: "Votre code de bienvenue, par email"
-    nl_bouton: "Recevoir mon code de %remise%"
     nl_confid: Politique de confidentialité
     # --- comment ça marche ---
     etapes_titre: Comment ça marche
@@ -185,7 +184,6 @@ suisse:
     stock_dans_n: "in %n% machines"
     stock_cta: See all live stock
     nl_titre: "Your welcome code, by email"
-    nl_bouton: "Get my %remise% code"
     nl_confid: Privacy policy
     etapes_titre: How it works
     etapes:

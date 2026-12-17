@@ -180,19 +180,52 @@ button { font: inherit; color: inherit; }
 /* ---------- newsletter ---------- */
 .lp-nl { background: var(--lp-panel); border-top: 1px solid var(--lp-line); border-bottom: 1px solid var(--lp-line); }
 .lp-nl-num { display: inline-block; margin: 4px 0 16px 2px; padding: 8px 14px 2px; border-radius: 4px; background: var(--yellow); color: #120F2A; font-family: 'Bebas Neue', 'Arial Narrow', sans-serif; font-size: 62px; line-height: 1; letter-spacing: 1px; transform: rotate(-3deg); transform-origin: left bottom; }
-.lp-form { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
-.lp-label { font-size: 14px; font-weight: 700; }
-.lp-input { width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--lp-line-2); border-radius: 4px; background: var(--lp-bg); color: var(--lp-text); font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
-.lp-input::placeholder { color: #8380a0; }
-.lp-input:focus { outline: 2px solid var(--yellow); outline-offset: 1px; border-color: transparent; }
-.lp-input.err { border-color: #ff7b8f; }
-.lp-consent { display: flex; align-items: flex-start; gap: 11px; padding: 4px 0; font-size: 13.5px; line-height: 1.45; color: var(--lp-muted); cursor: pointer; }
-.lp-consent input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--yellow); }
-.lp-form-conf { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; color: var(--lp-muted); text-decoration: underline; text-underline-offset: 3px; }
-.lp-consent.err span { color: #ffb3bf; }
-.lp-form-err { font-size: 14px; font-weight: 500; color: #ffb3bf; }
-.lp-form .lp-btn { width: 100%; min-height: 54px; font-size: 16px; }
-.lp-form-ok { margin-top: 18px; padding: 16px; border: 1px solid var(--lp-green); border-radius: 4px; background: rgba(34,197,94,.08); font-size: 15px; line-height: 1.5; }
+/* Le formulaire est celui de la page Newsletter (_includes/newsletter-form.html), habillé ici aux
+   couleurs de la landing : le jaune de la remise pour les jeux cochés et le bouton. */
+.lp-nl .nl-form { margin-top: 22px; }
+.lp-nl .nl-section { margin-bottom: 22px; }
+.lp-nl .nl-label { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.lp-nl .nl-hint { margin: 4px 0 12px; font-size: 13.5px; line-height: 1.45; color: var(--lp-muted); }
+.lp-nl .tcg-all { margin-bottom: 8px; }
+.lp-nl .tcg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lp-nl .tcg-chip { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 12px; text-align: start; border: 1px solid var(--lp-line-2); border-radius: 4px; background: var(--lp-bg); color: var(--lp-text); font-size: 14.5px; font-weight: 500; line-height: 1.2; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lp-nl .tcg-chip .chk { flex: none; display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: 1px solid var(--lp-line-2); border-radius: 3px; font-size: 12px; line-height: 1; color: transparent; }
+.lp-nl .tcg-chip[aria-pressed="true"] { border-color: var(--yellow); background: rgba(255,208,0,.09); }
+.lp-nl .tcg-chip[aria-pressed="true"] .chk { background: var(--yellow); border-color: var(--yellow); color: #120F2A; }
+.lp-nl .nl-section > .nl-label[for] { margin-bottom: 8px; }
+.lp-nl .nl-input, .lp-nl .nl-select { width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--lp-line-2); border-radius: 4px; background: var(--lp-bg); color: var(--lp-text); font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+.lp-nl .nl-select { padding-inline-end: 38px; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--lp-muted) 50%), linear-gradient(135deg, var(--lp-muted) 50%, transparent 50%); background-position: calc(100% - 19px) 52%, calc(100% - 14px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+.lp-nl .nl-select option { background: var(--lp-bg); color: var(--lp-text); }
+.lp-nl .nl-input::placeholder { color: #8380a0; }
+.lp-nl .nl-input:focus, .lp-nl .nl-select:focus { outline: 2px solid var(--yellow); outline-offset: 1px; border-color: transparent; }
+.lp-nl .nl-input.error { border-color: #ff7b8f; }
+.lp-nl .nl-consent { position: relative; display: flex; align-items: flex-start; gap: 11px; padding: 4px 0; cursor: pointer; }
+.lp-nl .nl-consent input { position: absolute; left: 0; top: 4px; width: 22px; height: 22px; margin: 0; opacity: 0; }
+.lp-nl .nl-consent-box { flex: none; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 1px solid var(--lp-line-2); border-radius: 3px; background: var(--lp-bg); font-size: 14px; line-height: 1; color: transparent; }
+.lp-nl .nl-consent input:checked + .nl-consent-box { background: var(--yellow); border-color: var(--yellow); color: #120F2A; }
+.lp-nl .nl-consent input:focus-visible + .nl-consent-box { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.lp-nl .nl-consent.error .nl-consent-box { border-color: #ff7b8f; }
+.lp-nl .nl-consent-text { font-size: 13.5px; line-height: 1.45; color: var(--lp-muted); }
+.lp-nl .nl-consent.error .nl-consent-text { color: #ffb3bf; }
+.lp-nl .nl-err { margin-top: 12px; font-size: 14px; font-weight: 500; color: #ffb3bf; }
+.lp-nl .nl-submit, .lp-nl .pr-save { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 4px; background: var(--yellow); color: #120F2A; font-size: 16px; font-weight: 700; line-height: 1.2; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lp-nl .nl-submit:disabled, .lp-nl .pr-save:disabled { opacity: .65; cursor: default; }
+.lp-nl .nl-success { margin-top: 16px; padding: 16px; border: 1px solid var(--lp-green); border-radius: 4px; background: rgba(34,197,94,.08); font-size: 15px; line-height: 1.5; }
+/* après l'inscription : le formulaire se replie, le profil facultatif s'ouvre */
+.lp-nl .nl-form.done .nl-section, .lp-nl .nl-form.done .nl-consent, .lp-nl .nl-form.done .nl-err { display: none !important; }
+.lp-nl .nl-form.done .nl-success { margin-top: 0; }
+.lp-nl .nl-profil { margin-top: 14px; padding: 18px 16px 16px; border: 1px solid var(--lp-line-2); border-radius: 4px; background: var(--lp-bg); }
+.lp-nl .nl-profil-titre { font-family: 'Bebas Neue', 'Arial Narrow', sans-serif; font-weight: 400; font-size: 26px; line-height: 1; letter-spacing: .3px; }
+.lp-nl .nl-profil .nl-hint { margin: 8px 0 16px; }
+.lp-nl .nl-profil .nl-input, .lp-nl .nl-profil .nl-select { background: var(--lp-panel); }
+.lp-nl .pr-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.lp-nl .pr-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.lp-nl .pr-lab { font-size: 14px; font-weight: 700; }
+.lp-nl .pr-lab small { margin-inline-start: 6px; font-size: 13px; font-weight: 400; color: var(--lp-muted); }
+.lp-nl .pr-date { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+.lp-nl .pr-actions { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.lp-nl .pr-skip { min-height: 44px; border: 0; background: none; font-size: 14px; color: var(--lp-muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.lp-form-conf { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-size: 13.5px; color: var(--lp-muted); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- comment ça marche : trois étapes, dans l'ordre ---------- */
 .lp-pas { margin-top: 18px; counter-reset: pas; }

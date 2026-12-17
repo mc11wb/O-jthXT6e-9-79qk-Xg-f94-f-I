@@ -212,16 +212,9 @@
   <p class="lp-nl-num" aria-hidden="true">-{{ lp_rem }}</p>
   <h2 class="lp-h2">{{ t.nl_titre | replace: "%remise%", lp_rem }}</h2>
   <p class="lp-sub">{{ lp_nl.offre[lg] | default: lp_nl.offre.en | replace: "%remise%", lp_rem }}</p>
-  <form class="lp-form" id="lpForm" novalidate>
-    <label class="lp-label" for="lpEmail">{{ lp_nt.email_label }}</label>
-    <input class="lp-input" id="lpEmail" name="email" type="email" autocomplete="email" inputmode="email" enterkeyhint="send" placeholder="{{ lp_nt.email_ph }}" required>
-    {%- comment %} Le texte affiché ici est celui qui est enregistré avec l'inscription (consent_texte) : ne rien y ajouter. {% endcomment %}
-    <label class="lp-consent" id="lpConsentRow"><input type="checkbox" id="lpConsent"><span>{{ lp_nt.consent | replace: "%dans%", lp_nl.dans[lg] }}</span></label>
-    <p class="lp-form-err" id="lpErr" role="alert" hidden></p>
-    <button type="submit" class="lp-btn lp-btn-y" id="lpEnvoi">{{ t.nl_bouton | replace: "%remise%", lp_rem }}</button>
-    <a class="lp-form-conf" href="{{ lp_base }}privacy.html">{{ t.nl_confid }}</a>
-  </form>
-  <p class="lp-form-ok" id="lpOk" role="status" hidden></p>
+  {%- comment %} Le formulaire de la page Newsletter, tel quel : choix des jeux, email, consentement, puis profil facultatif {% endcomment %}
+  {% include newsletter-form.html fixe="ch" %}
+  <a class="lp-form-conf" href="{{ lp_base }}privacy.html">{{ t.nl_confid }}</a>
 </section>
 </div>
 
@@ -340,14 +333,9 @@
     autourCours: {{ t.autour_cours | jsonify }}, autourOk: {{ t.autour_ok | jsonify }}, autourKo: {{ t.autour_ko | jsonify }}, prive: {{ t.autour_prive | jsonify }},
     carteKo: {{ t.carte_ko | jsonify }},
     groupe: {{ tc.carte_groupe | jsonify }}, groupeN: {{ tc.carte_groupe_n | jsonify }},
-    dec: {% if lg == "en" %}"."{% else %}","{% endif %},
-    errEmail: {{ lp_nt.err_email | jsonify }}, errConsent: {{ lp_nt.err_consent | jsonify }}, errEnvoi: {{ lp_nt.err_envoi | jsonify }},
-    envoi: {{ lp_nt.envoi | jsonify }}, retry: {{ lp_nt.retry | jsonify }},
-    succes: {{ lp_nl.succes[lg] | default: lp_nl.succes.en | replace: "%remise%", lp_rem | jsonify }},
-    consent: {{ lp_nt.consent | replace: "%dans%", lp_nl.dans[lg] | jsonify }}
+    dec: {% if lg == "en" %}"."{% else %}","{% endif %}
   };
   var CANTONS = { {%- for c in site.data.cantons -%}{{ c.id | jsonify }}: {{ c.nom[lg] | default: c.nom.en | jsonify }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} };
-  var NL = { endpoint: {{ lp_nl.endpoint | jsonify }}, liste: {{ lp_nl.liste | jsonify }}, statut: {{ lp_nl.statut | jsonify }}, langue: {{ lg | jsonify }} };
   /* c canton, n nom, l lieu, a adresse, t mention « provisoire », ho horaires, u page de la machine,
      s stock en direct connecté, g fiche Google de la machine */
   {%- assign lp_garde = mx.id %}
@@ -628,35 +616,14 @@
     ev('lp_' + a.getAttribute('data-ev'), p);
   });
 
-  /* ---------- newsletter : même envoi que la page Newsletter, pays Suisse ---------- */
-  var form = $('lpForm'), email = $('lpEmail'), consent = $('lpConsent'), err = $('lpErr'), btn = $('lpEnvoi'), ok = $('lpOk');
-  function echec(msg, el) { err.textContent = msg; err.hidden = false; if (el) el.focus(); }
-  email.addEventListener('input', function () { email.classList.remove('err'); err.hidden = true; });
-  consent.addEventListener('change', function () { $('lpConsentRow').classList.remove('err'); err.hidden = true; });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var mail = email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { email.classList.add('err'); return echec(T.errEmail, email); }
-    if (!consent.checked) { $('lpConsentRow').classList.add('err'); return echec(T.errConsent, consent); }
-    err.hidden = true;
-    btn.disabled = true; btn.textContent = T.envoi;
-    var corps = {
-      email: mail, pays: 'CH', liste: NL.liste, statut_pays: NL.statut, langue: NL.langue, tcgs: 'All TCGs',
-      consent: 'Yes, opted in to marketing emails (CH)', consent_texte: T.consent, consent_timestamp: new Date().toISOString(),
-      source: 'landing-suisse', _subject: '[BoosterStop CH] Newsletter CH - All TCGs'
-    };
-    Object.keys(utm).forEach(function (k) { corps[k] = utm[k]; });
-    function rate() { btn.disabled = false; btn.textContent = T.retry; echec(T.errEnvoi); }
-    fetch(NL.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(corps) })
-      .then(function (res) {
-        if (!res.ok) { rate(); return; }
-        form.hidden = true;
-        document.body.classList.remove('lp-saisie');     /* le formulaire disparaît : la barre d'actions revient */
-        ok.textContent = T.succes; ok.hidden = false;
-        if (typeof gtag === 'function') gtag('event', 'sign_up', { method: 'newsletter', pays: 'CH', source: 'landing-suisse' });
-      })
-      .catch(rate);
-  });
+  /* ---------- newsletter : le formulaire et le script sont ceux de la page Newsletter
+     (_includes/newsletter-form.html, newsletter-script.html). La landing y joint sa source
+     et les paramètres de campagne du lien. ---------- */
+  window.bsNlExtra = function () {
+    var o = { source: 'landing-suisse' };
+    Object.keys(utm).forEach(function (k) { o[k] = utm[k]; });
+    return o;
+  };
   /* ---------- barre d'actions du téléphone ----------
      Elle apparaît quand le bouton principal du haut a quitté l'écran (inutile de le doubler
      tant qu'il est visible) et s'efface pendant la saisie de l'email : le clavier ouvert,
@@ -670,11 +637,15 @@
   } else {
     document.body.classList.add('lp-barre-on');
   }
-  form.addEventListener('focusin', function () { document.body.classList.add('lp-saisie'); });
-  form.addEventListener('focusout', function () { document.body.classList.remove('lp-saisie'); });
+  /* un champ de la newsletter a le focus : le clavier est ouvert */
+  var zoneNl = $('newsletter');
+  function saisie(e) { return e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'checkbox'; }
+  zoneNl.addEventListener('focusin', function (e) { if (saisie(e)) document.body.classList.add('lp-saisie'); });
+  zoneNl.addEventListener('focusout', function (e) { if (saisie(e)) document.body.classList.remove('lp-saisie'); });
 
   majEtats();
 })();
 </script>
+{% include newsletter-script.html fixe="ch" %}
 </body>
 </html>

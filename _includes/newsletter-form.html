@@ -1,0 +1,95 @@
+{%- comment -%}
+  FORMULAIRE DE LA NEWSLETTER : choix des jeux, email, consentement, puis le
+  profil facultatif (prénom, distributeur habituel, anniversaire) après
+  l'inscription. Le même sur la page Newsletter (_layouts/newsletter.html) et
+  sur la landing Suisse (_layouts/landing-suisse.html) : toute modification
+  vaut pour les deux. Textes et jeux : _data/newsletter.yml. Le script est
+  dans _includes/newsletter-script.html.
+  Paramètre fixe = id d'un pays (« ch ») quand la page ne propose pas le choix
+  du pays : l'en-tête du pays, le rappel de l'offre et la phrase « plusieurs
+  pays » sont alors masqués, la page qui l'appelle écrit sa propre présentation.
+{%- endcomment -%}
+{%- assign nd = site.data.newsletter -%}
+{%- assign tx = nd.textes[page.lang] | default: nd.textes.en -%}
+  <!-- ÉTAPE 2 : LA NEWSLETTER DU PAYS CHOISI -->
+  <form class="nl-form" id="nlForm" novalidate hidden>
+    <div class="nl-form-head"{% if include.fixe %} hidden{% endif %}>
+      <span class="nl-form-flag" id="nlFlag" aria-hidden="true"></span>
+      <div>
+        <h2 class="nl-form-titre" id="nlTitre"></h2>
+        <div class="nl-form-net" id="nlNet"></div>
+      </div>
+    </div>
+
+    <div class="nl-offer"{% if include.fixe %} hidden{% endif %}>
+      <span class="nl-offer-badge" id="nlBadge"></span>
+      <span class="nl-offer-text" id="nlOffre"></span>
+    </div>
+
+    <div class="nl-section">
+      <div class="nl-label" id="nlTcgLabel">{{ tx.tcg_label }}</div>
+      <p class="nl-hint">{{ tx.tcg_hint }}</p>
+      <div class="tcg-all">
+        <button type="button" class="tcg-chip all-chip" id="tcgAll" aria-pressed="false" data-value="All TCGs"><span class="chk" aria-hidden="true">✓</span><span>{{ tx.tcg_tous }}</span></button>
+      </div>
+      <div class="tcg-grid" id="tcgGrid" role="group" aria-labelledby="nlTcgLabel">
+        {%- for g in nd.tcgs %}
+        <button type="button" class="tcg-chip" aria-pressed="false" data-value="{{ g.v }}"><span class="chk" aria-hidden="true">✓</span><bdi>{{ g.t | default: g.v }}</bdi></button>
+        {%- endfor %}
+        <button type="button" class="tcg-chip" aria-pressed="false" data-value="Other"><span class="chk" aria-hidden="true">✓</span><span>{{ tx.tcg_autre }}</span></button>
+      </div>
+    </div>
+
+    <div class="nl-section">
+      <label class="nl-label" for="nlEmail">{{ tx.email_label }}</label>
+      <input class="nl-input" id="nlEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="{{ tx.email_ph }}">
+    </div>
+
+    <label class="nl-consent" id="nlConsentRow">
+      <input type="checkbox" id="nlConsent">
+      <span class="nl-consent-box" aria-hidden="true">✓</span>
+      <span class="nl-consent-text" id="nlConsentText"></span>
+    </label>
+
+    <p class="nl-err" id="nlErr" role="alert" hidden></p>
+    <button type="submit" class="nl-submit" id="nlSubmit"></button>
+    <div class="nl-success" id="nlSuccess" role="status" hidden></div>
+    {%- unless include.fixe %}
+    <p class="nl-multi">{{ tx.pays_plusieurs }}</p>
+    {%- endunless %}
+  </form>
+
+  <!-- APRÈS L'INSCRIPTION : PROFIL FACULTATIF (2e envoi, même email) -->
+  <form class="nl-profil" id="nlProfil" novalidate hidden>
+    <h2 class="nl-profil-titre">{{ tx.pr_titre }}</h2>
+    <p class="nl-hint">{{ tx.pr_hint }}</p>
+    <div class="pr-grid" id="prFields">
+      <div class="pr-field">
+        <label class="pr-lab" for="prPrenom">{{ tx.pr_prenom }}</label>
+        <input class="nl-input" id="prPrenom" type="text" autocomplete="given-name" maxlength="40" placeholder="{{ tx.pr_prenom_ph }}">
+      </div>
+      <div class="pr-field" id="prMachineField">
+        <label class="pr-lab" for="prMachine">{{ tx.pr_machine }}</label>
+        <select class="nl-select" id="prMachine"></select>
+      </div>
+      <div class="pr-field full" role="group" aria-labelledby="prAnnivLab">
+        <span class="pr-lab" id="prAnnivLab">{{ tx.pr_anniv }}<small>{{ tx.pr_anniv_hint }}</small></span>
+        <div class="pr-date">
+          <select class="nl-select" id="prJour" aria-label="{{ tx.pr_jour }}">
+            <option value="">{{ tx.pr_jour }}</option>
+            {%- for j in (1..31) %}<option value="{{ j }}">{{ j }}</option>{% endfor %}
+          </select>
+          <select class="nl-select" id="prMois" aria-label="{{ tx.pr_mois }}">
+            <option value="">{{ tx.pr_mois }}</option>
+            {%- for m in tx.mois %}<option value="{{ forloop.index }}">{{ m }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+    <p class="nl-err" id="prErr" role="alert" hidden></p>
+    <div class="pr-actions" id="prActions">
+      <button type="submit" class="pr-save" id="prSave">{{ tx.pr_save }}</button>
+      <button type="button" class="pr-skip" id="prSkip">{{ tx.pr_skip }}</button>
+    </div>
+    <div class="nl-success" id="prOk" role="status" hidden>{{ tx.pr_ok }}</div>
+  </form>
