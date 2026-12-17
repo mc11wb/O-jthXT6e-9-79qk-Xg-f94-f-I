@@ -6,24 +6,25 @@ page: expansion
 <html lang="nl">
 <head>
 {% include head.html %}
-<title>Uitbreiding: Zwitserland, Lille, België, VAE | BoosterStop</title>
-<meta name="description" content="TCG-automaten van BoosterStop in Zwitserland en België. Binnenkort: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} extra in Franstalig Zwitserland op {{ rs_avenir_jour }}, {% endif %}5 in België, 3 in Lille en 25 in de VAE.">
+{%- capture pg_titre -%}Uitbreiding: Zwitserland, Lille, België, VAE, Portugal{%- endcapture -%}
+{%- capture pg_desc -%}BoosterStop-automaten in Zwitserland en België. Binnenkort: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} extra in Franstalig Zwitserland op {{ rs_avenir_jour }}, {% endif %}5 in België, 3 in Lille, 25 in de VAE en Portugal.{%- endcapture %}
+<title>{{ pg_titre }}</title>
+<meta name="description" content="{{ pg_desc }}">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BoosterStop">
-<meta property="og:title" content="BoosterStop-uitbreiding: Zwitserland, Lille, België, VAE">
+<meta property="og:title" content="BoosterStop-uitbreiding: Zwitserland, Lille, België, VAE, Portugal">
 <meta property="og:description" content="Het netwerk groeit: vertel ons waar de volgende automaat moet komen.">
 <meta property="og:url" content="https://boosterstop.com/nl/expansion.html">
-<meta property="og:image" content="https://boosterstop.com/logo.png">
 <meta property="og:locale" content="nl_BE">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BoosterStop-uitbreiding: Zwitserland, Lille, België, VAE">
-<meta name="twitter:description" content="TCG-automaten van BoosterStop in Zwitserland en België. Binnenkort: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} extra in Franstalig Zwitserland op {{ rs_avenir_jour }}, {% endif %}5 in België, 3 in Lille en 25 in de VAE.">
-<meta name="twitter:image" content="https://boosterstop.com/logo.png">
+<meta name="twitter:title" content="BoosterStop-uitbreiding: Zwitserland, Lille, België, VAE, Portugal">
+<meta name="twitter:description" content="BoosterStop-automaten in Zwitserland en België. Binnenkort: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} extra in Franstalig Zwitserland op {{ rs_avenir_jour }}, {% endif %}5 in België, 3 in Lille, 25 in de VAE en Portugal.">
 <link rel="stylesheet" href="/assets/expansion.css?v={{ site.time | date: '%s' }}">
+{% include ld-page.html titre=pg_titre desc=pg_desc fil="nav_expansion" %}
 </head>
 <body>
 
@@ -34,9 +35,9 @@ page: expansion
 <div class="hero">
   <div class="hero-eyebrow">Uitbreiding van het netwerk</div>
   <h1><span>TCG-automaten, </span><span class="accent">binnenkort bij jou in de buurt.</span></h1>
-  <p class="hero-sub">Actief in Zwitserland en België, met binnenkort {{ rs_ch_avenir.size | plus: 8 }} nieuwe automaten: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} in Franstalig Zwitserland op {{ rs_avenir_jour }}, {% endif %}5 in België en 3 in Lille, plus 25 in de Emiraten tussen Dubai en Abu Dhabi vanaf december. Daarna Île-de-France, Auvergne-Rhône-Alpes en Occitanie. De volgende steden worden door één ding bepaald: jullie vraag. Elders zoeken we <a href="#partenaires">lokale partners</a>.</p>
+  <p class="hero-sub">Actief in Zwitserland en België, met binnenkort {{ rs_ch_avenir.size | plus: 8 }} nieuwe automaten: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} in Franstalig Zwitserland op {{ rs_avenir_jour }}, {% endif %}5 in België en 3 in Lille, plus 25 in de Emiraten tussen Dubai en Abu Dhabi vanaf december. Daarna Île-de-France, Auvergne-Rhône-Alpes en Occitanie. Ook Portugal staat op de planning. De volgende steden worden door één ding bepaald: jullie vraag. Elders zoeken we <a href="#partenaires">lokale partners</a>.</p>
   <div class="hero-stats">
-    <div class="hstat"><b>4</b><span>landen</span></div>
+    <div class="hstat"><b>5</b><span>landen</span></div>
     <div class="hstat"><b>{{ rs_ch.size }}</b><span>automaten in Zwitserland</span></div>
     <div class="hstat"><b>{{ rs_be.size }}</b><span>automaten in België</span></div>
     <div class="hstat"><b>120+</b><span>steden in het vizier</span></div>
@@ -305,6 +306,35 @@ page: expansion
     </div>
 </section>
 
+<section class="region" id="portugal">
+  <div class="region-head">
+    <h2><span class="rflag">🇵🇹</span> <span>Portugal: Lissabon, Porto &amp; grote steden</span></h2>
+    <span class="status st-soon">Binnenkort</span>
+  </div>
+  <p class="region-intro">BoosterStop bereidt zijn komst naar Portugal voor. Hetzelfde principe als in Zwitserland en België: verzegelde boosters van Pokémon, One Piece, Magic en meer, van officiële distributeurs, in zelfbediening op drukbezochte locaties. Er is nog geen adres of datum aangekondigd. Zoek je een Pokémon-kaartautomaat in Lissabon of Porto? Laat ons weten welke stad eerst aan de beurt moet komen: de vraag bepaalt onze volgende openingen. Heb je ter plaatse een bedrijf of een locatie? <a href="/nl/partenaire-local.html?pays=pt#formulaire">Word lokale partner</a>.</p>
+    <div class="group">
+      <div class="group-label">Steden in het vizier</div>
+      <div class="cities">
+      <span class="city">Lissabon</span>
+      <span class="city">Porto</span>
+      <span class="city">Vila Nova de Gaia</span>
+      <span class="city">Amadora</span>
+      <span class="city">Braga</span>
+      <span class="city">Coimbra</span>
+      <span class="city">Setúbal</span>
+      <span class="city">Almada</span>
+      <span class="city">Aveiro</span>
+      <span class="city">Faro</span>
+      <span class="city">Funchal</span>
+      <span class="city">Guimarães</span>
+      <span class="city">Cascais</span>
+      <span class="city">Sintra</span>
+      <span class="city">Leiria</span>
+      <span class="city">Évora</span>
+      </div>
+    </div>
+</section>
+
 <section class="region" id="partenaires">
   <div class="region-head">
     <h2><span class="rflag">🤝</span> <span>Lokale partners gezocht</span></h2>
@@ -388,6 +418,10 @@ page: expansion
 <details class="faq-item">
   <summary>Komen er BoosterStop-automaten in Dubai en Abu Dhabi?</summary>
   <p>Ja: er openen 25 automaten tussen Dubai en Abu Dhabi, 5 begin december en nog 20 in januari, met Dubai (Marina, Downtown, Business Bay…), Abu Dhabi (Yas Island, Al Reem…) en Sharjah op de planning. Hetzelfde principe als in Genève: 100% verzegelde producten van officiële distributeurs, beschikbaar in selfservice.</p>
+</details>
+<details class="faq-item">
+  <summary>Komt BoosterStop naar Portugal?</summary>
+  <p>Ja, Portugal is een van de volgende landen van het netwerk. De automaten krijgen dezelfde verzegelde producten als in Zwitserland en België: Pokémon, One Piece, Magic en meer. Er is nog geen adres of datum aangekondigd. Vraag je stad aan via het formulier op deze pagina, of laat je e-mailadres achter op de <a href="/nl/stock.html?pays=pt">pagina Live voorraad</a> om het als eerste te horen.</p>
 </details>
 <details class="faq-item">
   <summary>Zoeken jullie partners in andere landen?</summary>

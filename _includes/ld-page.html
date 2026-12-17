@@ -1,0 +1,49 @@
+{%- comment -%}
+  DONNÉES STRUCTURÉES D'UNE PAGE SIMPLE : WebPage + fil d'Ariane (accueil › page),
+  pour les pages qui n'ont pas de données structurées propres (Stock Live,
+  confidentialité, newsletter, versions NL et AR de plusieurs pages).
+  À placer avant </head>. L'adresse, la langue et l'accueil viennent de la page.
+  Paramètres :
+    titre   le titre de la page (celui de <title>)
+    desc    sa description (celle de la balise meta)
+    fil     clé de _data/i18n.yml qui nomme la page dans le fil d'Ariane (f_stock, f_privacy…)
+    maj     date de dernière mise à jour du contenu (facultatif)
+{%- endcomment -%}
+{%- assign lp_lang = page.lang | default: "en" -%}
+{%- comment -%} langue sans entrée dans i18n.yml (page partenaire en allemand, espagnol…) : le titre de la page sert de libellé {%- endcomment -%}
+{%- assign lp_i = site.data.i18n[lp_lang] -%}
+{%- capture lp_url -%}{{ site.url }}{{ page.url }}{%- endcapture -%}
+{%- if lp_lang == "fr" or lp_lang == "nl" or lp_lang == "ar" -%}{%- capture lp_home -%}{{ site.url }}/{{ lp_lang }}/{%- endcapture -%}{%- else -%}{%- capture lp_home -%}{{ site.url }}/{%- endcapture -%}{%- endif -%}
+{%- assign lp_titre = include.titre | replace: "&amp;", "&" | strip -%}
+{%- assign lp_desc = include.desc | replace: "&amp;", "&" | strip -%}
+{%- assign lp_sans_marque = lp_titre | remove: " | BoosterStop" -%}
+{%- assign lp_fil = lp_i[include.fil] | default: lp_sans_marque | strip_html | replace: "&amp;", "&" | remove: "📦" | remove: "🌍" | remove: "🔔" | remove: "🃏" | remove: "📰" | remove: "→" | strip -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "{{ lp_url }}#webpage",
+      "url": "{{ lp_url }}",
+      "name": {{ lp_titre | jsonify }},
+      "description": {{ lp_desc | jsonify }},
+      "inLanguage": "{{ lp_lang }}",
+      "isPartOf": { "@type": "WebSite", "@id": "{{ site.url }}/#website", "name": "BoosterStop", "url": "{{ site.url }}/" },
+      "about": { "@type": "Organization", "@id": "{{ site.url }}/#organization", "name": "BoosterStop", "url": "{{ site.url }}/" },
+      {%- if include.maj %}
+      "dateModified": "{{ include.maj | date: "%Y-%m-%d" }}",
+      {%- endif %}
+      "breadcrumb": { "@id": "{{ lp_url }}#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ lp_url }}#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "BoosterStop", "item": "{{ lp_home }}" },
+        { "@type": "ListItem", "position": 2, "name": {{ lp_fil | jsonify }} }
+      ]
+    }
+  ]
+}
+</script>

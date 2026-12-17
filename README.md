@@ -126,12 +126,22 @@ Exemple en cours : en novembre 2026, la machine de La Poste de Thônex est insta
 - Le CSS de chaque famille de pages est dans `assets/` et non plus recopié dans les pages : `accueil.css`, `stock.css`, `licence.css` (les pages `cartes-…`), `machine.css` (pages machines suisses et belges, page Distributeurs), `catalogue.css` (`licences-geneve`), `expansion.css`, `installer.css`, `rachat.css`, `presse.css`, `privacy.css`, `sorties.css`, `lieu.css`, `partenaire.css`, `newsletter.css`. Le navigateur les garde en cache d'une page à l'autre.
 - Le lien porte `?v={{ site.time | date: '%s' }}` : chaque publication renouvelle le cache, rien à faire à la main.
 - Modifier l'apparence d'une famille = éditer son fichier. Un style propre à une seule page peut rester dans un `<style>` de cette page, après le lien.
+- Jamais de `<style>` dans le corps d'une page ou d'un include : le navigateur le lit après avoir affiché le haut de la page, et la mise en page saute (c'était le cas de Stock Live sur téléphone). Tout va dans le fichier de `assets/`.
+
+## Polices
+
+- Les polices sont servies par le site, sans appel à Google Fonts : fichiers dans `assets/fonts/`, règles `@font-face` en tête de `assets/site.css` (Bebas Neue, DM Sans) et dans `assets/fonts-ar.css` (Cairo, pages en arabe). `_includes/head.html` précharge les deux fichiers utiles dès l'affichage.
+- Mêmes graisses qu'avant : DM Sans 300, 400, 500, 700 ; Cairo 400, 600, 700, 800. Licence des polices : `assets/fonts/OFL.txt`.
 
 ## Images et carte
 
-- Image principale de l'accueil : `assets/hero-machine.avif` (73 kB), `hero-machine.webp` en repli, puis le PNG d'origine `front transparent.png`. Pour la remplacer, regénérer les trois à partir du même fichier, en 605 × 900.
+- Image principale de l'accueil : `assets/hero-machine.avif` (73 kB, 605 × 900) et sa version téléphone `hero-machine-400.avif` (37 kB, 400 × 595), choisies par le navigateur (`srcset`), `hero-machine.webp` et `hero-machine-400.webp` en repli, puis le PNG d'origine `front transparent.png`. Pour la remplacer, regénérer les cinq à partir du même fichier.
+- Carte de partage (aperçu du lien sur WhatsApp, iMessage, Discord, LinkedIn, X…) : `assets/og/boosterstop-en.jpg`, `-fr`, `-nl`, `-ar`, en 1200 × 630, déclarée une fois pour toutes les pages dans `_includes/head.html`. Les articles du blog gardent leur image.
 - Logo du menu et du pied de page : `assets/logo.webp`, avec `logo.png` en repli (et pour les partages).
 - Google Maps ne se charge plus à l'ouverture de l'accueil : le script arrive quand la carte approche de l'écran (`window.bsChargerCarte` dans les pages d'accueil). Sur Stock Live, la carte est en haut de page et se charge d'office.
+- Carte suisse (accueil et Stock Live) : elle s'ouvre sur une vue d'ensemble de toutes les machines, comme la carte belge. Le bouton « Toutes » et les boutons de canton viennent de `_includes/ch-villes.html` ; le cadrage et le regroupement des points trop proches en un point numéroté sont dans `_includes/ch-carte.html`. Rien à régler quand une machine ouvre : la carte s'adapte aux coordonnées de `_data/machines.yml`. Si le réseau s'étend beaucoup vers le nord ou le sud, la vue d'ensemble dézoome d'un cran et regroupe davantage.
+- Sur l'accueil, les cartes des autres pays (Belgique, France, Émirats, Portugal) ne sont créées qu'à l'ouverture de leur onglet : une seule carte Google chargée pour la plupart des visiteurs.
+- Ajouter un pays « bientôt » : un `<li>` dans le bandeau de l'accueil, un onglet et un panneau de carte (`switchTab`, `cartes.<pays>` dans `initMap`), un onglet et un panneau « Prévenez-moi » sur Stock Live (`NOTIFY`), une section sur la page expansion, une ligne dans `llms.txt`, une entrée dans `_data/pays.yml` (encart « Nos distributeurs » du blog). Le Portugal a été ajouté ainsi, dans les quatre langues. Dans cet encart, le lien « Être prévenu de l'ouverture » mène à la newsletter du pays ; si le pays n'a pas de newsletter dans `_data/newsletter.yml`, mettre `alerte: stock` dans `pays.yml` pour l'envoyer vers le formulaire « Prévenez-moi » de Stock Live (France, Portugal).
 
 ## Titres et descriptions
 
@@ -139,10 +149,18 @@ Exemple en cours : en novembre 2026, la machine de La Poste de Thônex est insta
 - Les titres écrits dans les données (`machines.yml`, `belgique.yml`, `lieux.yml`, `partenaire.yml`, `newsletter.yml`) et ceux du blog gardent « | BoosterStop » ; `_includes/titre.html` le retire de lui-même quand le titre complet dépasse 65 caractères. Dans une page écrite à la main, faire de même : pas de suffixe si le titre est long.
 - Pas de tiret long dans les titres, les descriptions et les textes.
 
+## Données structurées et assistants IA
+
+- `_includes/ld-org.html` : la marque (Organization, WebSite), commune aux quatre pages d'accueil. Les deux sociétés (Suisse, Belgique) y sont déclarées séparément.
+- `_includes/ld-page.html` : WebPage et fil d'Ariane pour une page sans données propres (Stock Live, confidentialité, newsletter, partenaire local, versions NL et AR). La page capture son titre et sa description une fois (`pg_titre`, `pg_desc`) et les passe à l'include.
+- Les données structurées d'une page décrivent cette page, dans sa langue et à son adresse : pas d'adresse anglaise ni de texte anglais dans une page française. Une FAQ déclarée doit reprendre mot pour mot la FAQ visible.
+- `llms.txt` : fiche du site pour les assistants IA, en anglais, générée depuis les données (machines, horaires, sorties à venir). `robots.txt` autorise nommément les robots des assistants ; la liste est à revoir de temps en temps, les noms changent.
+
 ## Pièges à connaître
 
 - Jekyll interprète `{{ … }}` et `{% … %}` dans les pages. Si un jour du JavaScript en contient, entourer le `<script>` de `{% raw %}` … `{% endraw %}`.
 - Les dossiers et fichiers commençant par `_` ne sont pas publiés (c'est voulu pour `_includes`).
+- Un bloc qui ne contient qu'une espace, comme `{% if x %} {% endif %}`, n'écrit rien : Liquid ignore les blocs vides. Pour écrire une espace sous condition, utiliser `{{ " " }}`.
 - Les scripts Python (`*.py`) et ce README sont exclus de la publication via `_config.yml`.
 
 ## Migration (à faire une seule fois dans le dépôt GitHub)

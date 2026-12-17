@@ -72,7 +72,8 @@
   .machine-soon-msg .msm-icon { font-size: 34px; margin-bottom: 10px; }
   .machine-soon-msg .msm-title { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 1.5px; color: var(--white); }
   .machine-soon-msg .msm-sub { color: var(--text-muted); font-size: 13.5px; max-width: 440px; margin: 8px auto 0; line-height: 1.7; }
-  .stock-map-wrap { border: 1px solid var(--gray-mid); border-radius: 0 0 0 0; overflow: hidden; height: 300px; position: relative; }
+  /* 332 px : sous le sélecteur de canton, il reste de quoi montrer toute la Suisse romande au zoom de la carte belge (_includes/ch-carte.html) */
+  .stock-map-wrap { border: 1px solid var(--gray-mid); border-radius: 0 0 0 0; overflow: hidden; height: 332px; position: relative; }
   #stockMap { width: 100%; height: 100%; }
   .machine-tab[hidden] { display: none; }
 
@@ -86,7 +87,7 @@
   .map-city.active .map-city-n { background: rgba(232,24,60,0.18); color: var(--red); }
   @media (max-width: 768px) {
     .map-cities { top: 10px; inset-inline-start: 10px; inset-inline-end: 10px; gap: 5px; }
-    .map-city { font-size: 10px; letter-spacing: .6px; padding: 7px 8px; }
+    .map-city { font-size: 10px; letter-spacing: .6px; padding: 9px 9px; }
     .map-city-n { margin-inline-start: 5px; min-width: 16px; padding: 2px 4px; }
   }
   .selected-machine-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: var(--gray); border: 1px solid var(--gray-mid); border-top: none; border-radius: 0 0 var(--radius) var(--radius); padding: 14px 20px; }
@@ -216,10 +217,172 @@
     .machine-tab { min-width: 132px; padding: 11px 12px; font-size: 11.5px; gap: 7px; }
     .mt-name { font-size: 11.5px; }
     .mt-sub { font-size: 9px; }
-    .stock-map-wrap { height: 220px; }
     .machine-view { padding: 20px 20px 50px; }
     .slots { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
     .coming-soon-country { padding: 40px 20px 70px; }
     .notify-form { flex-direction: column; }
     .state-msg { padding: 48px 20px; }
   }
+
+/* ---------- Relevé du matin : le stock de chaque machine (_includes/stock-liste.html) ---------- */
+  .rl-list { max-width: 1200px; margin: 0 auto; padding: 0 48px 56px; }
+  @media (max-width: 768px) { .rl-list { padding: 0 20px 44px; } }
+  .rl-list h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(26px, 3.4vw, 34px); letter-spacing: .5px; margin: 0 0 6px; }
+  .rl-sub { color: var(--text-muted); font-size: 14px; margin: 0 0 18px; max-width: 70ch; }
+  .rl-m { background: var(--gray); border-left: 2px solid var(--gray-mid); margin-bottom: 2px; }
+  .rl-m[open] { border-left-color: var(--red); }
+  .rl-m summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 16px 20px; font-size: 15px; }
+  .rl-m summary::-webkit-details-marker { display: none; }
+  .rl-n { color: var(--text-muted); font-size: 13px; white-space: nowrap; }
+  .rl-m ul { list-style: none; margin: 0; padding: 0 20px 6px; }
+  .rl-m li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--gray-mid); font-size: 14px; }
+  .rl-q { color: var(--text-muted); white-space: nowrap; }
+  .rl-empty { padding: 0 20px 14px; color: var(--text-muted); font-size: 14px; }
+  .rl-page { display: inline-block; margin: 6px 20px 16px; color: var(--white); font-size: 13.5px; text-underline-offset: 3px; }
+  .rl-m summary:focus-visible, .rl-page:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  @media (max-width: 600px) { .rl-m li { flex-direction: column; gap: 2px; } .rl-q { white-space: normal; } }
+
+/* ---------- Onglet Belgique (_includes/stock-be.html) ---------- */
+#panel-be a.smc-link { text-decoration: none; display: inline-block; }
+#panel-be .smc-right { gap: 8px; }
+#beFloors .slot { cursor: default; }
+#beMap { width: 100%; height: 100%; }
+#panel-be .be-stock-txt { max-width: 520px; margin: 26px auto 0; text-align: center; }
+#panel-be .smc-hours { color: #cfcce0; }
+#panel-be .smc-hours:empty { display: none; }
+
+/* ============================================================
+   MOBILE : ces règles étaient un bloc <style> en fin de page, lu après
+   l'affichage du haut de la page (d'où un saut de mise en page sur
+   téléphone). Elles restent en dernier : elles l'emportent sur les
+   media queries précédentes. Ne touche pas au desktop.
+   ============================================================ */
+/* ---------- GLOBAL / BUGFIX ---------- */
+body { overflow-x: clip; }
+button, a, .slot { -webkit-tap-highlight-color: transparent; }
+/* La mob-nav (9000) et le cookie banner (9500) passaient par-dessus les modales (500) */
+.modal-overlay { z-index: 9700; }
+#machineView { scroll-margin-top: 78px; }
+body.modal-lock { position: fixed; width: 100%; overflow: hidden; }
+
+/* ---------- < 900px ---------- */
+@media (max-width: 900px) {
+  nav { padding: 12px 18px; }
+  .nav-logo img { height: 21px; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .slot:hover { transform: none; border-color: var(--gray-mid); }
+  .slot:active { border-color: var(--red); transform: scale(0.985); }
+  .mob-nav { padding-top: 7px; }
+  /* libellés de la barre du bas : même taille que sur les autres pages (ils étaient réduits à 8 px ici) */
+  .mob-nav a { gap: 2px; padding: 3px 1px; min-width: 0; }
+  .mob-nav .m-icon { font-size: 18px; }
+  .mob-nav a.active::before { content: ''; position: absolute; top: -8px; left: 22%; right: 22%; height: 2px; background: var(--red); border-radius: 2px; }
+}
+
+/* ---------- < 768px ---------- */
+@media (max-width: 768px) {
+  .page-header { padding: 26px 18px 14px; }
+  .page-title { font-size: 34px; }
+  .page-sub { font-size: 13.5px; line-height: 1.55; }
+  .header-meta { margin-top: 14px; gap: 10px; justify-content: space-between; }
+  .refresh-btn { padding: 9px 15px; }
+
+  .country-tabs-wrap { padding: 0 18px; }
+  .country-tabs::after { content: none; }
+  /* tous les pays sur une ligne, sans défilement : drapeau au-dessus du nom, comme les onglets de la carte de l'accueil ;
+     « Bientôt » devient un cercle jaune dans le coin (le texte reste lu par les lecteurs d'écran) */
+  .country-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; overflow: visible; }
+  .country-tab { flex-direction: column; justify-content: center; gap: 5px; padding: 10px 2px 9px; font-size: 18px; line-height: 1; letter-spacing: 0; min-width: 0; position: relative; }
+  .country-tab > span:first-of-type { font-size: 10.5px; letter-spacing: 0.2px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+  .stats-bar { padding: 16px 18px 0; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .stat { padding: 13px 15px; }
+  .stat-value { font-size: 29px; }
+  .stat-label { font-size: 10px; letter-spacing: 1px; margin-top: 4px; }
+
+  .machine-select-zone { padding: 20px 18px 0; }
+  .zone-label { font-size: 10px; letter-spacing: 3px; margin-bottom: 10px; }
+  .machine-tabs { gap: 6px; padding-bottom: 10px; scroll-snap-type: x mandatory; -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%); mask-image: linear-gradient(to right, #000 90%, transparent 100%); }
+  .machine-tab { flex: 0 0 auto; width: 66%; max-width: 250px; min-width: 0; scroll-snap-align: start; white-space: normal; border: 1px solid var(--gray-mid); border-radius: var(--radius); padding: 12px 14px; }
+  .machine-tab.active { border-color: var(--red); }
+  .mt-name { font-size: 12.5px; white-space: normal; }
+  .mt-sub { font-size: 10.5px; letter-spacing: 0.6px; }
+  .mt-soon { font-size: 10px; letter-spacing: 0.6px; }
+  .country-tab .soon-pill { position: absolute; top: 6px; inset-inline-end: 7px; width: 7px; height: 7px; padding: 0; border: 1.5px solid var(--yellow); border-radius: 50%; background: none; font-size: 0; overflow: hidden; }
+
+  .stock-map-wrap { height: 185px; border-radius: var(--radius) var(--radius) 0 0; }
+  /* Onglet Suisse : le sélecteur de canton passe au-dessus des onglets machines (filtre, puis choix)
+     au lieu de recouvrir la carte, qui garde toute sa hauteur pour la vue d'ensemble. */
+  #panel-ch .machine-select-zone { display: flex; flex-direction: column; }
+  #panel-ch .stock-map-wrap { display: contents; }
+  #panel-ch .map-cities { position: static; order: 1; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 0 -18px 10px; padding: 0 18px; scrollbar-width: none; }
+  #panel-ch .map-cities::-webkit-scrollbar { display: none; }
+  #panel-ch .map-city { flex: 0 0 auto; padding: 10px 12px; }
+  #panel-ch .zone-label { order: 0; }
+  #panel-ch .machine-tabs { order: 2; }
+  #panel-ch #stockMap { order: 3; height: 284px; border: 1px solid var(--gray-mid); border-radius: var(--radius) var(--radius) 0 0; }
+  #panel-ch .selected-machine-card { order: 4; }
+  .selected-machine-card { padding: 13px 16px; gap: 10px; }
+  .smc-hint { display: none; }
+  .smc-name { font-size: 13.5px; }
+  .smc-addr { font-size: 11.5px; line-height: 1.4; }
+
+  .machine-view { padding: 22px 18px 46px; }
+  .mv-head { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 16px; }
+  .mv-title { font-size: 23px; }
+  .new-product-btn { width: 100%; padding: 13px; font-size: 11.5px; }
+  .floor-label { font-size: 10px; letter-spacing: 2px; }
+
+  .slots { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+  .slot { padding: 9px; }
+  .slot-img { height: 84px; }
+  .slot-name { font-size: 12px; min-height: 32px; }
+  .slot-count { font-size: 11.5px; }
+  .slot-price { font-size: 16px; }
+
+  /* Modales -> bottom sheets */
+  .modal-overlay { padding: 0; align-items: flex-end; }
+  .modal { max-width: none; width: 100%; border-left: none; border-right: none; border-bottom: none; border-radius: 14px 14px 0 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px)); max-height: 88vh; max-height: 88dvh; animation: bsSheetUp 0.22s ease-out; }
+  @keyframes bsSheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .modal::before { content: ''; display: block; width: 38px; height: 4px; border-radius: 4px; background: var(--gray-mid); margin: -4px auto 16px; }
+  .modal-close { top: 8px; right: 10px; font-size: 22px; padding: 6px 8px; }
+  .m-field { margin-bottom: 12px; }
+  /* 16px = pas de zoom auto iOS au focus */
+  .m-field input, .m-field textarea, .notify-form input { font-size: 16px; padding: 13px 14px; }
+  .m-submit { padding: 15px; }
+  .sm-img { height: 130px; }
+
+  .coming-soon-country { padding: 36px 18px 60px; }
+  .csc-inner { padding: 40px 20px; }
+  .csc-title { font-size: 26px; }
+  .csc-sub { font-size: 13.5px; }
+  .notify-form button { padding: 14px 18px; }
+
+  .state-msg { padding: 44px 18px; }
+
+  .cookie-banner { bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 10px); padding: 14px 16px; gap: 12px; }
+  .cookie-text { font-size: 12.5px; line-height: 1.5; }
+  .cookie-btn { padding: 12px; font-size: 10.5px; }
+}
+
+/* ---------- < 380px ---------- */
+@media (max-width: 380px) {
+  .page-title { font-size: 30px; }
+  .stat-value { font-size: 25px; }
+  .stat { padding: 11px 12px; }
+  .machine-tab { width: 74%; }
+  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Onglets machines : liens directs, nom complet du lieu visible */
+a.machine-tab { text-decoration: none; }
+.machine-tab { flex: 1 0 auto; }
+.mt-name { overflow: visible; text-overflow: clip; }
+.smc-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.smc-link { background: none; border: 1px solid var(--gray-mid); border-radius: var(--radius); color: var(--white); font-family: inherit; font-size: 12px; padding: 8px 12px; cursor: pointer; white-space: nowrap; transition: border-color .2s; }
+.smc-link:hover { border-color: var(--red); }
+.smc-link:focus-visible, a.machine-tab:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+@media (min-width: 769px) { .machine-tab { min-width: 118px; padding-left: 12px; padding-right: 12px; } .mt-sub { letter-spacing: .5px; } }
+/* Ordinateur : les onglets passent sur plusieurs rangées au lieu de défiler sans barre visible
+   (la vue d'ensemble en montre treize) ; une rangée incomplète garde la largeur des colonnes. */
+@media (min-width: 769px) { .machine-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); overflow: visible; } }

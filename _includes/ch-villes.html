@@ -1,18 +1,20 @@
 {%- comment -%}
-  SÉLECTEUR DE CANTON posé sur la carte suisse (accueil et Stock Live) : un
-  bouton par canton où le réseau a une machine, dans l'ordre de
-  _data/cantons.yml. Le compteur de chaque bouton est rempli par le script.
+  SÉLECTEUR DE CANTON posé sur la carte suisse (accueil et Stock Live). Le
+  premier bouton est la vue d'ensemble, active par défaut : toutes les machines
+  suisses sur une seule carte, comme la carte belge. Viennent ensuite un bouton
+  par canton où le réseau a une machine, dans l'ordre de _data/cantons.yml, qui
+  zoome sur ce canton. Les compteurs sont écrits ici et tenus à jour par le script.
   Paramètre : fn = fonction appelée au clic (setCity ou setStockCity).
 {%- endcomment -%}
 {%- assign cv_t = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en -%}
 {%- assign cv_lang = page.lang | default: "en" -%}
-{%- assign cv_premier = true -%}
+{%- assign cv_tous = site.data.machines | where: "pays", "ch" -%}
 <div class="map-cities" role="group" aria-label="{{ cv_t.ville_aria }}">
+  <button type="button" class="map-city active" data-zone="all" aria-pressed="true" onclick="{{ include.fn }}('all')">{{ cv_t.ville_toutes }}<span class="map-city-n" data-zone-count="all">{{ cv_tous.size }}</span></button>
   {%- for cv_c in site.data.cantons -%}
-    {%- assign cv_ms = site.data.machines | where: "pays", "ch" | where: "canton", cv_c.id -%}
+    {%- assign cv_ms = cv_tous | where: "canton", cv_c.id -%}
     {%- if cv_ms.size > 0 -%}
-      <button type="button" class="map-city{% if cv_premier %} active{% endif %}" data-zone="{{ cv_c.id }}" aria-pressed="{% if cv_premier %}true{% else %}false{% endif %}" onclick="{{ include.fn }}('{{ cv_c.id }}')">{{ cv_c.nom[cv_lang] | default: cv_c.nom.en }}<span class="map-city-n" data-zone-count="{{ cv_c.id }}"></span></button>
-      {%- assign cv_premier = false -%}
+      <button type="button" class="map-city" data-zone="{{ cv_c.id }}" aria-pressed="false" onclick="{{ include.fn }}('{{ cv_c.id }}')">{{ cv_c.nom[cv_lang] | default: cv_c.nom.en }}<span class="map-city-n" data-zone-count="{{ cv_c.id }}">{{ cv_ms.size }}</span></button>
     {%- endif -%}
   {%- endfor -%}
 </div>

@@ -2,6 +2,7 @@
   PAGES LICENCES, liste « Sorties récentes et à venir » : les sorties de la
   licence dans _data/sorties.yml, les quatre dernières et toutes celles à venir.
   Paramètre lic = clé de la licence, ou plusieurs séparées par des virgules.
+  Suivie, s'il y en a, des articles du blog sur cette licence.
 {%- endcomment -%}
 {%- assign ls_lang = page.lang | default: "en" -%}
 {%- assign ls_cles = include.lic | split: "," -%}
@@ -31,3 +32,23 @@
   {%- endif -%}
 {%- endfor %}
   </ul>
+{%- comment -%}
+  « À lire sur le blog » : les articles consacrés à cette licence (front matter
+  « licence » de l'article), les quatre plus récents, dans la langue de la page.
+  Rien n'est affiché tant qu'aucun article ne porte cette licence.
+{%- endcomment -%}
+{%- assign ls_posts = site.posts | where: "lang", ls_lang -%}
+{%- assign ls_k = 0 -%}
+{%- capture ls_blog -%}
+{%- for p in ls_posts -%}
+  {%- if ls_cles contains p.licence and ls_k < 4 -%}
+    {%- assign ls_k = ls_k | plus: 1 %}
+    <li><span class="lx-ed"><a href="{{ p.url }}">{{ p.title | escape }}</a></span><span class="lx-note">{% include date.html d=p.date %}</span></li>
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if ls_k > 0 %}
+  <p class="lx-blog-t">{% if ls_lang == "fr" %}À lire sur le blog{% else %}On the blog{% endif %}</p>
+  <ul class="lx-eds lx-blog">{{ ls_blog }}
+  </ul>
+{%- endif %}

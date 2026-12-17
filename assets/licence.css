@@ -73,6 +73,12 @@ body{margin:0;background:var(--black);color:var(--white);
 .lx-eds li:last-child{border-bottom:0}
 .lx-ed{font-size:15px}
 .lx-note{color:var(--text-muted);font-size:13px}
+/* articles du blog sur la licence, sous la liste des sorties (_includes/licence-sorties.html) */
+.lx-blog-t{margin:26px 0 0;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted)}
+.lx-eds.lx-blog{margin-top:10px}
+.lx-blog a{color:var(--white);text-decoration:none;border-bottom:1px solid rgba(244,242,238,.22)}
+.lx-blog a:hover{border-bottom-color:var(--yellow)}
+.lx-blog a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 .lx-mach{list-style:none;padding:0;margin:16px 0 0;display:grid;
   grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .lx-mach li{border:1px solid var(--gray-mid);border-radius:var(--radius);padding:12px 14px}

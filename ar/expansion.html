@@ -6,24 +6,25 @@ page: expansion
 <html lang="ar" dir="rtl">
 <head>
 {% include head.html %}
-<title>التوسع: سويسرا الروماندية وليل وبلجيكا والإمارات | BoosterStop</title>
-<meta name="description" content="أجهزة BoosterStop لبيع بطاقات TCG في سويسرا وبلجيكا. قريباً: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} أجهزة إضافية في سويسرا الناطقة بالفرنسية في {{ rs_avenir_jour }} و{% endif %}5 في بلجيكا و3 في ليل و25 في دبي وأبوظبي.">
+{%- capture pg_titre -%}التوسع: سويسرا الروماندية وليل وبلجيكا والإمارات والبرتغال{%- endcapture -%}
+{%- capture pg_desc -%}أجهزة BoosterStop لبيع بطاقات TCG في سويسرا وبلجيكا. قريباً: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} أجهزة إضافية في سويسرا الروماندية في {{ rs_avenir_jour }} و{% endif %}5 في بلجيكا و3 في ليل و25 في الإمارات، والبرتغال.{%- endcapture %}
+<title>{{ pg_titre }}</title>
+<meta name="description" content="{{ pg_desc }}">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BoosterStop">
-<meta property="og:title" content="توسع BoosterStop: سويسرا الروماندية وليل وبلجيكا والإمارات">
+<meta property="og:title" content="توسع BoosterStop: سويسرا الروماندية وليل وبلجيكا والإمارات والبرتغال">
 <meta property="og:description" content="الشبكة تتوسع: أخبرنا أين نركّب الجهاز التالي.">
 <meta property="og:url" content="https://boosterstop.com/ar/expansion.html">
-<meta property="og:image" content="https://boosterstop.com/logo.png">
 <meta property="og:locale" content="ar_AE">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="توسع BoosterStop: سويسرا الروماندية وليل وبلجيكا والإمارات">
-<meta name="twitter:description" content="أجهزة BoosterStop لبيع بطاقات TCG في سويسرا وبلجيكا. قريباً: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} أجهزة إضافية في سويسرا الناطقة بالفرنسية في {{ rs_avenir_jour }} و{% endif %}5 في بلجيكا و3 في ليل و25 في دبي وأبوظبي.">
-<meta name="twitter:image" content="https://boosterstop.com/logo.png">
+<meta name="twitter:title" content="توسع BoosterStop: سويسرا الروماندية وليل وبلجيكا والإمارات والبرتغال">
+<meta name="twitter:description" content="أجهزة BoosterStop لبيع بطاقات TCG في سويسرا وبلجيكا. قريباً: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} أجهزة إضافية في سويسرا الروماندية في {{ rs_avenir_jour }} و{% endif %}5 في بلجيكا و3 في ليل و25 في الإمارات، والبرتغال.">
 <link rel="stylesheet" href="/assets/expansion.css?v={{ site.time | date: '%s' }}">
+{% include ld-page.html titre=pg_titre desc=pg_desc fil="nav_expansion" %}
 </head>
 <body>
 
@@ -34,9 +35,9 @@ page: expansion
 <div class="hero">
   <div class="hero-eyebrow">توسع الشبكة</div>
   <h1><span>أجهزة TCG، </span><span class="accent">قريباً بالقرب منك.</span></h1>
-  <p class="hero-sub">تعمل في سويسرا وبلجيكا، مع {{ rs_ch_avenir.size | plus: 8 }} {% if rs_ch_avenir.size > 2 %}جهازاً جديداً{% else %}أجهزة جديدة{% endif %} قريباً جداً: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} في سويسرا الناطقة بالفرنسية في {{ rs_avenir_jour }} و{% endif %}5 في بلجيكا و3 في ليل، إضافة إلى 25 جهازاً في الإمارات بين دبي وأبوظبي ابتداءً من ديسمبر. ثم إيل دو فرانس وأوفيرن رون ألب وأوكسيتانيا. المدن التالية يحددها شيء واحد: طلبكم. وفي أماكن أخرى، نبحث عن <a href="#partenaires">شركاء محليين</a>.</p>
+  <p class="hero-sub">تعمل في سويسرا وبلجيكا، مع {{ rs_ch_avenir.size | plus: 8 }} {% if rs_ch_avenir.size > 2 %}جهازاً جديداً{% else %}أجهزة جديدة{% endif %} قريباً جداً: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} في سويسرا الناطقة بالفرنسية في {{ rs_avenir_jour }} و{% endif %}5 في بلجيكا و3 في ليل، إضافة إلى 25 جهازاً في الإمارات بين دبي وأبوظبي ابتداءً من ديسمبر. ثم إيل دو فرانس وأوفيرن رون ألب وأوكسيتانيا. والبرتغال أيضاً ضمن الخطة. المدن التالية يحددها شيء واحد: طلبكم. وفي أماكن أخرى، نبحث عن <a href="#partenaires">شركاء محليين</a>.</p>
   <div class="hero-stats">
-    <div class="hstat"><b>4</b><span>دول</span></div>
+    <div class="hstat"><b>5</b><span>دول</span></div>
     <div class="hstat"><b>{{ rs_ch.size }}</b><span>أجهزة في سويسرا</span></div>
     <div class="hstat"><b>{{ rs_be.size }}</b><span>أجهزة في بلجيكا</span></div>
     <div class="hstat"><b>120+</b><span>مدن قيد الدراسة</span></div>
@@ -305,6 +306,35 @@ page: expansion
     </div>
 </section>
 
+<section class="region" id="portugal">
+  <div class="region-head">
+    <h2><span class="rflag">🇵🇹</span> <span>البرتغال: لشبونة وبورتو والمدن الكبرى</span></h2>
+    <span class="status st-soon">قريباً</span>
+  </div>
+  <p class="region-intro">تستعد BoosterStop للوصول إلى البرتغال. المبدأ نفسه كما في سويسرا وبلجيكا: عبوات مختومة من بوكيمون وون بيس وماجيك وغيرها، من الموزعين الرسميين، بالخدمة الذاتية في الأماكن كثيرة الحركة. لم يُعلن بعد عن أي عنوان أو تاريخ. تبحث عن جهاز لبيع بطاقات بوكيمون في لشبونة أو بورتو؟ أخبرنا بأي مدينة نبدأ: الطلب هو ما يحدد افتتاحاتنا القادمة. لديك شركة أو موقع هناك؟ <a href="/ar/partenaire-local.html?pays=pt#formulaire">كن شريكاً محلياً</a>.</p>
+    <div class="group">
+      <div class="group-label">مدن قيد الدراسة</div>
+      <div class="cities">
+      <span class="city">لشبونة</span>
+      <span class="city">بورتو</span>
+      <span class="city">فيلا نوفا دي غايا</span>
+      <span class="city">أمادورا</span>
+      <span class="city">براغا</span>
+      <span class="city">كويمبرا</span>
+      <span class="city">سيتوبال</span>
+      <span class="city">ألمادا</span>
+      <span class="city">أفيرو</span>
+      <span class="city">فارو</span>
+      <span class="city">فونشال</span>
+      <span class="city">غيمارايش</span>
+      <span class="city">كاشكايش</span>
+      <span class="city">سينترا</span>
+      <span class="city">ليريا</span>
+      <span class="city">إيفورا</span>
+      </div>
+    </div>
+</section>
+
 <section class="region" id="partenaires">
   <div class="region-head">
     <h2><span class="rflag">🤝</span> <span>نبحث عن شركاء محليين</span></h2>
@@ -388,6 +418,10 @@ page: expansion
 <details class="faq-item">
   <summary>هل ستتوفر أجهزة BoosterStop في دبي وأبوظبي؟</summary>
   <p>نعم: تُفتتح 25 جهازاً بين دبي وأبوظبي، 5 في بداية ديسمبر و20 أخرى في يناير، مع دبي (مارينا، وسط المدينة، الخليج التجاري…) وأبوظبي (جزيرة ياس، جزيرة الريم…) والشارقة ضمن الخطة. المبدأ نفسه كما في جنيف: منتجات مختومة 100% من الموزعين الرسميين، متاحة بالخدمة الذاتية.</p>
+</details>
+<details class="faq-item">
+  <summary>هل ستصل BoosterStop إلى البرتغال؟</summary>
+  <p>نعم، البرتغال من الدول القادمة في الشبكة. ستعرض الأجهزة المنتجات المختومة نفسها المتوفرة في سويسرا وبلجيكا: بوكيمون وون بيس وماجيك وغيرها. لم يُعلن بعد عن أي عنوان أو تاريخ. اطلب مدينتك عبر النموذج في هذه الصفحة، أو اترك بريدك الإلكتروني في <a href="/ar/stock.html?pays=pt">صفحة المخزون المباشر</a> لنعلمك عند الإطلاق.</p>
 </details>
 <details class="faq-item">
   <summary>هل تبحثون عن شركاء في دول أخرى؟</summary>

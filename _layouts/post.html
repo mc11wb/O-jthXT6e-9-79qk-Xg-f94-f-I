@@ -23,7 +23,9 @@
 {%- if fr -%}{%- assign base = "/fr/" -%}{%- else -%}{%- assign base = "/" -%}{%- endif -%}
 {%- capture abs_url %}{{ site_root }}{{ page.url }}{% endcapture -%}
 {%- assign twin = site.posts | where: "slug", page.slug | where_exp: "p", "p.lang != page.lang" | first -%}
-{%- assign img_path = page.image | default: "/front%20transparent.png" -%}
+{%- comment -%} Sans image propre à l'article : la carte de partage du site (1200 × 630), dans la langue de l'article {%- endcomment -%}
+{%- if fr -%}{%- assign img_defaut = "/assets/og/boosterstop-fr.jpg" -%}{%- else -%}{%- assign img_defaut = "/assets/og/boosterstop-en.jpg" -%}{%- endif -%}
+{%- assign img_path = page.image | default: img_defaut -%}
 {%- if img_path contains "://" -%}{%- assign abs_img = img_path -%}{%- else -%}{%- capture abs_img %}{{ site_root }}{{ img_path }}{% endcapture -%}{%- endif -%}
 {%- assign modified = page.last_modified_at | default: page.date -%}
 {%- if fr -%}{%- assign team = "L'équipe BoosterStop" -%}{%- else -%}{%- assign team = "The BoosterStop team" -%}{%- endif -%}
@@ -229,7 +231,7 @@
       "url": "{{ abs_url }}",
       "headline": {{ page.title | strip_html | truncate: 110 | jsonify }},
       "description": {{ page.description | strip_html | strip | jsonify }},
-      "image": {"@type": "ImageObject", "url": "{{ abs_img }}"{% if page.image %}, "width": 1600, "height": 900{% endif %}},
+      "image": {"@type": "ImageObject", "url": "{{ abs_img }}"{% if page.image %}, "width": 1600, "height": 900{% else %}, "width": 1200, "height": 630{% endif %}},
       "datePublished": "{{ page.date | date_to_xmlschema }}",
       "dateModified": "{{ modified | date_to_xmlschema }}",
       "inLanguage": "{% if fr %}fr{% else %}en{% endif %}",

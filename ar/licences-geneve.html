@@ -6,8 +6,10 @@ page: licences-geneve
 <html lang="ar" dir="rtl">
 <head>
 {% include head.html %}
-<title>24 ترخيص TCG في أجهزة البيع لدينا | BoosterStop</title>
-<meta name="description" content="بوكيمون وون بيس وماجيك ويو-غي-أوه! وريفتباوند ولوركانا وغاندام و17 لعبة بطاقات أخرى في أجهزة BoosterStop، مع مخزون مباشر في جنيف.">
+{%- capture pg_titre -%}24 ترخيص TCG في أجهزة البيع لدينا | BoosterStop{%- endcapture -%}
+{%- capture pg_desc -%}بوكيمون وون بيس وماجيك ويو-غي-أوه! وريفتباوند ولوركانا وغاندام و17 لعبة بطاقات أخرى في أجهزة BoosterStop، مع مخزون مباشر في جنيف.{%- endcapture %}
+<title>{{ pg_titre }}</title>
+<meta name="description" content="{{ pg_desc }}">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -15,15 +17,14 @@ page: licences-geneve
 <meta property="og:title" content="24 ترخيص TCG، من بوكيمون إلى ريفتباوند">
 <meta property="og:description" content="من الكلاسيكيات (بوكيمون، ماجيك، ون بيس) إلى الأندر (Gundam، Riftbound، Cyberpunk TCG، Azuki TCG، Safir Cards)، كلها تُتابع مباشرة.">
 <meta property="og:url" content="https://boosterstop.com/ar/licences-geneve.html">
-<meta property="og:image" content="https://boosterstop.com/logo.png">
 <meta property="og:locale" content="ar_AE">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="24 ترخيص TCG، من بوكيمون إلى ريفتباوند">
 <meta name="twitter:description" content="بوكيمون وون بيس وماجيك ويو-غي-أوه! وريفتباوند ولوركانا وغاندام و17 لعبة بطاقات أخرى في أجهزة BoosterStop، مع مخزون مباشر في جنيف.">
-<meta name="twitter:image" content="https://boosterstop.com/logo.png">
 <link rel="stylesheet" href="/assets/catalogue.css?v={{ site.time | date: '%s' }}">
+{% include ld-page.html titre=pg_titre desc=pg_desc fil="nav_licences" %}
 </head>
 <body>
 
@@ -40,7 +41,7 @@ page: licences-geneve
     <div class="wrap">
       <span class="eyebrow">جنيف · أجهزة بيع TCG</span>
       <h1 class="hero-title"><span>كل التراخيص. </span><span class="accent">حتى الأقل شيوعاً.</span></h1>
-      <p class="hero-sub">بوكيمون وون بيس وماجيك، وأيضاً Gundam Card Game وRiftbound وCyberpunk TCG وSafir Cards. لكل ترخيص أدناه بطاقته الخاصة ومخزونه المباشر وزر طلب، في أجهزتنا في جنيف. <a style="color:var(--yellow);text-decoration:none" href="/sorties-tcg-geneve.html">اطلع على تقويم الإصدارات 2026-2027 &larr;</a></p>
+      <p class="hero-sub">بوكيمون وون بيس وماجيك، وأيضاً Gundam Card Game وRiftbound وCyberpunk TCG وSafir Cards. لكل ترخيص أدناه بطاقته الخاصة ومخزونه المباشر وزر طلب، في أجهزتنا في جنيف. <a style="color:var(--yellow);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px" href="/sorties-tcg-geneve.html">اطلع على تقويم الإصدارات 2026-2027 &larr;</a></p>
       <div class="hero-stats">
         <div class="hero-stat"><b>24</b><span>ترخيصاً نتابعه في جنيف</span></div>
 <div class="hero-stat"><b>10</b><span>تراخيص من الأقل شيوعاً</span></div>
@@ -742,7 +743,7 @@ page: licences-geneve
     <div class="category-head">
       <span class="kicker">بطاقات الرياضة</span>
       <h2>كرة القدم وكرة السلة والهوكي والفورمولا 1</h2>
-      <p>Topps وPanini وUpper Deck: التراخيص الرسمية لأكبر الدوريات والبطولات، في أجهزتنا في جنيف. <a style="color:var(--yellow);text-decoration:none" href="/cartes-topps-geneve.html">كل شيء عن Topps وتراخيصها الفرعية &larr;</a></p>
+      <p>Topps وPanini وUpper Deck: التراخيص الرسمية لأكبر الدوريات والبطولات، في أجهزتنا في جنيف. <a style="color:var(--yellow);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px" href="/cartes-topps-geneve.html">كل شيء عن Topps وتراخيصها الفرعية &larr;</a></p>
     </div>
     <div class="license-grid">
       <details class="lic" id="football" data-keywords="[&quot;football&quot;, &quot;match attax&quot;, &quot;adrenalyn&quot;, &quot;uefa&quot;, &quot;fifa&quot;, &quot;soccer&quot;]">

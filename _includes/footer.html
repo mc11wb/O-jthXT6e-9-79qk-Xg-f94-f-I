@@ -28,7 +28,9 @@
     {%- assign f_ch = site.data.machines | where: "pays", "ch" -%}
     {%- for m in f_ch %}{% if m.fichier %}
     {%- include machine.html id=m.id %}
-    <a href="{% include lien.html f=m.fichier %}">{{ mx_lieu }}</a>
+    {%- comment -%} deux machines dans la même commune (Carouge) : celle qui n'est pas à La Poste porte son nom complet {%- endcomment -%}
+    {%- assign f_meme = f_ch | where: "lieu", m.lieu -%}
+    <a href="{% include lien.html f=m.fichier %}">{% if f_meme.size > 1 and m.hote != "la-poste" %}{{ m.court }}{% else %}{{ mx_lieu }}{% endif %}</a>
     {%- endif %}{% endfor %}
     {%- if f_garde %}{% include machine.html id=f_garde %}{% endif %}
   </span>

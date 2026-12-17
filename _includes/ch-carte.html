@@ -1,0 +1,102 @@
+{%- comment -%}
+  CARTE SUISSE : cadrage et regroupement des points, pour l'accueil
+  (_includes/accueil-ch-script.html) et Stock Live (_includes/stock-ch-carte.html).
+  À placer dans un <script>, avant le code qui s'en sert. Pas de Liquid ici.
+
+  bsCarteSuisse({ map, el, barre, locs, markers, icone, etiquette, titre, clic })
+    map       la carte Google
+    el        son conteneur (pour la taille)
+    barre     le sélecteur de canton, s'il est posé sur la carte (marge du haut)
+    locs      les machines, dans l'ordre : { lat, lng, … }
+    markers   un point Google par machine, dans le même ordre
+    icone(ids), etiquette(ids), titre(ids)   aspect d'un point numéroté
+    clic(ids)                                clic sur un point numéroté
+  renvoie { vue(locs), cadrer(locs), regrouper() }.
+
+  cadrer(locs) centre la carte sur les machines données. Le calcul est fait ici
+  plutôt qu'avec fitBounds : la marge du haut tient compte du sélecteur, et le
+  zoom obtenu est connu tout de suite.
+
+  regrouper() remplace par un point numéroté les machines trop proches pour être
+  distinguées au zoom courant : sur la vue de toute la Suisse romande, les
+  machines genevoises tiennent dans une vingtaine de pixels. Dès que la carte
+  zoome, chaque machine retrouve son point (au zoom maximal, plus aucun groupe).
+
+  La vue d'ensemble demande environ 220 px de carte libre en hauteur pour rester
+  au zoom 8, celui de la carte belge ; avec moins, la carte dézoome d'un cran et
+  regroupe davantage. D'où les hauteurs de carte de assets/stock.css.
+{%- endcomment -%}
+function bsCarteSuisse(o) {
+  var groupes = [];       // points numérotés affichés
+  var SEUIL = 13;         // en pixels : en dessous, deux points se recouvrent presque entièrement
+  var ZOOM_MAX = 14;
+  function mx(lng) { return (lng + 180) / 360; }
+  function my(lat) { var s = Math.sin(lat * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); }
+
+  function vue(locs) {
+    var w = o.el.offsetWidth || 600, h = o.el.offsetHeight || 380;
+    // marges : sous le sélecteur quand il est posé sur la carte (ordinateur), sinon un simple bord
+    var pose = o.barre && window.getComputedStyle(o.barre).position === 'absolute';
+    // en bas, de quoi laisser libres le logo Google et la ligne de mentions de la carte
+    var haut = (pose ? o.barre.offsetTop + o.barre.offsetHeight : 0) + 18, cote = 28, bas = 28;
+    var x0 = 1, x1 = 0, y0 = 1, y1 = 0;
+    locs.forEach(function (l) {
+      x0 = Math.min(x0, mx(l.lng)); x1 = Math.max(x1, mx(l.lng));
+      y0 = Math.min(y0, my(l.lat)); y1 = Math.max(y1, my(l.lat));
+    });
+    var dispoW = Math.max(80, w - 2 * cote), dispoH = Math.max(80, h - haut - bas);
+    var z = ZOOM_MAX;
+    if (x1 > x0 || y1 > y0) {
+      z = Math.floor(Math.min(
+        Math.log(dispoW / 256 / Math.max(x1 - x0, 1e-9)) / Math.LN2,
+        Math.log(dispoH / 256 / Math.max(y1 - y0, 1e-9)) / Math.LN2));
+    }
+    z = Math.max(5, Math.min(ZOOM_MAX, z));
+    // les points sont centrés dans la zone libre, sous le sélecteur
+    var k = 256 * Math.pow(2, z);
+    var cy = (y0 + y1) / 2 - (haut - bas) / 2 / k;
+    var lat = (2 * Math.atan(Math.exp((0.5 - cy) * 2 * Math.PI)) - Math.PI / 2) * 180 / Math.PI;
+    return { zoom: z, center: { lat: lat, lng: (x0 + x1) / 2 * 360 - 180 } };
+  }
+
+  function regrouper(z) {
+    if (typeof z !== 'number') z = o.map.getZoom();
+    groupes.forEach(function (g) { g.setMap(null); });
+    groupes = [];
+    var k = 256 * Math.pow(2, z), n = o.locs.length, parent = [], i, j;
+    var px = o.locs.map(function (l) { return { x: mx(l.lng) * k, y: my(l.lat) * k }; });
+    for (i = 0; i < n; i++) parent[i] = i;
+    function racine(a) { while (parent[a] !== a) a = parent[a]; return a; }
+    for (i = 0; i < n; i++) {
+      for (j = i + 1; j < n; j++) {
+        var dx = px[i].x - px[j].x, dy = px[i].y - px[j].y;
+        if (z < ZOOM_MAX && dx * dx + dy * dy < SEUIL * SEUIL) parent[racine(i)] = racine(j);
+      }
+    }
+    var paquets = {};
+    for (i = 0; i < n; i++) { var r = racine(i); (paquets[r] = paquets[r] || []).push(i); }
+    Object.keys(paquets).forEach(function (cle) {
+      var ids = paquets[cle], seul = ids.length === 1;
+      ids.forEach(function (id) { if (o.markers[id]) o.markers[id].setVisible(seul); });
+      if (seul) return;
+      var lat = 0, lng = 0;
+      ids.forEach(function (id) { lat += o.locs[id].lat; lng += o.locs[id].lng; });
+      var mk = new google.maps.Marker({
+        position: { lat: lat / ids.length, lng: lng / ids.length }, map: o.map,
+        icon: o.icone(ids), label: o.etiquette(ids), title: o.titre(ids), zIndex: 500
+      });
+      mk.addListener('click', function () { o.clic(ids); });
+      groupes.push(mk);
+    });
+  }
+
+  function cadrer(locs) {
+    if (!locs.length) return;
+    var v = vue(locs);
+    o.map.setZoom(v.zoom);
+    o.map.setCenter(v.center);
+    regrouper(v.zoom);
+  }
+
+  return { vue: vue, cadrer: cadrer, regrouper: regrouper };
+}

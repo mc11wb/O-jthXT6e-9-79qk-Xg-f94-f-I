@@ -11,12 +11,43 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"></noscript>
+{%- comment -%}
+  CARTE DE PARTAGE (WhatsApp, iMessage, Discord, LinkedIn, X…) : une image
+  1200 × 630 par langue du site, dans assets/og/. Posée ici pour toutes les
+  pages, donc avant l'image propre à chaque page (logo ou photo de la machine),
+  que les réseaux ne proposent plus qu'en second choix. Les articles du blog
+  gardent la leur (_layouts/post.html). Pour refaire les cartes : même gabarit,
+  logo, photo de la machine et polices du site.
+{%- endcomment -%}
+{%- unless page.layout == "post" %}
+{%- assign og_l = "en" -%}
+{%- if page.lang == "fr" or page.lang == "nl" or page.lang == "ar" -%}{%- assign og_l = page.lang -%}{%- endif -%}
+{%- if og_l == "fr" -%}{%- assign og_alt = "Distributeur de cartes TCG BoosterStop : boosters Pokémon, One Piece et Magic scellés" -%}
+{%- elsif og_l == "nl" -%}{%- assign og_alt = "TCG-automaat van BoosterStop: verzegelde boosters van Pokémon, One Piece en Magic" -%}
+{%- elsif og_l == "ar" -%}{%- assign og_alt = "جهاز BoosterStop لبيع بطاقات TCG: عبوات بوكيمون وون بيس وماجيك مختومة" -%}
+{%- else -%}{%- assign og_alt = "BoosterStop TCG vending machine: sealed Pokémon, One Piece and Magic boosters" -%}{%- endif %}
+<meta property="og:image" content="{{ site.url }}/assets/og/boosterstop-{{ og_l }}.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ og_alt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ site.url }}/assets/og/boosterstop-{{ og_l }}.jpg">
+{%- endunless %}
+{%- comment -%} Aperçus larges et extraits sans limite dans Google ; s'ajoute à la balise robots de chaque page (index ou noindex) {%- endcomment %}
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+{%- comment -%}
+  POLICES : servies par le site (assets/fonts/, règles @font-face en tête de
+  assets/site.css, et assets/fonts-ar.css pour Cairo). Les deux fichiers dont la
+  page a besoin dès l'affichage sont préchargés ; en arabe, Cairo remplace
+  DM Sans et Bebas Neue.
+{%- endcomment -%}
 {%- if page.lang == "ar" %}
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts-ar.css?v={{ site.time | date: '%s' }}">
+{%- else %}
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bebas-neue-latin.woff2" crossorigin>
 {%- endif %}
 <link rel="stylesheet" href="/assets/site.css?v={{ site.time | date: '%s' }}">

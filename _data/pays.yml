@@ -2,6 +2,10 @@
 # statut: actif | bientot
 # Pour un article ciblé, mettre « pays: ch » (ou be, ae, fr, pt, at) dans son front matter :
 # l'encart s'ouvre sur ce pays. Sans « pays », l'article est généraliste (Suisse par défaut).
+# alerte: stock (pays annoncé seulement) : le lien « Être prévenu de l'ouverture » mène au
+# formulaire « Prévenez-moi » de Stock Live (stock.html?pays=<id>) au lieu de la page newsletter.
+# À mettre sur un pays qui a un onglet sur Stock Live mais pas de newsletter dans
+# _data/newsletter.yml (France, Portugal) ; à retirer le jour où sa newsletter existe.
 - id: ch
   dans: "en Suisse"
   fr: Suisse
@@ -28,12 +32,14 @@
   en: France
   drapeau: "🇫🇷"
   statut: bientot
+  alerte: stock
 - id: pt
   dans: "au Portugal"
   fr: Portugal
   en: Portugal
   drapeau: "🇵🇹"
   statut: bientot
+  alerte: stock
 - id: at
   dans: "en Autriche"
   fr: Autriche

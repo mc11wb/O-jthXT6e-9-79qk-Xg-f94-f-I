@@ -9,15 +9,6 @@
 {%- if page.lang == "nl" -%}{%- assign hb_sx = "_nl" -%}{%- elsif page.lang == "en" -%}{%- assign hb_sx = "_en" -%}{%- else -%}{%- assign hb_sx = "" -%}{%- endif -%}
 {%- capture hb_kc -%}court{{ hb_sx }}{%- endcapture -%}{%- capture hb_ka -%}adresse{{ hb_sx }}{%- endcapture -%}
 {%- assign hb_1 = hb_ms | first -%}
-<style>
-#panel-be a.smc-link { text-decoration: none; display: inline-block; }
-#panel-be .smc-right { gap: 8px; }
-#beFloors .slot { cursor: default; }
-#beMap { width: 100%; height: 100%; }
-#panel-be .be-stock-txt { max-width: 520px; margin: 26px auto 0; text-align: center; }
-#panel-be .smc-hours { color: #cfcce0; }
-#panel-be .smc-hours:empty { display: none; }
-</style>
 <div id="panel-be" style="display:none;">
   <div class="stats-bar">
     <div class="stat"><div class="stat-value">{{ hb_ms.size }}</div><div class="stat-label">{{ hb_t.sl_machines }}</div></div>

@@ -6,8 +6,10 @@ page: installer-un-distributeur
 <html lang="ar" dir="rtl">
 <head>
 {% include head.html %}
-<title>استضف جهاز بيع بطاقات TCG في مكانك | BoosterStop</title>
-<meta name="description" content="تدير متجراً أو مكان ألعاب أو موقعاً كثير الحركة؟ تركّب BoosterStop جهاز بيع بطاقات تداول في مكانك وتعيد تعبئته وتصونه. التركيب وإعادة التعبئة والصيانة علينا.">
+{%- capture pg_titre -%}استضف جهاز بيع بطاقات TCG في مكانك | BoosterStop{%- endcapture -%}
+{%- capture pg_desc -%}تدير متجراً أو مكان ألعاب أو موقعاً كثير الحركة؟ تركّب BoosterStop جهاز بيع بطاقات تداول في مكانك وتعيد تعبئته وتصونه. التركيب وإعادة التعبئة والصيانة علينا.{%- endcapture %}
+<title>{{ pg_titre }}</title>
+<meta name="description" content="{{ pg_desc }}">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -19,6 +21,7 @@ page: installer-un-distributeur
 <meta property="og:image" content="https://boosterstop.com/front%20transparent.png">
 <meta name="geo.region" content="CH-GE">
 <link rel="stylesheet" href="/assets/installer.css?v={{ site.time | date: '%s' }}">
+{% include ld-page.html titre=pg_titre desc=pg_desc fil="f_accueillir" %}
 </head>
 <body>
 {% include nav.html %}
@@ -35,7 +38,7 @@ page: installer-un-distributeur
 
 <div class="b2-ref"><p>أجهزتنا مركّبة في {{ rs_ge.size }} مواقع في كانتون جنيف، {{ rs_ge_poste.size }} منها داخل <strong>فروع البريد السويسري</strong>، وفي متاجر King Jouet في بقية سويسرا الناطقة بالفرنسية. اذهب لترى أحدها قبل أن تراسلنا: كل العناوين في <a href="/ar/distributeurs-geneve.html">صفحة الأجهزة</a>.</p></div>
 
-<div class="b2-ref b2-ref-loin"><p>مكانك خارج سويسرا وبلجيكا والإمارات؟ في الدول الأخرى، نبحث أولاً عن شركة محلية لتشغيل الأجهزة: راجع صفحة <a href="/ar/partenaire-local.html">الشريك المحلي</a> .</p></div>
+<div class="b2-ref b2-ref-loin"><p>مكانك خارج سويسرا وبلجيكا والإمارات؟ في الدول الأخرى، نبحث أولاً عن شركة محلية لتشغيل الأجهزة: راجع صفحة <a href="/ar/partenaire-local.html">الشريك المحلي</a>.</p></div>
 
 <section class="b2-sec">
   <h2>من يفعل ماذا</h2>

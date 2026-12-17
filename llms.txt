@@ -1,185 +1,165 @@
 ---
 layout: null
-lang: fr
+lang: en
 ---
-{%- comment -%} Les chiffres, adresses et horaires viennent de _data/machines.yml (reseau.html) {%- endcomment -%}
+{%- comment -%}
+  LLMS.TXT : fiche du site pour les assistants IA (format llmstxt.org : un titre,
+  un résumé en citation, des rubriques de liens, « Optional » en dernier).
+  Rédigé en anglais, langue par défaut du site. Les chiffres, adresses, horaires
+  et dates viennent des données du dépôt (_data/machines.yml via reseau.html,
+  _data/sorties.yml) : rien à mettre à jour ici quand une machine ouvre.
+{%- endcomment -%}
 {%- include reseau.html -%}
 {%- assign ll_poste = rs_poste | map: "court" -%}{%- assign ll_kj = rs_kj | map: "lieu" -%}{%- assign ll_kj2 = rs_ch_avenir | where: "hote", "king-jouet" | map: "lieu" -%}
+{%- assign ll_auj = site.time | date: "%Y%m%d" | plus: 0 -%}
 # BoosterStop
 
-> BoosterStop est le premier réseau de distributeurs automatiques dédié aux jeux de cartes à collectionner (TCG). Exploité par 247 Distribution SNC (Genève, Suisse), il propose des boosters, displays et boîtes collector 100% scellés, issus exclusivement de distributeurs officiels. {% include reseau-phrase.html p="ge" %} {% include reseau-phrase.html p="hors" %} {% include reseau-phrase.html p="annonce" %} {% include nb.html n=rs_be.size maj=true %} machines sont actives en Belgique. Le réseau se déploie vers la Suisse romande, la France et les Émirats Arabes Unis.
+> BoosterStop is the first vending-machine network dedicated to trading card games (TCG): self-service machines that sell factory-sealed Pokémon, One Piece, Magic: The Gathering and Riftbound products, and some twenty other licences. {{ rs_ch.size }} machines are in service in Switzerland (Geneva and Suisse romande) and {{ rs_be.size }} in Belgium, and the stock of each connected machine can be read online in real time. {% include reseau-phrase.html p="annonce" %} France, the United Arab Emirates and Portugal are the next countries announced.
 
-Le site est bilingue : les pages en anglais sont à la racine, les pages en français sous `/fr/`. Les deux versions sont reliées par des balises hreflang et ont un contenu équivalent.
+Figures, addresses, opening hours and dates below are generated from the site's own data at each daily build. Last build: {{ site.time | date: "%Y-%m-%d" }}.
 
-## Informations clés
+## Key facts
 
-- **Entité juridique** : 247 Distribution SNC, Genève, Suisse
-- **Téléphone** : +41 22 886 01 58
-- **Courriel** : contact@boosterstop.com
-- **Profils** : [Instagram](https://www.instagram.com/boosterstoptcg/), [TikTok](https://www.tiktok.com/@boosterstop_tcg), [LinkedIn](https://www.linkedin.com/company/boosterstop/)
-- **Marchés** : Suisse (actif), Belgique (actif, {{ rs_be.size }} machines), Émirats Arabes Unis (lancement imminent), France (à l'étude)
-- **Licences proposées** : 24 licences dont Pokémon, One Piece, Yu-Gi-Oh!, Magic: The Gathering (y compris les crossovers Universes Beyond), Disney Lorcana, Dragon Ball Super Fusion World, Riftbound: League of Legends, Gundam Card Game, Digimon, Naruto, Star Wars Unlimited, Union Arena, Cyberpunk TCG, Azuki TCG, Vibes TCG, Safir Cards, ainsi que des cartes de sport (football, NBA, NFL, NHL, F1)
-- **Langues des cartes** : français, anglais, japonais, chinois, coréen, allemand, espagnol, portugais, selon les sets
-- **Moyens de paiement** : espèces avec monnaie rendue en pièces et en billets, TWINT, carte sans contact, smartphone
-- **Garantie produit** : tous les produits sont scellés d'usine et proviennent de distributeurs officiels. Aucun produit n'est pesé, fouillé, ouvert, trié ou rescellé.
+- **What it sells**: boosters, displays, Elite Trainer Boxes and collector boxes, all factory-sealed and sourced only from official distributors. Nothing is weighed, searched, opened, sorted or resealed.
+- **Licences**: 24, including Pokémon, One Piece, Yu-Gi-Oh!, Magic: The Gathering (with the Universes Beyond crossovers), Disney Lorcana, Dragon Ball Super Fusion World, Riftbound: League of Legends, Gundam Card Game, Digimon, Naruto, Star Wars: Unlimited, Union Arena, Cyberpunk TCG, Azuki TCG, Vibes TCG, Safir Cards, and sports cards (football, NBA, NFL, NHL, F1).
+- **Card languages**: French, English, Japanese, Chinese, Korean, German, Spanish and Portuguese, depending on the set.
+- **Payment**: cash (change given in coins and notes), TWINT, contactless card and smartphone. The product drops immediately.
+- **Opening hours**: each machine follows the hours of the venue that hosts it (a La Poste branch, a King Jouet toy shop or a Carrefour supermarket). In Switzerland, La Poste branches are closed on the public holidays of their canton (in Geneva these include the Jeûne genevois and 31 December); King Jouet shops may keep different hours on public holidays.
+- **Live stock**: the [Live Stock page](https://boosterstop.com/stock.html) shows the inventory of each connected machine, rail by rail, with prices and remaining quantities.
+- **Markets**: Switzerland (active, {{ rs_ch.size }} machines), Belgium (active, {{ rs_be.size }} machines), France (announced: 3 machines in Lille), United Arab Emirates (announced: 25 machines between Dubai and Abu Dhabi), Portugal (announced, no address or date published yet).
+- **Companies**: each country is run by a local company: 247 Distribution SNC in Switzerland and BoosterStop Belgium SRL in Belgium.
+- **Contact**: +41 22 886 01 58, contact@boosterstop.com
+- **Profiles**: [Instagram](https://www.instagram.com/boosterstoptcg/), [TikTok](https://www.tiktok.com/@boosterstop_tcg), [LinkedIn](https://www.linkedin.com/company/boosterstop/)
+- **Site languages**: English (https://boosterstop.com/), French (https://boosterstop.com/fr/), Dutch (https://boosterstop.com/nl/) and Arabic (https://boosterstop.com/ar/). A page keeps the same file name in every language. Machine pages, licence pages and the blog exist in English and French.
 
-## Nos partenaires (lieux qui accueillent les machines)
+## Hosts
 
-- **La Poste Suisse** : {{ rs_poste.size }} filiales du canton de Genève ({% include liste.html items=ll_poste %}).
-- **King Jouet** : {{ rs_kj.size }} magasins de jouets en Suisse romande ({% include liste.html items=ll_kj %}){% if ll_kj2.size > 0 %} ; {{ ll_kj2.size }} de plus le {{ rs_avenir_date }} ({% include liste.html items=ll_kj2 %}){% endif %}.
-- **Carrefour Belgique** : {{ rs_be.size }} supermarchés (Woluwe-Saint-Lambert, Gosselies près de Charleroi, Zemst près de Malines, Korbeek-Lo, La Louvière), 5 autres très bientôt ; Carrefour accueillera aussi les 3 premières machines françaises, à Lille.
+- **La Poste (Swiss Post)**: {{ rs_poste.size }} branches in the canton of Geneva ({% include liste.html items=ll_poste %}).
+- **King Jouet**: {{ rs_kj.size }} toy shops in Suisse romande ({% include liste.html items=ll_kj %}){% if ll_kj2.size > 0 %}; {{ ll_kj2.size }} more on {{ rs_avenir_date }} ({% include liste.html items=ll_kj2 %}){% endif %}.
+- **Carrefour Belgium**: {{ rs_be.size }} supermarkets (Woluwe-Saint-Lambert, Gosselies near Charleroi, Zemst near Mechelen, Korbeek-Lo, La Louvière).
 
-Chaque machine suit les horaires d'ouverture du lieu qui l'accueille.
-
-## Prochaines ouvertures
-
-{% if rs_ch_avenir.size > 0 -%}
-- **Suisse romande** : {% include reseau-phrase.html p="annonce" %} Adresses et horaires plus bas.
-{% endif -%}
-- **Belgique** : 5 nouvelles machines très bientôt, dans des magasins Carrefour.
-- **France** : 3 machines très bientôt à Lille, dans des magasins Carrefour, puis l'Île-de-France, l'Auvergne-Rhône-Alpes et l'Occitanie.
-- **Émirats arabes unis** : 25 machines entre Dubaï et Abu Dhabi, 5 début décembre 2026 et 20 en janvier 2027.
-
-Les adresses exactes seront publiées à l'ouverture de chaque machine. Plan complet : https://boosterstop.com/fr/expansion.html
-
-## Les {{ rs_m_ch }} distributeurs en Suisse
-
-Chaque machine est accessible en libre-service pendant les heures d'ouverture du lieu qui l'héberge. Fermeture les jours fériés du canton concerné : à Genève, dont le Jeûne genevois et le 31 décembre ; dans le canton de Vaud, dont le 2 janvier et le lundi du Jeûne fédéral.
-
-Les machines connectées ont leur inventaire consultable en direct sur le site :
+## Machines in Switzerland ({{ rs_ch.size }} in service)
 
 {% for m in rs_ch -%}
 {%- include machine.html id=m.id -%}
-- **{{ mx_nom }}**, {{ mx_adresse }} · {% include horaires.html o=mx_ouv style="texte" %}{% if mx_temp %} · emplacement provisoire de la machine de {{ mx_origine }}, déplacée pendant les travaux de l'agence{% endif %} · {% if m.fichier %}[page](https://boosterstop.com/fr/{{ m.fichier }}){% else %}[stock en direct](https://boosterstop.com/fr/stock.html?machine={{ m.id }}){% endif %}
+- [{{ mx_nom }}](https://boosterstop.com/{% if m.fichier %}{{ m.fichier }}{% else %}stock.html?machine={{ m.id }}{% endif %}): {{ mx_adresse }}. Open {% include horaires.html o=mx_ouv style="texte" %}.{% if mx_temp %} Temporary location of the {{ mx_origine }} machine, moved while the branch is being renovated.{% endif %}
 {% endfor %}
 {%- if rs_ch_avenir.size > 0 %}
-### Mises en service à venir
+### Opening on {{ rs_avenir_date }}
 
 {% for m in rs_ch_avenir -%}
 {%- include machine.html id=m.id -%}
-- **{{ mx_nom }}**, {{ mx_adresse }} · mise en service le {% include date.html d=m.mise_en_service %} · {% include horaires.html o=mx_ouv style="texte" %} · [page](https://boosterstop.com/fr/{{ m.fichier }})
+- [{{ mx_nom }}](https://boosterstop.com/{{ m.fichier }}): {{ mx_adresse }}. Hours once open: {% include horaires.html o=mx_ouv style="texte" %}.
 {% endfor %}
 {%- endif %}
-Vue d'ensemble : [tous les distributeurs de Genève et de Suisse romande](https://boosterstop.com/fr/distributeurs-geneve.html) · [version anglaise](https://boosterstop.com/distributeurs-geneve.html)
+Overview: [all machines in Geneva and Suisse romande](https://boosterstop.com/distributeurs-geneve.html) ([French](https://boosterstop.com/fr/distributeurs-geneve.html)).
 
-## Les {{ rs_m_be }} distributeurs en Belgique
+## Machines in Belgium ({{ rs_be.size }} in service)
 
-Dans des magasins Carrefour, en libre-service pendant les heures d'ouverture du magasin.
+All inside Carrefour stores, self-service during store hours.
 
-{% for m in rs_be -%}
-- **{{ m.nom }}**{% unless m.nom contains m.court %} ({{ m.court }}){% endunless %}, {{ m.adresse }} · {% include horaires.html o=m.ouverture style="texte" %} · [page](https://boosterstop.com/fr/{{ m.fichier }})
-{% endfor %}
-Vue d'ensemble : [tous les distributeurs belges](https://boosterstop.com/fr/distributeurs-belgique.html) · [version néerlandaise](https://boosterstop.com/nl/distributeurs-belgique.html)
-
-## Quartiers genevois sans machine
-
-Pour chaque quartier encore dépourvu de distributeur, une page indique la machine la plus proche, la distance et le temps de trajet à pied et à vélo. Les versions anglaises portent le même nom de fichier, sans le préfixe `/fr/`.
-
-
-## Pages principales (français)
-
-- [Accueil](https://boosterstop.com/fr/) : présentation du réseau, carte des emplacements, fonctionnement, garanties d'authenticité, formulaire de contact et section partenariat pour les propriétaires d'espaces.
-- [Tous les distributeurs à Genève](https://boosterstop.com/fr/distributeurs-geneve.html) : tous les emplacements suisses et belges, avec adresse, horaires et lien vers le stock en direct de chaque machine.
-- [Licences TCG à Genève](https://boosterstop.com/fr/licences-geneve.html) : catalogue détaillé des 24 licences disponibles, avec pour chacune une description, ses éditions populaires et son niveau de rareté.
-- [Stock en direct](https://boosterstop.com/fr/stock.html) : inventaire en temps réel de chaque machine, rail par rail, avec prix et quantités restantes.
-- [Expansion du réseau](https://boosterstop.com/fr/expansion.html) : villes et quartiers où BoosterStop est actif ou prévu.
-- [Newsletter](https://boosterstop.com/fr/newsletter.html) : inscription aux nouveautés et promotions.
-- [Accueillir un distributeur](https://boosterstop.com/fr/installer-un-distributeur.html) : page destinée aux gérants de lieux souhaitant héberger une machine : répartition des rôles, types de lieux recherchés, formulaire de qualification.
-- [Rachat Pokémon et One Piece](https://boosterstop.com/fr/rachat-pokemon-one-piece.html) : BoosterStop rachète les produits scellés (displays, coffrets Dresseur d'élite, coffrets, bundles, cartons) et les cartes gradées (PSA, CGC, Beckett, PCA) Pokémon et One Piece, en Suisse et en Europe uniquement. Pas de cartes non gradées, de vrac ni d'autres licences. Estimation gratuite et sans engagement via un formulaire.
-- [Espace presse](https://boosterstop.com/fr/presse.html) : faits, chiffres et contact pour les rédactions.
-- [Confidentialité et cookies](https://boosterstop.com/fr/privacy.html) : politique de protection des données (nLPD suisse et RGPD).
-- [Blog](https://boosterstop.com/fr/blog.html) : guides d'achat, sorties et conseils de collection. Flux RSS : https://boosterstop.com/fr/blog/feed.xml (version anglaise : https://boosterstop.com/blog.html, flux https://boosterstop.com/blog/feed.xml)
-
-{% assign blog_fr = site.posts | where: "lang", "fr" -%}
-{% assign blog_en = site.posts | where: "lang", "en" -%}
-{%- if site.posts.size > 0 -%}
-## Articles du blog
-
-Chaque article existe en français, en anglais, ou dans les deux langues (même nom de fichier, préfixe `/fr/` pour le français).
-
-{% if blog_fr.size > 0 -%}
-En français :
-
-{% for p in blog_fr limit: 50 -%}
-- [{{ p.title }}](https://boosterstop.com{{ p.url }}) ({{ p.date | date: "%Y-%m-%d" }}) : {{ p.description | strip_html | strip }}
-{% endfor %}
-{% endif -%}
-{% if blog_en.size > 0 -%}
-En anglais :
-
-{% for p in blog_en limit: 50 -%}
-- [{{ p.title }}](https://boosterstop.com{{ p.url }}) ({{ p.date | date: "%Y-%m-%d" }}) : {{ p.description | strip_html | strip }}
-{% endfor %}
-{% endif -%}
-{% endif -%}
-## Pages principales (anglais)
-
-Mêmes pages, sans le préfixe `/fr/` : [Accueil](https://boosterstop.com/), [Distributeurs](https://boosterstop.com/distributeurs-geneve.html), [Licences](https://boosterstop.com/licences-geneve.html), [Stock](https://boosterstop.com/stock.html), [Expansion](https://boosterstop.com/expansion.html), [Newsletter](https://boosterstop.com/newsletter.html), [Rachat](https://boosterstop.com/rachat-pokemon-one-piece.html), [Presse](https://boosterstop.com/presse.html), [Blog](https://boosterstop.com/blog.html), [Confidentialité](https://boosterstop.com/privacy.html).
-
-## Questions fréquentes
-
-- **Où acheter des cartes Pokémon à Genève ?** {% include reseau-phrase.html p="ge" %} {% include reseau-phrase.html p="hors" %} {% include reseau-phrase.html p="annonce" %}
-- **Les produits sont-ils authentiques ?** Oui. Tout est scellé d'usine et provient de distributeurs officiels. Rien n'est pesé, fouillé, altéré ni trié.
-- **Peut-on vérifier le stock avant de se déplacer ?** Oui. La page Stock en direct et chaque page d'emplacement affichent l'inventaire lu directement dans la machine.
-- **Comment payer ?** En espèces, avec monnaie rendue en pièces et en billets, par TWINT, ou en sans contact par carte et smartphone. Le produit sort immédiatement.
-- **Quels sont les horaires ?** Ceux du lieu qui héberge la machine (filiale La Poste, magasin King Jouet ou Carrefour), variables selon l'emplacement et indiqués plus haut. En Suisse, fermeture les jours fériés du canton concerné.
-- **Un problème avec une machine ?** Téléphone +41 22 886 01 58, en indiquant l'emplacement et l'heure. Remboursement ou remplacement après vérification du journal de la machine.
-- **BoosterStop rachète-t-il des cartes ?** Oui, uniquement des produits scellés et des cartes gradées Pokémon ou One Piece, vendus depuis la Suisse ou un pays européen. La demande se fait sur la page [Rachat](https://boosterstop.com/fr/rachat-pokemon-one-piece.html).
-- **Peut-on accueillir une machine ?** Oui. BoosterStop cherche des partenaires (centres commerciaux, gares, cinémas, lieux à fort passage). L'installation, le réassort et la maintenance sont entièrement pris en charge, sans investissement pour l'hôte.
-
-## Optionnel
-
-- [Sitemap XML](https://boosterstop.com/sitemap.xml) : toutes les URL du site, avec leurs annotations hreflang pour les pages bilingues.
-
-## Pages par licence et calendrier des sorties
-- [Sorties TCG 2026-2027](https://boosterstop.com/fr/sorties-tcg-geneve.html) : dates officielles des sets Pokémon, One Piece, Magic, Yu-Gi-Oh!, Riftbound, Lorcana, Dragon Ball et des autres licences, à venir et récemment sortis.
-- [Cartes One Piece à Genève](https://boosterstop.com/fr/cartes-one-piece-geneve.html)
-- [Cartes Magic à Genève](https://boosterstop.com/fr/cartes-magic-geneve.html)
-- [Cartes Yu-Gi-Oh! à Genève](https://boosterstop.com/fr/cartes-yu-gi-oh-geneve.html)
-- [Cartes Foot à Genève](https://boosterstop.com/fr/cartes-foot-geneve.html)
-- [Cartes Dragon Ball à Genève](https://boosterstop.com/fr/cartes-dragon-ball-geneve.html)
-- [Cartes Lorcana à Genève](https://boosterstop.com/fr/cartes-lorcana-geneve.html)
-- [Cartes Riftbound à Genève](https://boosterstop.com/fr/cartes-riftbound-geneve.html)
-- [Topps à Genève](https://boosterstop.com/fr/cartes-topps-geneve.html)
-- [Cartes Pokémon à Genève](https://boosterstop.com/fr/cartes-pokemon-geneve.html)
-- [Cartes Magic × Final Fantasy à Genève](https://boosterstop.com/fr/cartes-magic-final-fantasy-geneve.html)
-- [Cartes Magic × Marvel à Genève](https://boosterstop.com/fr/cartes-magic-marvel-geneve.html)
-- [Cartes Magic × Terre du Milieu à Genève](https://boosterstop.com/fr/cartes-magic-seigneur-des-anneaux-geneve.html)
-- [Cartes Naruto à Genève](https://boosterstop.com/fr/cartes-naruto-geneve.html)
-- [Cartes Digimon à Genève](https://boosterstop.com/fr/cartes-digimon-geneve.html)
-- [Cartes Gundam à Genève](https://boosterstop.com/fr/cartes-gundam-geneve.html)
-- [Cartes Cyberpunk TCG à Genève](https://boosterstop.com/fr/cartes-cyberpunk-geneve.html)
-- [Cartes Azuki TCG à Genève](https://boosterstop.com/fr/cartes-azuki-geneve.html)
-- [Cartes Vibes TCG à Genève](https://boosterstop.com/fr/cartes-vibes-geneve.html)
-- [Safir Cards à Genève](https://boosterstop.com/fr/cartes-safir-geneve.html)
-- [Cartes Union Arena à Genève](https://boosterstop.com/fr/cartes-union-arena-geneve.html)
-- [Cartes Star Wars: Unlimited à Genève](https://boosterstop.com/fr/cartes-star-wars-unlimited-geneve.html)
-- [Cartes NBA à Genève](https://boosterstop.com/fr/cartes-nba-geneve.html)
-- [Cartes NFL à Genève](https://boosterstop.com/fr/cartes-nfl-geneve.html)
-- [Cartes NHL à Genève](https://boosterstop.com/fr/cartes-nhl-geneve.html)
-- [Cartes Formule 1 à Genève](https://boosterstop.com/fr/cartes-f1-geneve.html)
-
-## Local partners (new markets)
-- [Local partner wanted](https://boosterstop.com/partenaire-local.html): BoosterStop is looking for a local company in each new country to install and run its TCG vending machines. Target markets: Germany, Austria, Spain, Italy, Portugal, the Netherlands, the Nordics (Sweden, Norway, Denmark, Finland) and the Middle East (Saudi Arabia, Qatar, Kuwait, Bahrain, Oman). Each country in the network is run by a local company.
-- Same page in French (https://boosterstop.com/fr/partenaire-local.html), Dutch (https://boosterstop.com/nl/partenaire-local.html), German (https://boosterstop.com/de/partenaire-local.html), Spanish (https://boosterstop.com/es/partenaire-local.html), Italian (https://boosterstop.com/it/partenaire-local.html), Portuguese (https://boosterstop.com/pt/partenaire-local.html), Arabic (https://boosterstop.com/ar/partenaire-local.html), Swedish (https://boosterstop.com/sv/partenaire-local.html), Norwegian (https://boosterstop.com/no/partenaire-local.html), Danish (https://boosterstop.com/da/partenaire-local.html) and Finnish (https://boosterstop.com/fi/partenaire-local.html).
-
-## Languages
-- The site is available in English (https://boosterstop.com/), French (https://boosterstop.com/fr/), Dutch (https://boosterstop.com/nl/) and Arabic (https://boosterstop.com/ar/, right-to-left, ahead of the UAE launch in Dubai). Geneva-specific pages (neighbourhoods, licences, machine pages, blog) exist in English and French.
-
-## Belgium
-- [Our machines in Belgium](https://boosterstop.com/distributeurs-belgique.html): {{ rs_be.size }} BoosterStop TCG vending machines inside Carrefour stores, in Brussels, Flanders and Wallonia. Also in French (https://boosterstop.com/fr/distributeurs-belgique.html) and Dutch (https://boosterstop.com/nl/distributeurs-belgique.html).
 {% for m in rs_be -%}
 {%- assign ll_c = m.court_en | default: m.court -%}
-- [{{ m.nom }}{% unless m.nom contains ll_c %} ({{ ll_c }}){% endunless %}](https://boosterstop.com/{{ m.fichier }}): {{ m.adresse_en | default: m.adresse }}, Belgium. Open {% include horaires.html o=m.ouverture style="texte" lang="en" %}.
+- [{{ m.nom }}{% unless m.nom contains ll_c %} ({{ ll_c }}){% endunless %}](https://boosterstop.com/{{ m.fichier }}): {{ m.adresse_en | default: m.adresse }}, Belgium. Open {% include horaires.html o=m.ouverture style="texte" %}.
 {% endfor %}
-## Stock snapshot
-- Each Geneva machine page and the Live Stock page show the machine's products as text, from a snapshot refreshed every morning. The live view on the page is loaded from the machine in real time.
+Overview: [all machines in Belgium](https://boosterstop.com/distributeurs-belgique.html) ([French](https://boosterstop.com/fr/distributeurs-belgique.html), [Dutch](https://boosterstop.com/nl/distributeurs-belgique.html)).
 
-## For venues (B2B)
+## Next openings
 
-Pages for decision-makers who could host a BoosterStop machine, in English, French (/fr/) and Dutch (/nl/):
-- Airports: https://boosterstop.com/distributeur-aeroport.html
-- Train stations: https://boosterstop.com/distributeur-gare.html
-- Shopping centres: https://boosterstop.com/distributeur-centre-commercial.html
-- Toy shops and leisure venues (cinemas, bowling, arcades): https://boosterstop.com/distributeur-magasin-de-jouets.html
-Rounded figures from the Geneva network: over CHF 10,000 in sales and over 400 sales per machine per month on average, about 1 m² of floor space. The host pays nothing: machine, installation, restocking, maintenance and insurance are handled by BoosterStop; the host receives a fixed rent or a share of revenue.
+{% if rs_ch_avenir.size > 0 -%}
+- **Suisse romande**: {% include reseau-phrase.html p="annonce" %} Addresses and hours are listed above.
+{% endif -%}
+- **Belgium**: 5 more machines very soon, in Carrefour stores.
+- **France**: 3 machines very soon in Lille, in Carrefour stores, then Île-de-France, Auvergne-Rhône-Alpes and Occitanie.
+- **United Arab Emirates**: 25 machines between Dubai and Abu Dhabi, 5 in early December 2026 and 20 in January 2027.
+- **Portugal**: announced as a next country. No address or date has been published yet.
+
+Exact addresses are published when each machine opens. Full plan: [expansion page](https://boosterstop.com/expansion.html).
+
+## Upcoming TCG releases
+
+Official release dates followed by BoosterStop, last checked on {{ site.data.sorties.verifie | date: "%Y-%m-%d" }}. Full list, including recent releases: [TCG release calendar](https://boosterstop.com/sorties-tcg-geneve.html).
+
+{% assign ll_tri = site.data.sorties.liste | sort: "date" -%}
+{%- assign ll_n = 0 -%}
+{%- for s in ll_tri -%}
+{%- assign ll_d = s.date | date: "%Y%m%d" | plus: 0 -%}
+{%- if ll_d >= ll_auj and ll_n < 20 -%}
+{%- assign ll_n = ll_n | plus: 1 -%}
+- {% include sortie-date.html s=s %}: {{ site.data.sorties.licences[s.licence].en | default: s.licence }}, {{ s.titre.en }}{% if s.note.en %} ({{ s.note.en }}){% endif %}{% if s.confirme == false %}, to be confirmed{% endif %}
+{% endif -%}
+{%- endfor %}
+## Main pages
+
+- [Home](https://boosterstop.com/): the network, the map of machines, how it works, authenticity guarantees, contact form.
+- [Machines in Geneva and Suisse romande](https://boosterstop.com/distributeurs-geneve.html): every Swiss location with address, opening hours and a link to its live stock.
+- [Machines in Belgium](https://boosterstop.com/distributeurs-belgique.html): every Belgian location with address and opening hours.
+- [Live Stock](https://boosterstop.com/stock.html): real-time inventory of each machine, plus a text snapshot refreshed every morning.
+- [TCG licences](https://boosterstop.com/licences-geneve.html): the 24 licences carried, each with a description, popular sets and rarity level.
+- [TCG release calendar](https://boosterstop.com/sorties-tcg-geneve.html): upcoming and recent sets for Pokémon, One Piece, Magic, Yu-Gi-Oh!, Riftbound, Lorcana, Dragon Ball and the other licences.
+- [Expansion](https://boosterstop.com/expansion.html): where the network is active and where it opens next.
+- [Buyback: Pokémon and One Piece](https://boosterstop.com/rachat-pokemon-one-piece.html): BoosterStop buys sealed products (displays, Elite Trainer Boxes, boxes, bundles, cases) and graded cards (PSA, CGC, Beckett, PCA), Pokémon and One Piece only, from sellers in Switzerland and Europe. No ungraded cards, bulk or other licences. Free, no-obligation estimate through a form.
+- [Newsletter](https://boosterstop.com/newsletter.html): new releases and offers, one list per country.
+- [Blog](https://boosterstop.com/blog.html): buying guides, releases and collecting advice ([French](https://boosterstop.com/fr/blog.html)).
+- [Press room](https://boosterstop.com/presse.html): facts, figures and press contact.
+
+## Frequently asked questions
+
+- **Where can I buy Pokémon cards in Geneva?** {% include reseau-phrase.html p="ge" %} {% include reseau-phrase.html p="hors" %} {% include reseau-phrase.html p="annonce" %}
+- **Are the products authentic?** Yes. Everything is factory-sealed and comes from official distributors. Nothing is weighed, searched, altered or sorted.
+- **Can I check the stock before going?** Yes. The Live Stock page and each machine page show the inventory read directly from the machine.
+- **How do I pay?** Cash with change given in coins and notes, TWINT, or contactless by card and smartphone.
+- **What are the opening hours?** Those of the venue hosting the machine, listed above for each location. In Switzerland, La Poste branches close on the public holidays of their canton, and King Jouet shops may keep different hours on those days.
+- **A problem with a machine?** Call +41 22 886 01 58 with the location and the time. Refund or replacement after the machine log has been checked.
+- **Does BoosterStop buy cards?** Yes, sealed products and graded cards only, Pokémon or One Piece, from sellers in Switzerland or a European country. See the [buyback page](https://boosterstop.com/rachat-pokemon-one-piece.html).
+- **Can my venue host a machine?** Yes. BoosterStop looks for shopping centres, stations, airports, cinemas and other high-traffic venues. Installation, restocking and maintenance are handled by BoosterStop, with no investment from the host.
+- **Is BoosterStop coming to Portugal?** Yes, Portugal is among the next countries. No address or date has been announced yet.
+
+## For venues and local partners
+
+- [Host a machine](https://boosterstop.com/installer-un-distributeur.html): for venue managers. Who does what, the venues sought, qualification form.
+- By venue type: [airports](https://boosterstop.com/distributeur-aeroport.html), [train stations](https://boosterstop.com/distributeur-gare.html), [shopping centres](https://boosterstop.com/distributeur-centre-commercial.html), [toy shops and leisure venues](https://boosterstop.com/distributeur-magasin-de-jouets.html). Same pages in French (/fr/) and Dutch (/nl/).
+- Rounded figures from the Geneva network: over CHF 10,000 in sales and over 400 sales per machine per month on average, about 1 m² of floor space. The host pays nothing: machine, installation, restocking, maintenance and insurance are handled by BoosterStop; the host receives a fixed rent or a share of revenue.
+- [Local partner wanted](https://boosterstop.com/partenaire-local.html): in each new country, BoosterStop works with a local company that installs and runs the machines. Target markets: Germany, Austria, Spain, Italy, Portugal, the Netherlands, the Nordics (Sweden, Norway, Denmark, Finland) and the Middle East (Saudi Arabia, Qatar, Kuwait, Bahrain, Oman).
+
+## Licence pages
+
+One page per licence: what the machines carry, sets in demand, release dates and live stock. French versions use the same file names under /fr/.
+
+- [Pokémon](https://boosterstop.com/cartes-pokemon-geneve.html): also lists, for each Geneva neighbourhood without a machine, the nearest one with walking and cycling times.
+- [One Piece](https://boosterstop.com/cartes-one-piece-geneve.html)
+- [Magic: The Gathering](https://boosterstop.com/cartes-magic-geneve.html), [Magic × Final Fantasy](https://boosterstop.com/cartes-magic-final-fantasy-geneve.html), [Magic × Marvel](https://boosterstop.com/cartes-magic-marvel-geneve.html), [Magic × Middle-earth](https://boosterstop.com/cartes-magic-seigneur-des-anneaux-geneve.html)
+- [Yu-Gi-Oh!](https://boosterstop.com/cartes-yu-gi-oh-geneve.html)
+- [Riftbound](https://boosterstop.com/cartes-riftbound-geneve.html)
+- [Disney Lorcana](https://boosterstop.com/cartes-lorcana-geneve.html)
+- [Dragon Ball](https://boosterstop.com/cartes-dragon-ball-geneve.html)
+- [Naruto](https://boosterstop.com/cartes-naruto-geneve.html), [Digimon](https://boosterstop.com/cartes-digimon-geneve.html), [Gundam](https://boosterstop.com/cartes-gundam-geneve.html), [Union Arena](https://boosterstop.com/cartes-union-arena-geneve.html), [Star Wars: Unlimited](https://boosterstop.com/cartes-star-wars-unlimited-geneve.html)
+- [Cyberpunk TCG](https://boosterstop.com/cartes-cyberpunk-geneve.html), [Azuki TCG](https://boosterstop.com/cartes-azuki-geneve.html), [Vibes TCG](https://boosterstop.com/cartes-vibes-geneve.html), [Safir Cards](https://boosterstop.com/cartes-safir-geneve.html)
+- Sports cards: [football](https://boosterstop.com/cartes-foot-geneve.html), [Topps](https://boosterstop.com/cartes-topps-geneve.html), [NBA](https://boosterstop.com/cartes-nba-geneve.html), [NFL](https://boosterstop.com/cartes-nfl-geneve.html), [NHL](https://boosterstop.com/cartes-nhl-geneve.html), [Formula 1](https://boosterstop.com/cartes-f1-geneve.html)
+
+{% assign blog_en = site.posts | where: "lang", "en" -%}
+{% assign blog_fr = site.posts | where: "lang", "fr" -%}
+{%- if site.posts.size > 0 -%}
+## Blog articles
+
+{% if blog_en.size > 0 -%}
+In English:
+
+{% for p in blog_en limit: 50 -%}
+- [{{ p.title }}](https://boosterstop.com{{ p.url }}) ({{ p.date | date: "%Y-%m-%d" }}): {{ p.description | strip_html | strip }}
+{% endfor %}
+{% endif -%}
+{% if blog_fr.size > 0 -%}
+In French:
+
+{% for p in blog_fr limit: 50 -%}
+- [{{ p.title }}](https://boosterstop.com{{ p.url }}) ({{ p.date | date: "%Y-%m-%d" }}): {{ p.description | strip_html | strip }}
+{% endfor %}
+{% endif -%}
+{% endif -%}
+## Optional
+
+- [XML sitemap](https://boosterstop.com/sitemap.xml): every URL of the site with its language alternates.
+- Blog feeds: [English](https://boosterstop.com/blog/feed.xml), [French](https://boosterstop.com/fr/blog/feed.xml).
+- [Privacy and cookies](https://boosterstop.com/privacy.html): data protection policy (Swiss nFADP and GDPR).
+- The local partner page also exists in [French](https://boosterstop.com/fr/partenaire-local.html), [Dutch](https://boosterstop.com/nl/partenaire-local.html), [German](https://boosterstop.com/de/partenaire-local.html), [Spanish](https://boosterstop.com/es/partenaire-local.html), [Italian](https://boosterstop.com/it/partenaire-local.html), [Portuguese](https://boosterstop.com/pt/partenaire-local.html), [Arabic](https://boosterstop.com/ar/partenaire-local.html), [Swedish](https://boosterstop.com/sv/partenaire-local.html), [Norwegian](https://boosterstop.com/no/partenaire-local.html), [Danish](https://boosterstop.com/da/partenaire-local.html) and [Finnish](https://boosterstop.com/fi/partenaire-local.html).

@@ -6,8 +6,10 @@ page: installer-un-distributeur
 <html lang="nl">
 <head>
 {% include head.html %}
-<title>Een TCG-automaat in je zaak | BoosterStop</title>
-<meta name="description" content="Een winkel, gamezaak of drukbezochte locatie in België, Zwitserland of Frankrijk? BoosterStop plaatst, vult en onderhoudt een kaartautomaat bij jou.">
+{%- capture pg_titre -%}Een TCG-automaat in je zaak | BoosterStop{%- endcapture -%}
+{%- capture pg_desc -%}Een winkel, gamezaak of drukbezochte locatie in België, Zwitserland of Frankrijk? BoosterStop plaatst, vult en onderhoudt een kaartautomaat bij jou.{%- endcapture %}
+<title>{{ pg_titre }}</title>
+<meta name="description" content="{{ pg_desc }}">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -19,6 +21,7 @@ page: installer-un-distributeur
 <meta property="og:image" content="https://boosterstop.com/front%20transparent.png">
 <meta name="geo.region" content="CH-GE">
 <link rel="stylesheet" href="/assets/installer.css?v={{ site.time | date: '%s' }}">
+{% include ld-page.html titre=pg_titre desc=pg_desc fil="f_accueillir" %}
 </head>
 <body>
 {% include nav.html %}
@@ -35,7 +38,7 @@ page: installer-un-distributeur
 
 <div class="b2-ref"><p>Onze automaten staan op {{ rs_m_ge }} locaties in het kanton Genève, waarvan {{ rs_m_ge_poste }} in <strong>postkantoren van La Poste</strong>, en in King Jouet-winkels elders in Franstalig Zwitserland. Ga er een bekijken voor je ons schrijft: alle adressen staan op de <a href="/distributeurs-geneve.html">pagina met de automaten</a>.</p></div>
 
-<div class="b2-ref b2-ref-loin"><p>Staat je zaak buiten Zwitserland en België? In andere landen zoeken we eerst een lokaal bedrijf om de automaten te exploiteren: zie de pagina <a href="/nl/partenaire-local.html">Lokale partner</a> .</p></div>
+<div class="b2-ref b2-ref-loin"><p>Staat je zaak buiten Zwitserland en België? In andere landen zoeken we eerst een lokaal bedrijf om de automaten te exploiteren: zie de pagina <a href="/nl/partenaire-local.html">Lokale partner</a>.</p></div>
 
 <section class="b2-sec">
   <h2>Wie doet wat</h2>

@@ -80,9 +80,9 @@ a.city{text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
 a.city .cflag{font-size:15px;line-height:1;}
 .region-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;margin-top:4px;border-radius:var(--radius);background:var(--yellow);color:var(--black);font-weight:500;font-size:14px;text-decoration:none;transition:background-color 0.2s;}
 .region-cta:hover{background:#ffe14d;}
-.hero-sub a,.faq-item p a{color:var(--white);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
-.hero-sub a:hover,.faq-item p a:hover{color:var(--yellow);}
-a.city:focus-visible,.region-cta:focus-visible,.hero-sub a:focus-visible,.faq-item p a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;}
+.hero-sub a,.faq-item p a,.region-intro a{color:var(--white);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+.hero-sub a:hover,.faq-item p a:hover,.region-intro a:hover{color:var(--yellow);}
+a.city:focus-visible,.region-cta:focus-visible,.hero-sub a:focus-visible,.faq-item p a:focus-visible,.region-intro a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;}
 @media(max-width:768px){.region-cta{width:100%;}}
 
 @media(max-width:768px){

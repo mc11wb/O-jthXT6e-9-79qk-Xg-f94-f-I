@@ -34,7 +34,7 @@
   .hero-right picture { display: contents; }
   .hero-machine-img.mobile-img { display: none; }
   @keyframes floatMachine { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-  .hero-net { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 16px; margin: 0; padding: 0; border-top: 1px solid var(--gray-mid); position: relative; z-index: 2; }
+  .hero-net { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 14px; margin: 0; padding: 0; border-top: 1px solid var(--gray-mid); position: relative; z-index: 2; }
   .hero-net a { display: flex; align-items: center; gap: 12px; padding: 18px 0 22px; color: var(--white); text-decoration: none; }
   .hn-flag { font-size: 22px; line-height: 1; flex-shrink: 0; }
   .hn-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
@@ -56,7 +56,6 @@
   @media (min-width: 769px) and (max-width: 1024px) {
     .hero-net { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hero-net li:nth-child(n+3) { border-top: 1px solid var(--gray-mid); }
-    .hero-net li:last-child { grid-column: 1 / -1; }
     .hero-net a { padding: 14px 0; }
   }
   @media (max-width: 768px) {
@@ -73,7 +72,6 @@
     .hero-machine-img.mobile-img { display: block; margin: 0 auto; }
     .hero-net { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin-top: 32px; }
     .hero-net li:nth-child(n+3) { border-top: 1px solid var(--gray-mid); }
-    .hero-net li:last-child { grid-column: 1 / -1; }
     .hero-net a { padding: 14px 0; min-height: 64px; }
   }
 
@@ -89,7 +87,8 @@
 
   /* SECTION */
   section { padding: 100px 48px; max-width: 1100px; margin: 0 auto; }
-  .section-label { font-size: 11px; letter-spacing: 4px; color: var(--red); text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+  /* libellé de section : un <div> au-dessus d'un vrai titre, ou un <h2> quand la section n'a pas d'autre titre (Comment ça marche, Emplacements) */
+  .section-label { font-size: 11px; font-weight: 400; letter-spacing: 4px; color: var(--red); text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
   .section-label::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--red); }
 
   /* HOW IT WORKS */
@@ -135,9 +134,20 @@
 
   /* MAP TABS */
   .map-tabs { display: flex; gap: 2px; margin-top: 48px; }
+  /* onglet pays : drapeau, nom, état (« : Actif », « : Bientôt ») */
+  .mtb-flag { margin-inline-end: 7px; }
   .map-tab { background: var(--gray); border: 1px solid var(--gray-mid); border-bottom: none; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 12px 24px; cursor: pointer; transition: all 0.2s; border-radius: 2px 2px 0 0; }
   .map-tab:hover { color: var(--white); }
   .map-tab.active { background: var(--black); border-color: var(--red); color: var(--red); border-bottom: 1px solid var(--black); position: relative; z-index: 1; }
+  .map-tab:focus-visible { outline: 2px solid var(--yellow); outline-offset: -3px; }
+  /* tablette et téléphone : l'état (« : Actif », « : Bientôt ») devient une pastille dans le coin de l'onglet,
+     verte = en service, cercle jaune = bientôt ; le texte reste lu par les lecteurs d'écran */
+  @media (max-width: 1024px) {
+    .map-tab { position: relative; padding: 12px 22px 12px 16px; letter-spacing: 1px; white-space: nowrap; }
+    .mtb-state { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .map-tab::after { content: ""; position: absolute; top: 6px; inset-inline-end: 6px; width: 6px; height: 6px; border-radius: 50%; background: #22C55E; }
+    .map-tab.soon::after { background: transparent; box-shadow: inset 0 0 0 1.5px var(--yellow); }
+  }
   .map-panel { display: none; }
   .map-panel.active { display: block; }
   .map-wrapper { position: relative; border: 1px solid var(--gray-mid); border-radius: 0 var(--radius) var(--radius) var(--radius); overflow: hidden; height: 380px; }
@@ -157,7 +167,7 @@
   .map-city.active .map-city-n { background: rgba(232,24,60,0.18); color: var(--red); }
   @media (max-width: 768px) {
     .map-cities { top: 10px; inset-inline-start: 10px; inset-inline-end: 10px; gap: 5px; }
-    .map-city { font-size: 10px; letter-spacing: .6px; padding: 7px 8px; }
+    .map-city { font-size: 10px; letter-spacing: .6px; padding: 9px 9px; }
     .map-city-n { margin-inline-start: 5px; min-width: 16px; padding: 2px 4px; }
   }
 
@@ -166,7 +176,7 @@
   .map-location-item { display: flex; align-items: center; gap: 16px; padding: 16px 24px; border-top: 1px solid var(--gray-mid); transition: background 0.2s; }
   .map-location-item:first-child { border-top: none; }
   .map-location-item:hover { background: rgba(255,255,255,0.02); }
-  .map-location-item.incoming { opacity: 0.65; }
+  .map-location-item.incoming .map-location-name { color: var(--text-muted); }
   .map-location-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   .map-location-dot.live { background: var(--red); box-shadow: 0 0 6px rgba(232,24,60,0.6); animation: pulse 2s ease-in-out infinite; }
   .map-location-dot.incoming-dot { background: transparent; border: 1px dashed var(--text-muted); }
@@ -294,12 +304,20 @@
     .partner-hero { grid-template-columns: 1fr; gap: 40px; }
     .why-grid { grid-template-columns: 1fr 1fr; }
     .partner-checklist { grid-template-columns: 1fr; }
-    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    /* minmax(0, 1fr) et un titre qui suit la largeur de l'écran : un long mot (« samenwerken. ») ne pousse plus la section hors d'un écran de 320 px */
+    .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .contact-left h2 { font-size: clamp(40px, 14vw, 52px); }
     .contact-section { padding: 0 24px 80px; }
     .map-section-inner { padding: 0 24px; }
     .map-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .map-tabs::-webkit-scrollbar { display: none; }
-    .map-tab { font-size: 9px; padding: 8px 10px; white-space: nowrap; flex-shrink: 0; letter-spacing: 0.5px; }
+    /* téléphone : cinq pays sur une ligne, drapeau au-dessus du nom */
+    .map-tab { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 54px; padding: 9px 7px 7px; font-size: 10px; letter-spacing: 0.3px; }
+    .mtb-flag { margin: 0; font-size: 18px; line-height: 1; }
+    .map-location-item { padding: 12px 16px; gap: 14px; }
+    .map-location-name { font-size: 14px; }
+    .map-stock-link { font-size: 11px; letter-spacing: 1px; line-height: 1.3; padding: 8px 12px; margin-top: 7px; }
+    .map-coming-soon-msg { padding: 36px 20px; }
     .form-row { grid-template-columns: 1fr; }
   }
 

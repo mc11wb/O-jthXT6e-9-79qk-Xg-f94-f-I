@@ -1,0 +1,42 @@
+{%- comment -%}
+  DONNÉES STRUCTURÉES DE LA MARQUE : les nœuds Organization et WebSite, communs
+  aux quatre pages d'accueil. À placer dans un « @graph », suivi d'une virgule
+  s'il y a d'autres nœuds. Description dans la langue de la page. Chaque pays est
+  exploité par sa propre société (pied de page) : elles sont déclarées en
+  « subOrganization », sans raison sociale unique pour toute la marque.
+{%- endcomment -%}
+{%- assign lo_l = page.lang | default: "en" -%}
+{%- if lo_l == "fr" -%}{%- assign lo_desc = "Le premier réseau de distributeurs automatiques dédié aux jeux de cartes à collectionner (TCG) : boosters, displays et coffrets Pokémon, One Piece, Magic: The Gathering et Riftbound scellés d'usine, issus de distributeurs officiels, en libre-service. En service en Suisse et en Belgique, avec le stock de chaque machine consultable en direct." -%}
+{%- elsif lo_l == "nl" -%}{%- assign lo_desc = "Het eerste netwerk van automaten voor trading card games (TCG): fabrieksverzegelde boosters, displays en boxen van Pokémon, One Piece, Magic: The Gathering en Riftbound, van officiële distributeurs, in zelfbediening. In gebruik in België en Zwitserland, met de voorraad van elke automaat live online." -%}
+{%- elsif lo_l == "ar" -%}{%- assign lo_desc = "أول شبكة أجهزة بيع ذاتي مخصصة لبطاقات التداول (TCG): عبوات بوستر وصناديق ديسبلاي وصناديق مقتنيات من بوكيمون وون بيس وماجيك وريفتباوند، مختومة من المصنع ومن الموزعين الرسميين. تعمل في سويسرا وبلجيكا، مع مخزون كل جهاز مباشرة على الإنترنت." -%}
+{%- else -%}{%- assign lo_l = "en" -%}{%- assign lo_desc = "The first vending-machine network dedicated to trading card games (TCG): factory-sealed Pokémon, One Piece, Magic: The Gathering and Riftbound boosters, displays and boxes from official distributors, self-service. In service in Switzerland and Belgium, with each machine's stock readable live online." -%}{%- endif -%}
+    {
+      "@type": "Organization",
+      "@id": "{{ site.url }}/#organization",
+      "name": "BoosterStop",
+      "url": "{{ site.url }}/",
+      "logo": { "@type": "ImageObject", "url": "{{ site.url }}/logo.png", "width": 3851, "height": 483 },
+      "image": "{{ site.url }}/assets/og/boosterstop-{{ lo_l }}.jpg",
+      "description": {{ lo_desc | jsonify }},
+      "email": "contact@boosterstop.com",
+      "telephone": "+41 22 886 01 58",
+      "contactPoint": { "@type": "ContactPoint", "contactType": "customer service", "telephone": "+41 22 886 01 58", "email": "contact@boosterstop.com" },
+      "areaServed": ["Switzerland", "Belgium", "France", "United Arab Emirates"],
+      "subOrganization": [
+        { "@type": "Organization", "name": "247 Distribution SNC", "areaServed": "Switzerland" },
+        { "@type": "Organization", "name": "BoosterStop Belgium SRL", "areaServed": "Belgium" }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/boosterstoptcg/",
+        "https://www.tiktok.com/@boosterstop_tcg",
+        "https://www.linkedin.com/company/boosterstop/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}/",
+      "name": "BoosterStop",
+      "publisher": { "@id": "{{ site.url }}/#organization" },
+      "inLanguage": ["en", "fr", "nl", "ar"]
+    }

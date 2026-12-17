@@ -31,7 +31,7 @@ en:
   m_partenaire: Partner
   m_contact: Contact
   cookie_txt: "We use cookies to run maps &amp; forms and to improve your experience. You can accept or keep only what's essential."
-  cookie_plus: Learn more
+  cookie_plus: Privacy policy
   cookie_ess: Essential only
   cookie_ok: Accept all
   trustpilot: trustpilot_en
@@ -79,7 +79,7 @@ fr:
   m_partenaire: Partenaire
   m_contact: Contact
   cookie_txt: "Nous utilisons des cookies pour les cartes et formulaires et pour améliorer votre expérience. Vous pouvez accepter ou ne garder que l'essentiel."
-  cookie_plus: En savoir plus
+  cookie_plus: Politique de confidentialité
   cookie_ess: Essentiels
   cookie_ok: Tout accepter
   trustpilot: trustpilot_fr
@@ -127,7 +127,7 @@ nl:
   m_partenaire: Partner
   m_contact: Contact
   cookie_txt: "We gebruiken cookies voor kaarten en formulieren en om je ervaring te verbeteren. Je kunt alles accepteren of alleen het noodzakelijke bewaren."
-  cookie_plus: Meer info
+  cookie_plus: Privacybeleid
   cookie_ess: Alleen noodzakelijk
   cookie_ok: Alles accepteren
   trustpilot: trustpilot_en
@@ -175,7 +175,7 @@ ar:
   m_partenaire: شريك
   m_contact: تواصل
   cookie_txt: "نستخدم ملفات تعريف الارتباط لتشغيل الخرائط والنماذج ولتحسين تجربتك. يمكنك القبول أو الاكتفاء بالأساسي."
-  cookie_plus: اعرف المزيد
+  cookie_plus: سياسة الخصوصية
   cookie_ess: الأساسي فقط
   cookie_ok: قبول الكل
   trustpilot: trustpilot_en

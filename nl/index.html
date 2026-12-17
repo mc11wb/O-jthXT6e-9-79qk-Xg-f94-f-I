@@ -7,7 +7,7 @@ page: index
 <head>
 {% include head.html %}
 <title>TCG-automaten in België en Zwitserland | BoosterStop</title>
-<meta name="description" content="Verzegelde Pokémon-, One Piece-, Magic- en Riftbound-boosters uit automaten in heel België en in Zwitserland, met live voorraad. Binnenkort Frankrijk en de VAE.">
+<meta name="description" content="Verzegelde Pokémon-, One Piece-, Magic- en Riftbound-boosters uit automaten in België en Zwitserland, met live voorraad. Binnenkort Frankrijk, VAE en Portugal.">
 <meta name="keywords" content="TCG vending machine, Geneva, Pokémon boosters Geneva, Japanese Pokémon cards Geneva, Chinese Pokémon cards, One Piece card game, Magic the Gathering, Disney Lorcana, Yu-Gi-Oh, trading card games Switzerland, distributeur cartes Genève, cartes japonaises Genève, sealed boosters">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
@@ -17,16 +17,14 @@ page: index
 <meta property="og:title" content="BoosterStop: TCG-automaten in België en Zwitserland">
 <meta property="og:description" content="Fabrieksverzegelde boosters, displays en verzamelboxen van officiële distributeurs, in {{ rs_be.size }} automaten in België en {{ rs_ch.size }} in Zwitserland. Live voorraad online.">
 <meta property="og:url" content="https://boosterstop.com/nl/">
-<meta property="og:image" content="https://boosterstop.com/logo.png">
 <meta property="og:locale" content="nl_BE">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BoosterStop: TCG-automaten in België en Zwitserland">
-<meta name="twitter:description" content="Verzegelde Pokémon-, One Piece-, Magic- en Riftbound-boosters uit automaten in heel België en in Zwitserland, met live voorraad. Binnenkort Frankrijk en de VAE.">
-<meta name="twitter:image" content="https://boosterstop.com/logo.png">
-<link rel="preload" as="image" href="/assets/hero-machine.avif" type="image/avif" fetchpriority="high">
+<meta name="twitter:description" content="Verzegelde Pokémon-, One Piece-, Magic- en Riftbound-boosters uit automaten in België en Zwitserland, met live voorraad. Binnenkort Frankrijk, VAE en Portugal.">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/hero-machine-400.avif 400w, /assets/hero-machine.avif 605w" imagesizes="(max-width: 768px) 50vw, (max-width: 1024px) 300px, 380px" fetchpriority="high">
 <link rel="stylesheet" href="/assets/accueil.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
@@ -43,7 +41,7 @@ page: index
 <div class="hero">
   <div class="hero-left">
     <h1 class="hero-h1"><span>TCG-automaten</span> <span>in België</span></h1>
-    <p class="hero-body">Fabrieksverzegelde boosters, displays en verzamelboxen van officiële distributeurs. Vandaag in heel België, in Genève en in Franstalig Zwitserland, binnenkort ook in Frankrijk en drie emiraten van de VAE.</p>
+    <p class="hero-body">Fabrieksverzegelde boosters, displays en verzamelboxen van officiële distributeurs. Vandaag in heel België, in Genève en in Franstalig Zwitserland, binnenkort ook in Frankrijk, Portugal en drie emiraten van de VAE.</p>
     <div class="hero-ctas">
       <a class="hero-btn hero-btn-main" href="/nl/stock.html">Bekijk de live voorraad</a>
       <a class="hero-btn hero-btn-alt" href="#where">Vind een automaat</a>
@@ -63,8 +61,8 @@ page: index
   <div class="hero-right">
   <span id="machine" style="position:absolute;top:50%;left:0;width:1px;height:1px;"></span>
     <div class="hero-machine-glow"></div>
-    <picture><source srcset="/assets/hero-machine.avif" type="image/avif"><source srcset="/assets/hero-machine.webp" type="image/webp"><img class="hero-machine-img desktop-img" src="/front%20transparent.png" alt="BoosterStop-automaat" width="605" height="900" fetchpriority="high" decoding="async"></picture>
-    <picture><source srcset="/assets/hero-machine.avif" type="image/avif"><source srcset="/assets/hero-machine.webp" type="image/webp"><img class="hero-machine-img mobile-img" src="/front%20transparent.png" alt="BoosterStop-automaat" width="605" height="900" fetchpriority="high" decoding="async"></picture>
+    <picture><source srcset="/assets/hero-machine-400.avif 400w, /assets/hero-machine.avif 605w" sizes="(max-width: 768px) 50vw, (max-width: 1024px) 300px, 380px" type="image/avif"><source srcset="/assets/hero-machine-400.webp 400w, /assets/hero-machine.webp 605w" sizes="(max-width: 768px) 50vw, (max-width: 1024px) 300px, 380px" type="image/webp"><img class="hero-machine-img desktop-img" src="/front%20transparent.png" alt="BoosterStop-automaat" width="605" height="900" fetchpriority="high" decoding="async"></picture>
+    <picture><source srcset="/assets/hero-machine-400.avif 400w, /assets/hero-machine.avif 605w" sizes="(max-width: 768px) 50vw, (max-width: 1024px) 300px, 380px" type="image/avif"><source srcset="/assets/hero-machine-400.webp 400w, /assets/hero-machine.webp 605w" sizes="(max-width: 768px) 50vw, (max-width: 1024px) 300px, 380px" type="image/webp"><img class="hero-machine-img mobile-img" src="/front%20transparent.png" alt="BoosterStop-automaat" width="605" height="900" fetchpriority="high" decoding="async"></picture>
     <div class="booster-anim" id="boosterAnim">
       <img src="/Booster.png" alt="Booster" width="180" height="240" loading="lazy" decoding="async">
     </div>
@@ -74,13 +72,14 @@ page: index
     <li><a href="/nl/expansion.html#belgique"><span class="hn-flag" aria-hidden="true">🇧🇪</span><span class="hn-txt"><span class="hn-name">België</span><span class="hn-status live">{{ rs_be.size }} automaten</span></span></a></li>
     <li><a href="/nl/expansion.html#france"><span class="hn-flag" aria-hidden="true">🇫🇷</span><span class="hn-txt"><span class="hn-name">Frankrijk</span><span class="hn-status">Binnenkort</span></span></a></li>
     <li><a href="/nl/expansion.html#uae"><span class="hn-flag" aria-hidden="true">🇦🇪</span><span class="hn-txt"><span class="hn-name">Emiraten</span><span class="hn-status">3 emiraten, binnenkort</span></span></a></li>
+    <li><a href="/nl/expansion.html#portugal"><span class="hn-flag" aria-hidden="true">🇵🇹</span><span class="hn-txt"><span class="hn-name">Portugal</span><span class="hn-status">Binnenkort</span></span></a></li>
     <li><a href="/nl/partenaire-local.html"><span class="hn-flag" aria-hidden="true">🌍</span><span class="hn-txt"><span class="hn-name">Jouw land?</span><span class="hn-status">Partner gezocht</span></span></a></li>
   </ul>
 </div>
 
 <!-- HOW IT WORKS -->
 <section id="concept" class="fade-in">
-  <div class="section-label">Zo werkt het</div>
+  <h2 class="section-label">Zo werkt het</h2>
   <div class="how-grid">
     <div class="how-card">
       <div class="how-number">01</div>
@@ -146,13 +145,14 @@ page: index
 <!-- MAP -->
 <div class="map-section fade-in" id="where">
   <div class="map-section-inner">
-    <div class="section-label">Locaties</div>
+    <h2 class="section-label">Locaties</h2>
 
     <div class="map-tabs">
-      <button class="map-tab active" onclick="switchTab('geneva')">🇨🇭 Zwitserland: Actief</button>
-      <button class="map-tab" onclick="switchTab('belgium')">🇧🇪 België: Actief</button>
-      <button class="map-tab" onclick="switchTab('france')">🇫🇷 Frankrijk: Binnenkort</button>
-      <button class="map-tab" onclick="switchTab('uae')">🇦🇪 Emiraten: Binnenkort</button>
+      <button type="button" class="map-tab active" onclick="switchTab('geneva')"><span class="mtb-flag" aria-hidden="true">🇨🇭</span><span class="mtb-name">Zwitserland</span><span class="mtb-state">: Actief</span></button>
+      <button type="button" class="map-tab" onclick="switchTab('belgium')"><span class="mtb-flag" aria-hidden="true">🇧🇪</span><span class="mtb-name">België</span><span class="mtb-state">: Actief</span></button>
+      <button type="button" class="map-tab soon" onclick="switchTab('france')"><span class="mtb-flag" aria-hidden="true">🇫🇷</span><span class="mtb-name">Frankrijk</span><span class="mtb-state">: Binnenkort</span></button>
+      <button type="button" class="map-tab soon" onclick="switchTab('uae')"><span class="mtb-flag" aria-hidden="true">🇦🇪</span><span class="mtb-name">Emiraten</span><span class="mtb-state">: Binnenkort</span></button>
+      <button type="button" class="map-tab soon" onclick="switchTab('portugal')"><span class="mtb-flag" aria-hidden="true">🇵🇹</span><span class="mtb-name">Portugal</span><span class="mtb-state">: Binnenkort</span></button>
     </div>
 
     <!-- GENEVA -->
@@ -164,7 +164,7 @@ page: index
           <div class="map-location-dot incoming-dot"></div>
           <div>
             <div class="map-location-name">Volgende openingen</div>
-            <a href="/nl/expansion.html" class="map-stock-link">🌍 Alle geplande steden: Franstalig Zwitserland, Frankrijk, België, Emiraten</a>
+            <a href="/nl/expansion.html" class="map-stock-link">🌍 Alle geplande steden: Franstalig Zwitserland, België, Frankrijk, Emiraten, Portugal</a>
           </div>
         </div>
       </div>
@@ -224,6 +224,17 @@ page: index
         <div class="coming-soon-title">Emiraten: 25 automaten</div>
         <div class="coming-soon-sub">5 automaten begin december, daarna nog 20 in januari, tussen Dubai en Abu Dhabi.</div>
         <a href="/nl/expansion.html#uae" class="map-stock-link">🌍 Dubai, Abu Dhabi, Sharjah… bekijk het plan</a>
+      </div>
+    </div>
+
+    <!-- PORTUGAL : pays annoncé, ni ville ni date pour l'instant -->
+    <div class="map-panel" id="tab-portugal">
+      <div class="map-wrapper"><div id="map-portugal"></div></div>
+      <div class="map-coming-soon-msg">
+        <div class="coming-soon-icon">🇵🇹</div>
+        <div class="coming-soon-title">Portugal: binnenkort</div>
+        <div class="coming-soon-sub">BoosterStop bereidt zijn komst naar Portugal voor. Laat ons weten welke stad als eerste aan de beurt moet komen.</div>
+        <a href="/nl/expansion.html#portugal" class="map-stock-link">🌍 Lissabon, Porto, Braga… bekijk de steden</a>
       </div>
     </div>
 
@@ -310,7 +321,7 @@ page: index
     </details>
     <details class="faq-item">
       <summary>Waar openen de volgende BoosterStop-automaten?</summary>
-      <div class="faq-a">{% include reseau-phrase.html p="annonce" %}{% if rs_prochaines.size > 0 %} {% endif %}Binnenkort komen er vijf nieuwe automaten bij in Carrefour-winkels in België, en drie in Lille, ook bij Carrefour. Île-de-France, Auvergne-Rhône-Alpes en Occitanie volgen kort daarna. In de Verenigde Arabische Emiraten openen 25 automaten tussen Dubai en Abu Dhabi: 5 begin december en nog 20 in januari. Alle geplande steden staan op de <a href="{% include lien.html f="expansion.html" %}">uitbreidingspagina</a>.</div>
+      <div class="faq-a">{% include reseau-phrase.html p="annonce" %}{% if rs_prochaines.size > 0 %}{{ " " }}{% endif %}Binnenkort komen er vijf nieuwe automaten bij in Carrefour-winkels in België, en drie in Lille, ook bij Carrefour. Île-de-France, Auvergne-Rhône-Alpes en Occitanie volgen kort daarna. In de Verenigde Arabische Emiraten openen 25 automaten tussen Dubai en Abu Dhabi: 5 begin december en nog 20 in januari. Ook Portugal hoort bij de volgende openingen. Alle geplande steden staan op de <a href="{% include lien.html f="expansion.html" %}">uitbreidingspagina</a>.</div>
     </details>
     <details class="faq-item">
       <summary>Welke spellen vind ik in de automaten?</summary>
@@ -371,7 +382,7 @@ page: index
       "name": "Waar openen de volgende BoosterStop-automaten?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "{% include reseau-phrase.html p="annonce" %}{% if rs_prochaines.size > 0 %} {% endif %}Binnenkort komen er vijf nieuwe automaten bij in Carrefour-winkels in België, en drie in Lille, ook bij Carrefour. Île-de-France, Auvergne-Rhône-Alpes en Occitanie volgen kort daarna. In de Verenigde Arabische Emiraten openen 25 automaten tussen Dubai en Abu Dhabi: 5 begin december en nog 20 in januari. Alle geplande steden staan op de uitbreidingspagina."
+        "text": "{% include reseau-phrase.html p="annonce" %}{% if rs_prochaines.size > 0 %}{{ " " }}{% endif %}Binnenkort komen er vijf nieuwe automaten bij in Carrefour-winkels in België, en drie in Lille, ook bij Carrefour. Île-de-France, Auvergne-Rhône-Alpes en Occitanie volgen kort daarna. In de Verenigde Arabische Emiraten openen 25 automaten tussen Dubai en Abu Dhabi: 5 begin december en nog 20 in januari. Ook Portugal hoort bij de volgende openingen. Alle geplande steden staan op de uitbreidingspagina."
       }
     },
     {
@@ -515,6 +526,8 @@ function switchTab(tab) {
   document.querySelectorAll('.map-panel').forEach(p => p.classList.remove('active'));
   document.querySelector('[onclick="switchTab(\'' + tab + '\')"]').classList.add('active');
   document.getElementById('tab-' + tab).classList.add('active');
+  /* la carte d'un pays n'est créée qu'à l'ouverture de son onglet ; la carte suisse est recadrée si elle était masquée */
+  if (window.bsCarteOnglet) window.bsCarteOnglet(tab);
 }
 </script>
 <script>
@@ -675,66 +688,6 @@ let gMarkersRef = [];
 
 {% include accueil-ch-script.html %}
 
-/* ---------- Sélecteur de canton ----------
-   La zone vient de GENEVA_LOCATIONS (zone = canton de la machine).
-   Le bouton cadre la carte et ne garde que les lignes de la ville. */
-let bsZone = 'ge';
-function bsZoneOf(loc) { return (loc && loc.zone) || 'ge'; }
-function setCity(zone) {
-  bsZone = zone;
-  document.querySelectorAll('#tab-geneva .map-city').forEach(function(b) {
-    const on = b.getAttribute('data-zone') === zone;
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
-  let first = true;
-  document.querySelectorAll('#tab-geneva .map-location-item').forEach(function(it) {
-    const iz = it.getAttribute('data-zone') || 'ge';
-    const show = iz === zone || iz === 'all';
-    it.hidden = !show;
-    it.classList.toggle('first-vis', show && first);
-    if (show) first = false;
-  });
-  if (typeof google === 'undefined' || !gMapRef) return;
-  const inZone = GENEVA_LOCATIONS.filter(function(loc) { return bsZoneOf(loc) === zone; });
-  if (!inZone.length) return;
-  if (inZone.length === 1) {
-    gMapRef.setCenter({ lat: inZone[0].lat, lng: inZone[0].lng });
-    gMapRef.setZoom(14);
-  } else {
-    const b = new google.maps.LatLngBounds();
-    inZone.forEach(function(loc) { b.extend({ lat: loc.lat, lng: loc.lng }); });
-    gMapRef.fitBounds(b, 56);
-  }
-}
-(function() {
-  function initCities() {
-    document.querySelectorAll('#tab-geneva [data-zone-count]').forEach(function(s) {
-      const z = s.getAttribute('data-zone-count');
-      s.textContent = GENEVA_LOCATIONS.filter(function(loc) { return bsZoneOf(loc) === z; }).length;
-    });
-    setCity(bsZone);
-  }
-  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initCities); } else { initCities(); }
-})();
-
-function openPopupByIndex(i) {
-  // Machine dans l'autre ville : on bascule d'abord le sélecteur
-  if (GENEVA_LOCATIONS[i] && bsZoneOf(GENEVA_LOCATIONS[i]) !== bsZone) setCity(bsZoneOf(GENEVA_LOCATIONS[i]));
-  // Scroll to map section first
-  const mapSection = document.getElementById('where');
-  if (mapSection) {
-    mapSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  // Wait for scroll then open popup
-  setTimeout(function() {
-    if (!gMapRef || !gMarkersRef[i]) return;
-    google.maps.event.trigger(gMarkersRef[i], 'click');
-    gMapRef.panTo(gMarkersRef[i].getPosition());
-  }, 600);
-}
-
-// Override initMap to store refs
 // Machines belges (carte de l'onglet Belgique), depuis _data/machines.yml
 const BE_LOCATIONS = [
 {%- for m in site.data.machines %}{% if m.pays == "be" %}
@@ -761,10 +714,9 @@ window.initMap = function() {
 
   const genevaLocations = GENEVA_LOCATIONS;
 
-  let activeInfo = null;
-
+  // vue de départ : toute la Suisse romande (le cadrage exact est fait par bsCarteInit)
   gMapRef = new google.maps.Map(document.getElementById('map-geneva'), {
-    zoom: 12, center: { lat: 46.1955, lng: 6.1430 },
+    zoom: 8, center: { lat: 46.6, lng: 6.62 },
     disableDefaultUI: true, gestureHandling: 'none', styles: darkStyles
   });
 
@@ -775,7 +727,7 @@ window.initMap = function() {
       icon: bsMarkerIcon(loc)
     });
     marker.addListener('click', function() {
-      if (activeInfo) activeInfo.close();
+      if (bsInfo) bsInfo.close();
       const soon = bsIsSoon(loc);
       const popBadge = soon ? (currentLang==='fr'?'Bientôt disponible':'Binnenkort') : 'BoosterStop TCG';
       const popHead = '<div class="bs-popup"><div class="bs-popup-badge' + (soon ? ' soon' : '') + '">' + popBadge + '</div><div class="bs-popup-name">' + loc.name + '</div><div class="bs-popup-addr">' + loc.addr + '</div>';
@@ -783,59 +735,81 @@ window.initMap = function() {
         ? '<div class="bs-popup-hours">' + loc.hours + '<span class="bs-popup-soon-date">' + window.bsChTexte(loc.id) + '</span></div>'
         : '<div class="bs-popup-hours">' + loc.hours + '</div><a href="/nl/stock.html?machine=' + loc.id + '" class="bs-popup-stock-btn" target="_self">📦 ' + (currentLang==='fr'?'Voir le stock':'Bekijk de voorraad') + ' →</a>'
           + (BS_GOOGLE_REVIEW[loc.name] ? '<a href="' + BS_GOOGLE_REVIEW[loc.name] + (BS_GOOGLE_REVIEW[loc.name].indexOf('?') > -1 ? '&hl=' + (currentLang==='fr'?'fr':'nl') : '') + '" class="bs-popup-review-btn" target="_blank" rel="noopener"><span><img src="{{ site.data.avis.google_logo }}" alt="Google" width="11" height="11"></span> ' + (currentLang==='fr'?'Noter sur Google':'Beoordeel op Google') + '</a>' : '');
-      activeInfo = new google.maps.InfoWindow({ content: popHead + popBody + '</div>' });
-      activeInfo.open(gMapRef, marker);
+      bsInfo = new google.maps.InfoWindow({ content: popHead + popBody + '</div>' });
+      bsInfo.open(gMapRef, marker);
     });
     gMarkersRef[i] = marker;
   });
 
-  // Cadrage sur le canton choisi (Genève par défaut)
-  setCity(bsZone);
+  // Vue d'ensemble par défaut, points proches regroupés (_includes/accueil-ch-script.html)
+  bsCarteInit();
 
-  const frMap = new google.maps.Map(document.getElementById('map-france'), {
-    zoom: 5, center: { lat: 46.6, lng: 2.4 },
-    disableDefaultUI: true, gestureHandling: 'none', styles: darkStyles
-  });
-  // Lille : 3 machines Carrefour très bientôt (point à l'échelle de la ville, pas d'adresse)
-  new google.maps.Marker({
-    position: { lat: 50.6292, lng: 3.0573 }, map: frMap, title: "Lille · Binnenkort: 3 automaten",
-    icon: { path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: '#120F2A', fillOpacity: 1, strokeColor: '#FFD000', strokeWeight: 2.5 }
-  });
-
-  const beMap = new google.maps.Map(document.getElementById('map-belgium'), {
-    zoom: 8, center: { lat: 50.86, lng: 4.47 },
-    disableDefaultUI: true, gestureHandling: 'none', styles: darkStyles
-  });
-  let beInfo = null;
-  BE_LOCATIONS.forEach(function(loc) {
-    const mk = new google.maps.Marker({
-      position: { lat: loc.lat, lng: loc.lng }, map: beMap, title: loc.name,
-      // vert = magasin ouvert, jaune = fermé (voir _includes/be-ouverture.html)
-      icon: window.bsBeIcon ? window.bsBeIcon(loc.id) : { path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: '#FFD000', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 1.5 }
+  /* Les cartes des autres pays ne sont créées qu'à l'ouverture de leur onglet :
+     une seule carte Google chargée pour la plupart des visiteurs, au lieu de quatre. */
+  const cartes = {};
+  cartes.france = function() {
+    const frMap = new google.maps.Map(document.getElementById('map-france'), {
+      zoom: 5, center: { lat: 46.6, lng: 2.4 },
+      disableDefaultUI: true, gestureHandling: 'none', styles: darkStyles
     });
-    (window.bsBeMarkers = window.bsBeMarkers || []).push({ id: loc.id, mk: mk });
-    // Bulle comme en Suisse : adresse, horaires, liens vers le stock et vers la page de la machine
-    mk.addListener('click', function() {
-      if (beInfo) beInfo.close();
-      beInfo = new google.maps.InfoWindow({ content: '<div class="bs-popup"><div class="bs-popup-badge">BoosterStop TCG</div><div class="bs-popup-name">' + loc.name + '</div><div class="bs-popup-addr">' + loc.addr + '</div>'
-        + (loc.hours ? '<div class="bs-popup-hours">' + loc.hours + '</div>' : '')
-        + (loc.live ? '<a href="{% include lien.html f="stock.html" %}?pays=be&machine=' + loc.id + '" class="bs-popup-stock-btn" target="_self">📦 {{ hb_s.voir_stock }} →</a>' : '')
-        + '<a href="' + loc.url + '" class="bs-popup-review-btn" target="_self">{{ hb_s.voir_page }} →</a></div>' });
-      beInfo.open(beMap, mk);
-    });
-  });
-
-  const aeMap = new google.maps.Map(document.getElementById('map-uae'), {
-    zoom: 7, center: { lat: 24.5, lng: 54.5 },
-    disableDefaultUI: true, gestureHandling: 'none', styles: darkStyles
-  });
-  // Dubaï et Abu Dhabi : 25 machines (5 début décembre, 20 en janvier), points à l'échelle de la ville
-  [{ lat: 25.2048, lng: 55.2708, n: 'Dubai' }, { lat: 24.4539, lng: 54.3773, n: 'Abu Dhabi' }].forEach(function(c) {
+    // Lille : 3 machines Carrefour très bientôt (point à l'échelle de la ville, pas d'adresse)
     new google.maps.Marker({
-      position: { lat: c.lat, lng: c.lng }, map: aeMap, title: c.n + ' · Binnenkort',
+      position: { lat: 50.6292, lng: 3.0573 }, map: frMap, title: "Lille · Binnenkort: 3 automaten",
       icon: { path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: '#120F2A', fillOpacity: 1, strokeColor: '#FFD000', strokeWeight: 2.5 }
     });
-  });
+  };
+  cartes.belgium = function() {
+    const beMap = new google.maps.Map(document.getElementById('map-belgium'), {
+      zoom: 8, center: { lat: 50.86, lng: 4.47 },
+      disableDefaultUI: true, gestureHandling: 'none', styles: darkStyles
+    });
+    let beInfo = null;
+    BE_LOCATIONS.forEach(function(loc) {
+      const mk = new google.maps.Marker({
+        position: { lat: loc.lat, lng: loc.lng }, map: beMap, title: loc.name,
+        // vert = magasin ouvert, jaune = fermé (voir _includes/be-ouverture.html)
+        icon: window.bsBeIcon ? window.bsBeIcon(loc.id) : { path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: '#FFD000', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 1.5 }
+      });
+      (window.bsBeMarkers = window.bsBeMarkers || []).push({ id: loc.id, mk: mk });
+      // Bulle comme en Suisse : adresse, horaires, liens vers le stock et vers la page de la machine
+      mk.addListener('click', function() {
+        if (beInfo) beInfo.close();
+        beInfo = new google.maps.InfoWindow({ content: '<div class="bs-popup"><div class="bs-popup-badge">BoosterStop TCG</div><div class="bs-popup-name">' + loc.name + '</div><div class="bs-popup-addr">' + loc.addr + '</div>'
+          + (loc.hours ? '<div class="bs-popup-hours">' + loc.hours + '</div>' : '')
+          + (loc.live ? '<a href="{% include lien.html f="stock.html" %}?pays=be&machine=' + loc.id + '" class="bs-popup-stock-btn" target="_self">📦 {{ hb_s.voir_stock }} →</a>' : '')
+          + '<a href="' + loc.url + '" class="bs-popup-review-btn" target="_self">{{ hb_s.voir_page }} →</a></div>' });
+        beInfo.open(beMap, mk);
+      });
+    });
+  };
+  cartes.uae = function() {
+    const aeMap = new google.maps.Map(document.getElementById('map-uae'), {
+      zoom: 7, center: { lat: 24.5, lng: 54.5 },
+      disableDefaultUI: true, gestureHandling: 'none', styles: darkStyles
+    });
+    // Dubaï et Abu Dhabi : 25 machines (5 début décembre, 20 en janvier), points à l'échelle de la ville
+    [{ lat: 25.2048, lng: 55.2708, n: 'Dubai' }, { lat: 24.4539, lng: 54.3773, n: 'Abu Dhabi' }].forEach(function(c) {
+      new google.maps.Marker({
+        position: { lat: c.lat, lng: c.lng }, map: aeMap, title: c.n + ' · Binnenkort',
+        icon: { path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: '#120F2A', fillOpacity: 1, strokeColor: '#FFD000', strokeWeight: 2.5 }
+      });
+    });
+  };
+  // Portugal : pays annoncé, pas encore de ville ni d'adresse (carte du pays, sans point)
+  cartes.portugal = function() {
+    new google.maps.Map(document.getElementById('map-portugal'), {
+      zoom: 6, center: { lat: 39.6, lng: -8.0 },
+      disableDefaultUI: true, gestureHandling: 'none', styles: darkStyles
+    });
+  };
+  const faites = {};
+  window.bsCarteOnglet = function(tab) {
+    if (tab === 'geneva') { setCity(bsZone); return; }
+    if (cartes[tab] && !faites[tab]) { faites[tab] = true; cartes[tab](); }
+  };
+  // un onglet ouvert avant l'arrivée de Google Maps reçoit sa carte maintenant
+  const ouvert = document.querySelector('.map-panel.active');
+  if (ouvert && ouvert.id !== 'tab-geneva') window.bsCarteOnglet(ouvert.id.replace('tab-', ''));
 }
 
 // PUSH button click — fire booster
@@ -850,6 +824,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- STRUCTURED DATA (SEO / AI search) -->
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@graph": [
+{% include ld-org.html %},
 {% include ld-machines-ch.html nom="BoosterStop-automaten in Zwitserland" id="machines" %}
 ] }
 </script>

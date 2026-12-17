@@ -8,8 +8,10 @@ page: distributeurs-geneve
 <html lang="ar" dir="rtl">
 <head>
 {% include head.html %}
-<title>أجهزة بيع بطاقات TCG في جنيف وسويسرا الناطقة بالفرنسية</title>
-<meta name="description" content="{% include nb.html n=rs_ge.size %} في جنيف و{{ rs_hors.size }} في بقية سويسرا الناطقة بالفرنسية، إضافة إلى {{ rs_be.size }} أجهزة في كارفور في بلجيكا. العناوين وساعات العمل والمخزون المباشر.">
+{%- capture pg_titre -%}أجهزة بيع بطاقات TCG في جنيف وسويسرا الناطقة بالفرنسية{%- endcapture -%}
+{%- capture pg_desc -%}{% include nb.html n=rs_ge.size %} في جنيف و{{ rs_hors.size }} في بقية سويسرا الناطقة بالفرنسية، إضافة إلى {{ rs_be.size }} أجهزة في كارفور في بلجيكا. العناوين وساعات العمل والمخزون المباشر.{%- endcapture %}
+<title>{{ pg_titre }}</title>
+<meta name="description" content="{{ pg_desc }}">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -26,6 +28,7 @@ page: distributeurs-geneve
 /* bandeau « emplacement provisoire » : marge propre à cette page */
 .bsm-temp{margin:22px 0 0;padding:14px 18px;max-width:62ch;border:1px solid var(--yellow);border-left-width:4px; background:rgba(255,208,0,.08);color:var(--white);font-size:15.5px;line-height:1.55}
 </style>
+{% include ld-page.html titre=pg_titre desc=pg_desc fil="fl_titre" %}
 </head>
 <body>
 {% include nav.html %}

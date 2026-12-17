@@ -6,22 +6,20 @@ page: expansion
 <html lang="en">
 <head>
 {% include head.html %}
-<title>Next openings: Suisse romande, Lille, Belgium, UAE | BoosterStop</title>
-<meta name="description" content="BoosterStop TCG vending machines in Switzerland and Belgium. Next: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} more in Suisse romande on {{ rs_avenir_jour }}, {% endif %}5 in Belgium, 3 in Lille, 25 in Dubai and Abu Dhabi.">
+<title>Next openings: Suisse romande, Lille, Belgium, UAE, Portugal</title>
+<meta name="description" content="BoosterStop TCG vending machines in Switzerland and Belgium. Next: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} more in Suisse romande on {{ rs_avenir_jour }}, {% endif %}5 in Belgium, 3 in Lille, 25 in the UAE, and Portugal.">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BoosterStop">
-<meta property="og:title" content="BoosterStop expansion: Suisse romande, Lille, Belgium, UAE">
+<meta property="og:title" content="BoosterStop expansion: Suisse romande, Lille, Belgium, UAE, Portugal">
 <meta property="og:description" content="The network is growing: tell us where to install the next machine.">
 <meta property="og:url" content="https://boosterstop.com/expansion.html">
-<meta property="og:image" content="https://boosterstop.com/logo.png">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BoosterStop expansion: Suisse romande, Lille, Belgium, UAE">
-<meta name="twitter:description" content="BoosterStop TCG vending machines in Switzerland and Belgium. Next: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} more in Suisse romande on {{ rs_avenir_jour }}, {% endif %}5 in Belgium, 3 in Lille, 25 in Dubai and Abu Dhabi.">
-<meta name="twitter:image" content="https://boosterstop.com/logo.png">
+<meta name="twitter:title" content="BoosterStop expansion: Suisse romande, Lille, Belgium, UAE, Portugal">
+<meta name="twitter:description" content="BoosterStop TCG vending machines in Switzerland and Belgium. Next: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} more in Suisse romande on {{ rs_avenir_jour }}, {% endif %}5 in Belgium, 3 in Lille, 25 in the UAE, and Portugal.">
 <link rel="stylesheet" href="/assets/expansion.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
@@ -33,9 +31,9 @@ page: expansion
 <div class="hero">
   <div class="hero-eyebrow">Network expansion</div>
   <h1><span>TCG machines, </span><span class="accent">soon near you.</span></h1>
-  <p class="hero-sub">Live in Switzerland and Belgium, with {{ rs_ch_avenir.size | plus: 8 }} more machines arriving very soon: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} in Suisse romande on {{ rs_avenir_jour }}, {% endif %}5 in Belgium and 3 in Lille, plus 25 in the UAE between Dubai and Abu Dhabi from December. Then Île-de-France, Auvergne-Rhône-Alpes and Occitanie. The next cities are chosen by one thing: your demand. Elsewhere, we're looking for <a href="#partenaires">local partners</a>.</p>
+  <p class="hero-sub">Live in Switzerland and Belgium, with {{ rs_ch_avenir.size | plus: 8 }} more machines arriving very soon: {% if rs_ch_avenir.size > 0 %}{{ rs_ch_avenir.size }} in Suisse romande on {{ rs_avenir_jour }}, {% endif %}5 in Belgium and 3 in Lille, plus 25 in the UAE between Dubai and Abu Dhabi from December. Then Île-de-France, Auvergne-Rhône-Alpes and Occitanie. Portugal is on the list too. The next cities are chosen by one thing: your demand. Elsewhere, we're looking for <a href="#partenaires">local partners</a>.</p>
   <div class="hero-stats">
-    <div class="hstat"><b>4</b><span>countries</span></div>
+    <div class="hstat"><b>5</b><span>countries</span></div>
     <div class="hstat"><b>{{ rs_ch.size }}</b><span>machines in Switzerland</span></div>
     <div class="hstat"><b>{{ rs_be.size }}</b><span>machines in Belgium</span></div>
     <div class="hstat"><b>120+</b><span>cities on the radar</span></div>
@@ -304,6 +302,35 @@ page: expansion
     </div>
 </section>
 
+<section class="region" id="portugal">
+  <div class="region-head">
+    <h2><span class="rflag">🇵🇹</span> <span>Portugal: Lisbon, Porto &amp; major cities</span></h2>
+    <span class="status st-soon">Coming soon</span>
+  </div>
+  <p class="region-intro">BoosterStop is preparing its arrival in Portugal. Same idea as in Switzerland and Belgium: sealed Pokémon, One Piece, Magic and more, sourced from official distributors, self-service in high-traffic venues. No address or date has been announced yet. Looking for a Pokémon card vending machine in Lisbon or Porto? Tell us which city to serve first: demand decides our next openings. Do you run a business or a venue there? <a href="/partenaire-local.html?pays=pt#formulaire">Become a local partner</a>.</p>
+    <div class="group">
+      <div class="group-label">Cities on our radar</div>
+      <div class="cities">
+      <span class="city">Lisbon</span>
+      <span class="city">Porto</span>
+      <span class="city">Vila Nova de Gaia</span>
+      <span class="city">Amadora</span>
+      <span class="city">Braga</span>
+      <span class="city">Coimbra</span>
+      <span class="city">Setúbal</span>
+      <span class="city">Almada</span>
+      <span class="city">Aveiro</span>
+      <span class="city">Faro</span>
+      <span class="city">Funchal</span>
+      <span class="city">Guimarães</span>
+      <span class="city">Cascais</span>
+      <span class="city">Sintra</span>
+      <span class="city">Leiria</span>
+      <span class="city">Évora</span>
+      </div>
+    </div>
+</section>
+
 <section class="region" id="partenaires">
   <div class="region-head">
     <h2><span class="rflag">🤝</span> <span>Local partners wanted</span></h2>
@@ -389,6 +416,10 @@ page: expansion
   <p>Yes: 25 machines are opening between Dubai and Abu Dhabi, 5 in early December and 20 more in January, with Dubai (Marina, Downtown, Business Bay…), Abu Dhabi (Yas Island, Al Reem…) and Sharjah on the roadmap. Same principle as Geneva: 100% sealed products from official distributors, available in self-service.</p>
 </details>
 <details class="faq-item">
+  <summary>Is BoosterStop coming to Portugal?</summary>
+  <p>Yes, Portugal is among the next countries of the network. The machines will carry the same sealed products as in Switzerland and Belgium: Pokémon, One Piece, Magic and more. No address or date has been announced yet. Ask for your city with the form on this page, or leave your email on the <a href="/stock.html?pays=pt">Live Stock page</a> to be told when we launch.</p>
+</details>
+<details class="faq-item">
   <summary>Are you looking for partners in other countries?</summary>
   <p>Yes. To open in Germany, Austria, Spain, Italy, Portugal, the Netherlands, the Nordics or the Middle East, we first need a local company to install and run the machines. <a href="/partenaire-local.html">Propose a partnership</a>.</p>
 </details>
@@ -450,7 +481,7 @@ async function submitCity() {
       "@type": "WebPage",
       "@id": "https://boosterstop.com/expansion.html#webpage",
       "url": "https://boosterstop.com/expansion.html",
-      "name": "TCG Vending Machines: Geneva, Lausanne, Brussels, Dubai… | BoosterStop",
+      "name": "Next openings: Suisse romande, Lille, Belgium, UAE, Portugal",
       "description": "Where BoosterStop TCG vending machines are live and where they are launching next: Geneva and Suisse romande, Belgium, Lille, Île-de-France, Auvergne-Rhône-Alpes, Occitanie, Dubai, Abu Dhabi and Sharjah.",
       "isPartOf": {
         "@id": "https://boosterstop.com/#website"
@@ -458,9 +489,26 @@ async function submitCity() {
       "about": {
         "@id": "https://boosterstop.com/#organization"
       },
-      "inLanguage": [
-        "en",
-        "fr"
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@id": "https://boosterstop.com/expansion.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://boosterstop.com/expansion.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BoosterStop",
+          "item": "https://boosterstop.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Expansion"
+        }
       ]
     },
     {
@@ -999,6 +1047,14 @@ async function submitCity() {
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes: 25 machines are opening between Dubai and Abu Dhabi, 5 in early December and 20 more in January, with Dubai (Marina, Downtown, Business Bay…), Abu Dhabi (Yas Island, Al Reem…) and Sharjah on the roadmap. Same principle as Geneva: 100% sealed products from official distributors, available in self-service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is BoosterStop coming to Portugal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Portugal is among the next countries of the network. The machines will carry the same sealed products as in Switzerland and Belgium: Pokémon, One Piece, Magic and more. No address or date has been announced yet. Ask for your city with the form on this page, or leave your email on the Live Stock page to be told when we launch."
           }
         }
       ]

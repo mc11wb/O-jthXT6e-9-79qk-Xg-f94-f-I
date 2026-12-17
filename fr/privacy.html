@@ -6,11 +6,23 @@ page: privacy
 <html lang="fr">
 <head>
 {% include head.html %}
-<title>Confidentialité et cookies | BoosterStop</title>
-<meta name="description" content="Comment BoosterStop (247 Distribution SNC) collecte et utilise vos données : formulaires, newsletter, cookies et vos droits selon la nLPD suisse et le RGPD.">
+{%- capture pg_titre -%}Confidentialité et cookies | BoosterStop{%- endcapture -%}
+{%- capture pg_desc -%}Comment BoosterStop (247 Distribution SNC) collecte et utilise vos données : formulaires, newsletter, cookies et vos droits selon la nLPD suisse et le RGPD.{%- endcapture %}
+<title>{{ pg_titre }}</title>
+<meta name="description" content="{{ pg_desc }}">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BoosterStop">
+<meta property="og:title" content="{{ pg_titre }}">
+<meta property="og:description" content="{{ pg_desc }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="nl_BE">
+<meta property="og:locale:alternate" content="ar_AE">
 <link rel="stylesheet" href="/assets/privacy.css?v={{ site.time | date: '%s' }}">
+{% include ld-page.html titre=pg_titre desc=pg_desc fil="f_privacy" %}
 </head>
 <body>
 

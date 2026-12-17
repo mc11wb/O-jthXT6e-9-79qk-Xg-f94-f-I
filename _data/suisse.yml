@@ -24,6 +24,10 @@ commun:
     stock_avenir: "Cette machine entre en service le %date%. Son inventaire en temps réel apparaîtra ici dès qu'elle sera connectée."
     suisse: Suisse
     ville_aria: Canton
+    # sélecteur de canton : bouton de la vue d'ensemble, info-bulle d'un point numéroté de la carte
+    ville_toutes: Toutes
+    carte_groupe: "%canton% : %n% machines"
+    carte_groupe_n: "%n% machines"
     zone_ge: Dans le canton de Genève
     zone_autres: Ailleurs en Suisse romande
     # Phrases des pages licences et de la page Distributeurs
@@ -60,6 +64,9 @@ commun:
     stock_avenir: "This machine goes live on %date%. Its real-time inventory will appear here as soon as it is connected."
     suisse: Switzerland
     ville_aria: Canton
+    ville_toutes: All
+    carte_groupe: "%canton%: %n% machines"
+    carte_groupe_n: "%n% machines"
     zone_ge: In the canton of Geneva
     zone_autres: Elsewhere in Suisse romande
     ge_n: "%N% machines across the canton of Geneva, %poste% inside Swiss Post branches and %kj% at King Jouet."
@@ -92,6 +99,9 @@ commun:
     stock_avenir: "Deze automaat gaat op %date% in gebruik. De realtime voorraad verschijnt hier zodra hij verbonden is."
     suisse: Zwitserland
     ville_aria: Kanton
+    ville_toutes: Alle
+    carte_groupe: "%canton%: %n% automaten"
+    carte_groupe_n: "%n% automaten"
     zone_ge: In het kanton Genève
     zone_autres: Elders in Franstalig Zwitserland
     ge_n: "%N% automaten in het kanton Genève, %poste% in postkantoren van La Poste en %kj% bij King Jouet."
@@ -124,6 +134,9 @@ commun:
     stock_avenir: "يبدأ هذا الجهاز العمل في %date%. سيظهر مخزونه اللحظي هنا فور اتصاله."
     suisse: سويسرا
     ville_aria: الكانتون
+    ville_toutes: الكل
+    carte_groupe: "%canton%: %n%"
+    carte_groupe_n: "%n%"
     zone_ge: في كانتون جنيف
     zone_autres: في بقية سويسرا الناطقة بالفرنسية
     ge_n: "%N% في كانتون جنيف، %poste% منها داخل فروع البريد السويسري و%kj% في King Jouet."
@@ -145,10 +158,12 @@ page:
     fil: Fil d'Ariane
     fil_liste: Distributeurs
     desc: "Boosters Pokémon en libre-service chez %nom%, %adresse%, %pres%. Espèces, TWINT, sans contact."
+    desc_avenir: "Boosters Pokémon en libre-service chez %nom%, %adresse%, %pres%. Dès le %date%."
     desc_live: "Boosters Pokémon en libre-service chez %nom%, %adresse%, %pres%. Stock en direct."
     ou: "Chez %nom%, %adresse%."
     ou2: Libre-service, espèces, TWINT ou sans contact, sans attente en caisse.
     live_titre: Disponible en ce moment
+    live_titre_avenir: Stock en direct
     live_charge: Connexion à la machine…
     live_bientot: Cette machine est installée et approvisionnée. Son inventaire en direct arrive très prochainement. En attendant, la page Stock Live montre le réseau complet.
     live_avenir: "Cette machine entre en service le %date%. Son inventaire en direct s'affichera ici dès qu'elle sera connectée."
@@ -208,10 +223,12 @@ page:
     fil: Breadcrumb
     fil_liste: Machines
     desc: "Self-service Pokémon boosters at %nom%, %adresse%, %pres%. Cash, TWINT, contactless."
+    desc_avenir: "Self-service Pokémon boosters at %nom%, %adresse%, %pres%. From %date%."
     desc_live: "Self-service Pokémon boosters at %nom%, %adresse%, %pres%. Live stock."
     ou: "Inside %nom%, %adresse%."
     ou2: Self-service, cash, TWINT or contactless, no queue at the till.
     live_titre: Available right now
+    live_titre_avenir: Live stock
     live_charge: Connecting to the machine…
     live_bientot: This machine is installed and stocked. Its live inventory is coming very soon. Meanwhile, the Live Stock page shows the whole network.
     live_avenir: "This machine goes live on %date%. Its live inventory will appear here as soon as it is connected."

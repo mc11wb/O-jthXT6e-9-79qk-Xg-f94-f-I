@@ -23,7 +23,6 @@
 <meta property="og:title" content="{{ tx.og_title }}">
 <meta property="og:description" content="{{ tx.description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta property="og:image" content="{{ site.url }}/logo.png">
 <meta property="og:locale" content="{{ lang_info.locale }}">
 {%- for l in site.data.langues %}{% if l.code != page.lang %}
 <meta property="og:locale:alternate" content="{{ l.locale }}">
@@ -31,25 +30,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ tx.og_title }}">
 <meta name="twitter:description" content="{{ tx.description }}">
-<meta name="twitter:image" content="{{ site.url }}/logo.png">
-{%- if lang_info.rtl %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-{%- endif %}
 <link rel="stylesheet" href="/assets/partenaire.css?v={{ site.time | date: '%s' }}">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "{{ site.url }}{{ page.url }}#webpage",
-  "url": "{{ site.url }}{{ page.url }}",
-  "name": {{ tx.title | jsonify }},
-  "description": {{ tx.description | jsonify }},
-  "inLanguage": "{{ page.lang }}",
-  "isPartOf": { "@id": "{{ site.url }}/#website" },
-  "about": { "@id": "{{ site.url }}/#organization" }
-}
-</script>
+{% include ld-page.html titre=tx.title desc=tx.description fil="f_partenaire" %}
 </head>
 <body>
 
@@ -58,7 +40,7 @@
 <main class="p-main">
   <section class="p-wrap p-hero">
     <div>
-      <h1 class="p-h1">{% for l in tx.h1 %}<span>{{ l }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}</h1>
+      <h1 class="p-h1">{% for l in tx.h1 %}<span>{{ l }}</span>{% unless forloop.last %}{{ " " }}{% endunless %}{% endfor %}</h1>
       <p class="p-lede">{{ tx.lede }}</p>
       <div class="p-ctas">
         <a class="p-btn p-btn-main" href="#formulaire">{{ tx.cta_form }}</a>
@@ -70,7 +52,7 @@
         {%- endfor %}
       </ul>
     </div>
-    <div class="p-hero-img" aria-hidden="true"><img src="/front%20transparent.png" alt="" width="1431" height="1869" decoding="async"></div>
+    <div class="p-hero-img" aria-hidden="true"><picture><source srcset="/assets/hero-machine-400.avif 400w, /assets/hero-machine.avif 605w" sizes="290px" type="image/avif"><source srcset="/assets/hero-machine-400.webp 400w, /assets/hero-machine.webp 605w" sizes="290px" type="image/webp"><img src="/front%20transparent.png" alt="" width="605" height="900" loading="lazy" decoding="async"></picture></div>
   </section>
 
   <section class="p-wrap p-sec" id="pays" aria-labelledby="pays-h">

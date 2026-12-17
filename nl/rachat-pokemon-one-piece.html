@@ -6,8 +6,10 @@ page: rachat-pokemon-one-piece
 <html lang="nl">
 <head>
 {% include head.html %}
-<title>Verzegelde Pokémon &amp; One Piece en gegradeerde kaarten verkopen</title>
-<meta name="description" content="Verkoop je boosterboxen, Elite Trainer Boxes en gegradeerde kaarten (PSA, CGC, PCA) van Pokémon en One Piece. Aankoop in heel Zwitserland en Europa, gratis bod.">
+{%- capture pg_titre -%}Verzegelde Pokémon &amp; One Piece en gegradeerde kaarten verkopen{%- endcapture -%}
+{%- capture pg_desc -%}Verkoop je boosterboxen, Elite Trainer Boxes en gegradeerde kaarten (PSA, CGC, PCA) van Pokémon en One Piece. Aankoop in heel Zwitserland en Europa, gratis bod.{%- endcapture %}
+<title>{{ pg_titre }}</title>
+<meta name="description" content="{{ pg_desc }}">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -22,6 +24,7 @@ page: rachat-pokemon-one-piece
 <meta name="geo.region" content="CH-GE">
 <meta name="geo.placename" content="Genève">
 <link rel="stylesheet" href="/assets/rachat.css?v={{ site.time | date: '%s' }}">
+{% include ld-page.html titre=pg_titre desc=pg_desc fil="f_rachat" %}
 </head>
 <body>
 {% include nav.html %}

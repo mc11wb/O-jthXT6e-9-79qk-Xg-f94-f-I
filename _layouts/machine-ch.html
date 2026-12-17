@@ -41,7 +41,9 @@
 {%- assign s_live = false -%}
 {%- if sm.worker and s_soon == false -%}{%- assign s_live = true -%}{%- endif -%}
 {%- if s_live -%}{%- assign s_desc_t = sh.desc_live | default: st.desc_live -%}{%- else -%}{%- assign s_desc_t = sh.desc | default: st.desc -%}{%- endif -%}
-{%- assign s_desc = s_desc_t | replace: "%nom%", s_nom | replace: "%adresse%", s_adresse | replace: "%pres%", s_pres -%}
+{%- comment -%} machine annoncée : la description donne la date de mise en service {%- endcomment -%}
+{%- if s_soon -%}{%- assign s_desc_t = sh.desc_avenir | default: st.desc_avenir | default: s_desc_t -%}{%- endif -%}
+{%- assign s_desc = s_desc_t | replace: "%nom%", s_nom | replace: "%adresse%", s_adresse | replace: "%pres%", s_pres | replace: "%date%", s_date -%}
 {%- assign s_ou_t = sh.ou | default: st.ou -%}
 {%- assign s_ou = s_ou_t | replace: "%nom%", s_nom | replace: "%adresse%", s_adresse -%}
 {%- assign s_ou2 = sh.ou2 | default: st.ou2 -%}
@@ -103,7 +105,7 @@
 
 <div class="bsm-live">
   <div class="bsm-live-top">
-    <span class="bsm-live-title"><span class="bsm-dot" id="bsmDot"></span>{{ st.live_titre }}</span>
+    <span class="bsm-live-title"><span class="bsm-dot" id="bsmDot"></span>{% if s_soon %}{{ st.live_titre_avenir | default: st.live_titre }}{% else %}{{ st.live_titre }}{% endif %}</span>
     {%- if s_soon %}
     {%- assign s_msg = st.live_avenir | replace: "%date%", s_date %}
     {% include stock-releve.html chargement="" connexion=s_msg id=sm.id %}
@@ -217,7 +219,7 @@
   {%- assign s_je = "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday" | split: "," %}
   {%- assign s_sep = "" %}
   "openingHoursSpecification":[
-  {%- for k in s_jk %}{% assign s_h = s_ouv[k] %}{{ s_sep }}{"@type":"OpeningHoursSpecification","dayOfWeek":"{{ s_je[forloop.index0] }}","opens":"{% if s_h %}{{ s_h[0] }}{% else %}00:00{% endif %}","closes":"{% if s_h %}{{ s_h[1] }}{% else %}00:00{% endif %}"}{% assign s_sep = "," %}{% endfor -%}
+  {%- for k in s_jk %}{% assign s_h = s_ouv[k] %}{{ s_sep }}{"@type":"OpeningHoursSpecification","dayOfWeek":"{{ s_je[forloop.index0] }}","opens":"{% if s_h %}{{ s_h[0] }}{% else %}00:00{% endif %}","closes":"{% if s_h %}{{ s_h[1] }}{% else %}00:00{% endif %}"{% if s_soon %},"validFrom":"{{ sm.mise_en_service | date: "%Y-%m-%d" }}"{% endif %}}{% assign s_sep = "," %}{% endfor -%}
   ],
   {%- comment -%} fermées les jours fériés du canton (dates de _data/cantons.yml) {%- endcomment -%}
   {%- if s_ferie_ferme and s_canton_d.fermetures %}

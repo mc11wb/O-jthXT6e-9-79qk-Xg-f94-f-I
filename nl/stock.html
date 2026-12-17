@@ -6,8 +6,10 @@ page: stock
 <html lang="nl">
 <head>
 {% include head.html %}
-<title>Live voorraad van onze TCG-automaten | BoosterStop</title>
-<meta name="description" content="De realtime voorraad van de BoosterStop-automaten in België en Zwitserland, vak per vak. Vraag een aanvulling aan of stel een product voor.">
+{%- capture pg_titre -%}Live voorraad van onze TCG-automaten | BoosterStop{%- endcapture -%}
+{%- capture pg_desc -%}De realtime voorraad van de BoosterStop-automaten in België en Zwitserland, vak per vak. Vraag een aanvulling aan of stel een product voor.{%- endcapture %}
+<title>{{ pg_titre }}</title>
+<meta name="description" content="{{ pg_desc }}">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -15,8 +17,12 @@ page: stock
 <meta property="og:title" content="Live voorraad | BoosterStop">
 <meta property="og:description" content="Realtime voorraad van elke aangesloten BoosterStop-automaat, in België en Zwitserland.">
 <meta property="og:url" content="https://boosterstop.com/nl/stock.html">
-<meta property="og:image" content="https://boosterstop.com/logo.png">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="ar_AE">
 <link rel="stylesheet" href="/assets/stock.css?v={{ site.time | date: '%s' }}">
+{% include ld-page.html titre=pg_titre desc=pg_desc fil="f_stock" maj=site.time %}
 </head>
 <body>
 
@@ -40,6 +46,7 @@ page: stock
     <button class="country-tab" onclick="switchCountry('be', this)">🇧🇪 <span>België</span></button>
     <button class="country-tab" onclick="switchCountry('fr', this)">🇫🇷 <span>Frankrijk</span> <span class="soon-pill">Binnenkort</span></button>
     <button class="country-tab" onclick="switchCountry('uae', this)">🇦🇪 <span>Emiraten</span> <span class="soon-pill">Binnenkort</span></button>
+    <button class="country-tab" onclick="switchCountry('pt', this)">🇵🇹 <span>Portugal</span> <span class="soon-pill">Binnenkort</span></button>
   </div>
 </div>
 
@@ -98,7 +105,7 @@ page: stock
     <div class="csc-title">Frankrijk: binnenkort</div>
     <p class="csc-sub">Eerst de grenssteden, daarna de grote steden. Laat je e-mailadres achter en hoor het als eerste wanneer we starten.</p>
     <div class="notify-form">
-      <input type="email" id="notifyFR" placeholder="jij@voorbeeld.be">
+      <input type="email" id="notifyFR" aria-label="Je e-mailadres" autocomplete="email" placeholder="jij@voorbeeld.be">
       <button onclick="notifyMe('fr')">Hou me op de hoogte</button>
     </div>
     <div class="notify-ok" id="notifyOkFR">✓ Genoteerd, je hoort het als eerste!</div>
@@ -113,10 +120,25 @@ page: stock
     <div class="csc-title">Emiraten: binnenkort</div>
     <p class="csc-sub">Dubai en Abu Dhabi staan op de planning. Laat je e-mailadres achter en hoor het als eerste wanneer we starten.</p>
     <div class="notify-form">
-      <input type="email" id="notifyUAE" placeholder="jij@voorbeeld.be">
+      <input type="email" id="notifyUAE" aria-label="Je e-mailadres" autocomplete="email" placeholder="jij@voorbeeld.be">
       <button onclick="notifyMe('uae')">Hou me op de hoogte</button>
     </div>
     <div class="notify-ok" id="notifyOkUAE">✓ Genoteerd, je hoort het als eerste!</div>
+    <p class="csc-partner">Wil je BoosterStop in jouw land lanceren? <a href="/nl/partenaire-local.html">Word lokale partner</a></p>
+  </div>
+</div>
+
+<!-- PT PANEL : pays annoncé, ni ville ni date pour l'instant -->
+<div class="coming-soon-country" id="panel-pt">
+  <div class="csc-inner">
+    <div class="csc-flag">🇵🇹</div>
+    <div class="csc-title">Portugal: binnenkort</div>
+    <p class="csc-sub">BoosterStop bereidt zijn komst naar Portugal voor. Laat je e-mailadres achter en hoor het als eerste wanneer we starten.</p>
+    <div class="notify-form">
+      <input type="email" id="notifyPT" aria-label="Je e-mailadres" autocomplete="email" placeholder="jij@voorbeeld.be">
+      <button onclick="notifyMe('pt')">Hou me op de hoogte</button>
+    </div>
+    <div class="notify-ok" id="notifyOkPT">✓ Genoteerd, je hoort het als eerste!</div>
     <p class="csc-partner">Wil je BoosterStop in jouw land lanceren? <a href="/nl/partenaire-local.html">Word lokale partner</a></p>
   </div>
 </div>
@@ -165,7 +187,8 @@ const WORKER = 'https://boosterstop-stock.cold-water-7039.workers.dev';
 const FORMSPREE = {
   restock_ch: 'https://formspree.io/f/mvzjrldj',
   notify_fr: 'https://formspree.io/f/xdarzbye',   // ancien endpoint Belgique, réutilisé pour la France
-  notify_uae: 'https://formspree.io/f/mqevbnwb'
+  notify_uae: 'https://formspree.io/f/mqevbnwb',
+  notify_pt: 'https://formspree.io/f/xdarzbye'    // pas de formulaire propre au Portugal : celui de la France, le pays est dans le sujet
 };
 {% include stock-ch-data.html %}
 const FLOORS = [
@@ -209,6 +232,7 @@ function floorGroups(slots) {
 let currentLang = 'en';
 let currentMachine = 0;
 let machineData = MACHINES.map(function() { return null; });
+let machineLoaded = MACHINES.map(function() { return false; });   // vrai dès la première réponse (ou l'échec) du Worker
 let stockMapRef = null;
 let stockMarkers = [];
 let selectedSlot = null;
@@ -229,157 +253,68 @@ function setLang(lang) {
 function switchCountry(code, btn) {
   document.querySelectorAll('.country-tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById('panel-ch').style.display = code === 'ch' ? 'block' : 'none';
-  document.getElementById('panel-be').style.display = code === 'be' ? 'block' : 'none';
-  document.getElementById('panel-fr').style.display = code === 'fr' ? 'block' : 'none';
-  document.getElementById('panel-uae').style.display = code === 'uae' ? 'block' : 'none';
+  ['ch', 'be', 'fr', 'uae', 'pt'].forEach(function(c) {
+    document.getElementById('panel-' + c).style.display = c === code ? 'block' : 'none';
+  });
+  if (code === 'ch') fitStockMap();     // la carte suisse était peut-être masquée à sa création
 }
 
-/* ---------- MAP ---------- */
-function initStockMap() {
-  const darkStyles = [
-    { elementType: 'geometry', stylers: [{ color: '#111111' }] },
-    { elementType: 'labels', stylers: [{ visibility: 'off' }] },
-    { featureType: 'administrative.locality', elementType: 'labels.text', stylers: [{ visibility: 'on' }] },
-    { featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [{ color: '#777777' }] },
-    { featureType: 'administrative.locality', elementType: 'labels.text.stroke', stylers: [{ color: '#111111' }] },
-    { featureType: 'road.arterial', elementType: 'geometry', stylers: [{ color: '#1e1e1e' }] },
-    { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#252525' }] },
-    { featureType: 'road.local', elementType: 'geometry', stylers: [{ color: '#181818' }] },
-    { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0a0a0a' }] },
-    { featureType: 'poi', stylers: [{ visibility: 'off' }] },
-    { featureType: 'transit', stylers: [{ visibility: 'off' }] },
-    { featureType: 'landscape', elementType: 'geometry', stylers: [{ color: '#111111' }] },
-    { featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{ color: '#2a2a2a' }] }
-  ];
-  stockMapRef = new google.maps.Map(document.getElementById('stockMap'), {
-    zoom: 12, center: { lat: 46.1980, lng: 6.1380 },
-    disableDefaultUI: true, gestureHandling: 'cooperative', styles: darkStyles
-  });
-  MACHINES.forEach(function(m, i) {
-    const marker = new google.maps.Marker({
-      position: { lat: m.lat, lng: m.lng },
-      map: stockMapRef,
-      icon: markerIcon(i === currentMachine)
+{% include stock-ch-carte.html %}
+
+/* ---------- DATA ----------
+   La machine affichée est lue en premier et son stock s'affiche dès sa réponse ;
+   les autres sont lues ensuite, toutes en même temps, pour les totaux. Une machine
+   choisie entre-temps est lue aussitôt (ensureMachine). */
+function stockSpinner() { return '<div class="state-msg"><span class="spin"></span><br><span>' + (currentLang === 'fr' ? 'Connexion à la machine…' : 'Verbinden met de automaat…') + '</span></div>'; }
+const stockPending = {};
+function ensureMachine(i) {
+  if (stockPending[i]) return stockPending[i];
+  if (MACHINES[i].worker === null) { machineData[i] = null; machineLoaded[i] = true; return Promise.resolve(null); }
+  stockPending[i] = fetch(WORKER + '/stock?machine=' + MACHINES[i].worker)
+    .then(function(res) { return res.json(); })
+    .then(function(data) { return (data && data.ok) ? data : null; }, function() { return null; })
+    .then(function(data) {
+      delete stockPending[i];
+      // même appareil renvoyé pour deux machines (index du Worker en double) : seule la première le garde
+      if (data && data.machine_id) {
+        for (let j = 0; j < MACHINES.length; j++) {
+          if (j === i || !machineData[j] || machineData[j].machine_id !== data.machine_id) continue;
+          if (j < i) data = null;
+          else { machineData[j] = null; if (j === currentMachine) renderFloors(); }
+          break;
+        }
+      }
+      machineData[i] = data;
+      machineLoaded[i] = true;
+      if (i === currentMachine) renderFloors();
+      return data;
     });
-    marker.addListener('click', function() { selectMachine(i); });
-    stockMarkers.push(marker);
-  });
-
-  fitStockMap();
+  return stockPending[i];
 }
-// Cadrage sur le canton de la machine choisie : les machines d'un canton ensemble,
-// pour ne pas écraser Genève dans un coin de la carte.
-let stockMapZone = null;
-function fitStockMap() {
-  if (!stockMapRef) return;
-  const zone = MACHINES[currentMachine].zone || 'ge';
-  stockMapZone = zone;
-  const inZone = MACHINES.filter(function(m) { return (m.zone || 'ge') === zone; });
-  if (inZone.length === 1) {
-    stockMapRef.setCenter({ lat: inZone[0].lat, lng: inZone[0].lng });
-    stockMapRef.setZoom(14);
-    return;
-  }
-  const bounds = new google.maps.LatLngBounds();
-  inZone.forEach(function(m) { bounds.extend({ lat: m.lat, lng: m.lng }); });
-  stockMapRef.fitBounds(bounds, 40);
-}
-function markerIcon(active) {
-  return {
-    path: google.maps.SymbolPath.CIRCLE,
-    scale: active ? 12 : 9,
-    fillColor: active ? '#E8183C' : '#FFD000',
-    fillOpacity: 1,
-    strokeColor: '#ffffff',
-    strokeWeight: active ? 2 : 1.5
-  };
-}
-function updateMarkerStyles() {
-  stockMarkers.forEach(function(mk, i) { mk.setIcon(markerIcon(i === currentMachine)); });
-}
-function selectBeMachine(btn) {
-  document.querySelectorAll('#panel-be .machine-tab').forEach(function(t) { t.classList.remove('active'); });
-  btn.classList.add('active');
-}
-
-/* ---------- Sélecteur de canton ----------
-   Les onglets et la carte ne montrent que le canton de la machine choisie. */
-let lastGeMachine = 0;
-function stockZoneOf(i) { return (MACHINES[i] && MACHINES[i].zone) || 'ge'; }
-function setStockCity(zone) {
-  if (stockZoneOf(currentMachine) === zone) return;
-  const i = zone === 'ge' ? lastGeMachine : MACHINES.findIndex(function(m, k) { return stockZoneOf(k) === zone; });
-  if (i >= 0) selectMachine(i, false);
-}
-function updateCityUI() {
-  const zone = stockZoneOf(currentMachine);
-  if (zone === 'ge') lastGeMachine = currentMachine;
-  document.querySelectorAll('#panel-ch .map-city').forEach(function(b) {
-    const on = b.getAttribute('data-zone') === zone;
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
-  document.querySelectorAll('#panel-ch [data-zone-count]').forEach(function(s) {
-    const z = s.getAttribute('data-zone-count');
-    s.textContent = MACHINES.filter(function(m, k) { return stockZoneOf(k) === z; }).length;
-  });
-  document.querySelectorAll('#panel-ch .machine-tab').forEach(function(t, i) { t.hidden = stockZoneOf(i) !== zone; });
-}
-function updateMachineTabs() {
-  updateCityUI();
-  document.querySelectorAll('#panel-ch .machine-tab').forEach(function(t, i) {
-    t.classList.toggle('active', i === currentMachine);
-  });
-  /* l'onglet choisi reste visible dans la rangée qui défile (mobile) */
-  var row = document.getElementById('machineTabs'), tab = row && row.children[currentMachine];
-  if (tab) row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
-}
-function selectMachine(i, scroll) {
-  currentMachine = i;
-  document.getElementById('smcName').textContent = MACHINES[i].name;
-  document.getElementById('smcAddr').textContent = MACHINES[i].addr;
-  var smcH = document.getElementById('smcHours'); if (smcH) smcH.textContent = MACHINES[i].hours || '';
-  document.getElementById('smcNote').textContent = MACHINES[i].note || '';
-  updateMachineTabs();
-  updateMarkerStyles();
-  if (stockMapRef && (MACHINES[i].zone || 'ge') !== stockMapZone) fitStockMap();
-  renderFloors();
-  try { history.replaceState(null, '', '?machine=' + MACHINES[i].slug); } catch (e) {}
-  if (scroll !== false) {
-    const mv = document.getElementById('machineView');
-    if (mv) mv.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
-
-/* ---------- DATA ---------- */
+let stockLoadSeq = 0;
 async function loadAll() {
-  document.getElementById('floorsContainer').innerHTML = '<div class="state-msg"><span class="spin"></span><br><span>' + (currentLang === 'fr' ? 'Connexion à la machine…' : 'Verbinden met de automaat…') + '</span></div>';
+  const seq = ++stockLoadSeq;
+  if (!machineLoaded[currentMachine]) renderFloors();     // premier passage : message d'attente
+  const premier = currentMachine;
+  await ensureMachine(premier);
+  if (seq !== stockLoadSeq) return;     // une actualisation plus récente a pris le relais
+  const autres = [];
+  for (let i = 0; i < MACHINES.length; i++) { if (i !== premier) autres.push(ensureMachine(i)); }
+  await Promise.all(autres);
+  if (seq !== stockLoadSeq) return;
   let totalIn = 0, totalLow = 0, totalEmpty = 0, anyOk = false;
-  const seenIds = {};
-  for (let i = 0; i < MACHINES.length; i++) {
-    if (MACHINES[i].worker === null) { machineData[i] = null; continue; }
-    try {
-      const res = await fetch(WORKER + '/stock?machine=' + MACHINES[i].worker);
-      const data = await res.json();
-      if (data && data.ok && data.machine_id && seenIds[data.machine_id]) {
-        machineData[i] = null;
-      } else if (data && data.ok) {
-        if (data.machine_id) seenIds[data.machine_id] = true;
-        machineData[i] = data;
-        anyOk = true;
-        totalIn += (data.in_stock || 0);
-        totalLow += (data.low_stock || 0);
-        totalEmpty += (data.empty || 0);
-      } else { machineData[i] = null; }
-    } catch (e) { machineData[i] = null; }
-  }
+  machineData.forEach(function(data) {
+    if (!data) return;
+    anyOk = true;
+    totalIn += (data.in_stock || 0);
+    totalLow += (data.low_stock || 0);
+    totalEmpty += (data.empty || 0);
+  });
   document.getElementById('stat-instock').textContent = anyOk ? totalIn : '—';
   document.getElementById('stat-low').textContent = anyOk ? totalLow : '—';
   document.getElementById('stat-empty').textContent = anyOk ? totalEmpty : '—';
   const now = new Date();
   document.getElementById('lastUpdate').textContent = now.toLocaleTimeString(currentLang === 'fr' ? 'fr-CH' : 'nl-BE', { hour: '2-digit', minute: '2-digit' });
-  renderFloors();
 }
 
 function renderFloors() {
@@ -399,6 +334,7 @@ function renderFloors() {
           : 'Deze automaat is geplaatst en gevuld. De realtime voorraad verschijnt hier binnenkort.') + '</p></div>';
     return;
   }
+  if (!machineLoaded[currentMachine]) { box.innerHTML = stockSpinner(); return; }
   const data = machineData[currentMachine];
   if (!data) {
     box.innerHTML = '<div class="state-msg">' + (currentLang === 'fr'
@@ -526,17 +462,24 @@ async function submitRestock() {
   }
 }
 
-/* ---------- NOTIFY (BE / UAE) ---------- */
+/* ---------- NOTIFY : pays annoncés (France, Émirats, Portugal) ---------- */
+const NOTIFY = {
+  fr: { input: 'notifyFR', ok: 'notifyOkFR', url: FORMSPREE.notify_fr, pays: 'France' },
+  uae: { input: 'notifyUAE', ok: 'notifyOkUAE', url: FORMSPREE.notify_uae, pays: 'UAE' },
+  pt: { input: 'notifyPT', ok: 'notifyOkPT', url: FORMSPREE.notify_pt, pays: 'Portugal' }
+};
 async function notifyMe(code) {
-  const input = document.getElementById(code === 'fr' ? 'notifyFR' : 'notifyUAE');
-  const ok = document.getElementById(code === 'fr' ? 'notifyOkFR' : 'notifyOkUAE');
+  const n = NOTIFY[code];
+  if (!n) return;
+  const input = document.getElementById(n.input);
+  const ok = document.getElementById(n.ok);
   const email = input.value.trim();
   if (!email) { input.style.borderColor = 'var(--red)'; input.focus(); return; }
   try {
-    const res = await fetch(code === 'fr' ? FORMSPREE.notify_fr : FORMSPREE.notify_uae, {
+    const res = await fetch(n.url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ email: email, country: code === 'fr' ? 'France' : 'UAE', _subject: '[BoosterStop] Launch notification - ' + (code === 'fr' ? 'France' : 'UAE') })
+      body: JSON.stringify({ email: email, country: n.pays, _subject: '[BoosterStop] Launch notification - ' + n.pays })
     });
     if (res.ok) { ok.style.display = 'block'; input.value = ''; }
   } catch (e) {}
@@ -571,6 +514,7 @@ function copyMachineLink(btn) {
   }
   if (!isNaN(wanted) && wanted >= 0 && wanted < MACHINES.length) {
     currentMachine = wanted;
+    stockZone = stockZoneOf(wanted);     // lien direct vers une machine : carte et onglets sur son canton
     document.getElementById('smcName').textContent = MACHINES[wanted].name;
     document.getElementById('smcAddr').textContent = MACHINES[wanted].addr;
     var smcH0 = document.getElementById('smcHours'); if (smcH0) smcH0.textContent = MACHINES[wanted].hours || '';
@@ -585,124 +529,6 @@ setInterval(loadAll, 5 * 60 * 1000);
 {% include stock-be-script.html %}
 <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC-uxCBr3OvNOAgHTklOsATNImLuPrmn0g&callback=initStockMap"></script>
 
-
-<!-- ============================================================
-     MOBILE UX PASS — dernier bloc du document, écrase les
-     media queries précédentes. Ne touche pas au desktop.
-     ============================================================ -->
-<style>
-/* ---------- GLOBAL / BUGFIX ---------- */
-body { overflow-x: clip; }
-button, a, .slot { -webkit-tap-highlight-color: transparent; }
-/* La mob-nav (9000) et le cookie banner (9500) passaient par-dessus les modales (500) */
-.modal-overlay { z-index: 9700; }
-#machineView { scroll-margin-top: 78px; }
-body.modal-lock { position: fixed; width: 100%; overflow: hidden; }
-
-/* ---------- < 900px ---------- */
-@media (max-width: 900px) {
-  nav { padding: 12px 18px; }
-  .nav-logo img { height: 21px; }
-  body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
-  .slot:hover { transform: none; border-color: var(--gray-mid); }
-  .slot:active { border-color: var(--red); transform: scale(0.985); }
-  .mob-nav { padding-top: 7px; }
-  .mob-nav a { font-size: 8px; letter-spacing: 0.2px; gap: 2px; padding: 3px 1px; min-width: 0; }
-  .mob-nav .m-icon { font-size: 18px; }
-  .mob-nav a > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mob-nav a.active::before { content: ''; position: absolute; top: -8px; left: 22%; right: 22%; height: 2px; background: var(--red); border-radius: 2px; }
-}
-
-/* ---------- < 768px ---------- */
-@media (max-width: 768px) {
-  .page-header { padding: 26px 18px 14px; }
-  .page-title { font-size: 34px; }
-  .page-sub { font-size: 13.5px; line-height: 1.55; }
-  .header-meta { margin-top: 14px; gap: 10px; justify-content: space-between; }
-  .refresh-btn { padding: 9px 15px; }
-
-  .country-tabs-wrap { padding: 0 18px; }
-  .country-tabs::after { content: none; }
-  .country-tabs { scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%); mask-image: linear-gradient(to right, #000 86%, transparent 100%); }
-  .country-tab { scroll-snap-align: start; padding: 13px 14px; font-size: 12.5px; }
-
-  .stats-bar { padding: 16px 18px 0; grid-template-columns: 1fr 1fr; gap: 2px; }
-  .stat { padding: 13px 15px; }
-  .stat-value { font-size: 29px; }
-  .stat-label { font-size: 9px; letter-spacing: 1.2px; margin-top: 4px; }
-
-  .machine-select-zone { padding: 20px 18px 0; }
-  .zone-label { font-size: 10px; letter-spacing: 3px; margin-bottom: 10px; }
-  .machine-tabs { gap: 6px; padding-bottom: 10px; scroll-snap-type: x mandatory; -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%); mask-image: linear-gradient(to right, #000 90%, transparent 100%); }
-  .machine-tab { flex: 0 0 auto; width: 66%; max-width: 250px; min-width: 0; scroll-snap-align: start; white-space: normal; border: 1px solid var(--gray-mid); border-radius: var(--radius); padding: 12px 14px; }
-  .machine-tab.active { border-color: var(--red); }
-  .mt-name { font-size: 12.5px; white-space: normal; }
-  .mt-sub { font-size: 9.5px; letter-spacing: 0.8px; }
-
-  .stock-map-wrap { height: 185px; border-radius: var(--radius) var(--radius) 0 0; }
-  .selected-machine-card { padding: 13px 16px; gap: 10px; }
-  .smc-hint { display: none; }
-  .smc-name { font-size: 13.5px; }
-  .smc-addr { font-size: 11.5px; line-height: 1.4; }
-
-  .machine-view { padding: 22px 18px 46px; }
-  .mv-head { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 16px; }
-  .mv-title { font-size: 23px; }
-  .new-product-btn { width: 100%; padding: 13px; font-size: 11.5px; }
-  .floor-label { font-size: 10px; letter-spacing: 2px; }
-
-  .slots { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
-  .slot { padding: 9px; }
-  .slot-img { height: 84px; }
-  .slot-name { font-size: 12px; min-height: 32px; }
-  .slot-count { font-size: 11.5px; }
-  .slot-price { font-size: 16px; }
-
-  /* Modales -> bottom sheets */
-  .modal-overlay { padding: 0; align-items: flex-end; }
-  .modal { max-width: none; width: 100%; border-left: none; border-right: none; border-bottom: none; border-radius: 14px 14px 0 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px)); max-height: 88vh; max-height: 88dvh; animation: bsSheetUp 0.22s ease-out; }
-  @keyframes bsSheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-  .modal::before { content: ''; display: block; width: 38px; height: 4px; border-radius: 4px; background: var(--gray-mid); margin: -4px auto 16px; }
-  .modal-close { top: 8px; right: 10px; font-size: 22px; padding: 6px 8px; }
-  .m-field { margin-bottom: 12px; }
-  /* 16px = pas de zoom auto iOS au focus */
-  .m-field input, .m-field textarea, .notify-form input { font-size: 16px; padding: 13px 14px; }
-  .m-submit { padding: 15px; }
-  .sm-img { height: 130px; }
-
-  .coming-soon-country { padding: 36px 18px 60px; }
-  .csc-inner { padding: 40px 20px; }
-  .csc-title { font-size: 26px; }
-  .csc-sub { font-size: 13.5px; }
-  .notify-form button { padding: 14px 18px; }
-
-  .state-msg { padding: 44px 18px; }
-
-  .cookie-banner { bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 10px); padding: 14px 16px; gap: 12px; }
-  .cookie-text { font-size: 12.5px; line-height: 1.5; }
-  .cookie-btn { padding: 12px; font-size: 10.5px; }
-}
-
-/* ---------- < 380px ---------- */
-@media (max-width: 380px) {
-  .page-title { font-size: 30px; }
-  .stat-value { font-size: 25px; }
-  .stat { padding: 11px 12px; }
-  .machine-tab { width: 74%; }
-  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mob-nav a { font-size: 7.5px; }
-}
-
-/* Onglets machines : liens directs, nom complet du lieu visible */
-a.machine-tab { text-decoration: none; }
-.machine-tab { flex: 1 0 auto; }
-.mt-name { overflow: visible; text-overflow: clip; }
-.smc-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.smc-link { background: none; border: 1px solid var(--gray-mid); border-radius: var(--radius); color: var(--white); font-family: inherit; font-size: 12px; padding: 8px 12px; cursor: pointer; white-space: nowrap; transition: border-color .2s; }
-.smc-link:hover { border-color: var(--red); }
-.smc-link:focus-visible, a.machine-tab:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
-@media (min-width: 769px) { .machine-tab { min-width: 118px; padding-left: 12px; padding-right: 12px; } .mt-sub { letter-spacing: .5px; } }
-</style>
 <script>
 /* Verrou de scroll + Échap sur les modales */
 (function () {

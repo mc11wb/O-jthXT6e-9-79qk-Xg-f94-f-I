@@ -1,7 +1,9 @@
 {%- comment -%}
-  ACCUEIL, ONGLET SUISSE : les machines de la carte (GENEVA_LOCATIONS) et leur
-  état ouvert / fermé / bientôt, depuis _data/machines.yml (pays: ch).
-  À placer dans le <script> de la carte, après l'include ch-ouverture.html.
+  ACCUEIL, ONGLET SUISSE : les machines de la carte (GENEVA_LOCATIONS), leur
+  état ouvert / fermé / bientôt, le sélecteur de canton et la vue d'ensemble,
+  depuis _data/machines.yml (pays: ch). Commun aux quatre pages d'accueil.
+  À placer dans le <script> de la carte, après l'include ch-ouverture.html et
+  après « let gMapRef, gMarkersRef ».
   Les horaires des bulles viennent de « ouverture » (_includes/horaires.html).
 {%- endcomment -%}
 {%- assign as_ms = site.data.machines | where: "pays", "ch" -%}
@@ -36,3 +38,88 @@ function bsRefreshOpenState() {
   }
 }
 window.bsChAfter = bsRefreshOpenState;
+
+{% include ch-carte.html %}
+
+/* ---------- Sélecteur de canton, vue d'ensemble ----------
+   La zone vient de GENEVA_LOCATIONS (zone = canton de la machine). « all » est
+   la vue par défaut : la carte montre toute la Suisse romande, comme la carte
+   belge, et la liste donne toutes les machines. Un bouton de canton zoome sur
+   ce canton et ne garde que ses lignes. Sur la vue d'ensemble, les machines
+   trop proches pour être distinguées sont réunies en un point numéroté
+   (_includes/ch-carte.html) : un clic dessus zoome sur leur canton, puis, si
+   elles sont encore groupées, sur ces machines. */
+{%- assign as_t = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en %}
+{%- assign as_lang = page.lang | default: "en" %}
+const BS_CANTONS = { {%- for c in site.data.cantons -%}{{ c.id | jsonify }}: {{ c.nom[as_lang] | default: c.nom.en | jsonify }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} };
+let bsZone = 'all';
+let bsInfo = null;      // bulle ouverte sur la carte suisse
+let bsCarte = null;     // cadrage et regroupement, créé par bsCarteInit()
+function bsZoneOf(loc) { return (loc && loc.zone) || 'ge'; }
+function bsLocsZone(zone) { return GENEVA_LOCATIONS.filter(function(loc) { return zone === 'all' || bsZoneOf(loc) === zone; }); }
+function setCity(zone) {
+  bsZone = zone;
+  document.querySelectorAll('#tab-geneva .map-city').forEach(function(b) {
+    const on = b.getAttribute('data-zone') === zone;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  let first = true;
+  document.querySelectorAll('#tab-geneva .map-location-item').forEach(function(it) {
+    const iz = it.getAttribute('data-zone') || 'ge';
+    const show = zone === 'all' || iz === zone || iz === 'all';
+    it.hidden = !show;
+    it.classList.toggle('first-vis', show && first);
+    if (show) first = false;
+  });
+  if (!bsCarte) return;
+  if (bsInfo) { bsInfo.close(); bsInfo = null; }
+  bsCarte.cadrer(bsLocsZone(zone));
+}
+/* Appelé par initMap une fois les points posés sur la carte */
+function bsCarteInit() {
+  bsCarte = bsCarteSuisse({
+    map: gMapRef,
+    el: document.getElementById('map-geneva'),
+    barre: document.querySelector('#tab-geneva .map-cities'),
+    locs: GENEVA_LOCATIONS,
+    markers: gMarkersRef,
+    icone: function() { return { path: google.maps.SymbolPath.CIRCLE, scale: 15, fillColor: '#E8183C', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 2 }; },
+    etiquette: function(ids) { return { text: String(ids.length), color: '#ffffff', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', fontWeight: '700' }; },
+    titre: function(ids) {
+      const z = bsZoneOf(GENEVA_LOCATIONS[ids[0]]);
+      const meme = ids.every(function(i) { return bsZoneOf(GENEVA_LOCATIONS[i]) === z; });
+      return (meme && BS_CANTONS[z] ? {{ as_t.carte_groupe | jsonify }}.replace('%canton%', BS_CANTONS[z]) : {{ as_t.carte_groupe_n | jsonify }}).replace('%n%', ids.length);
+    },
+    clic: function(ids) {
+      if (bsZone === 'all') { setCity(bsZoneOf(GENEVA_LOCATIONS[ids[0]])); return; }
+      if (bsInfo) { bsInfo.close(); bsInfo = null; }
+      bsCarte.cadrer(ids.map(function(i) { return GENEVA_LOCATIONS[i]; }));
+    }
+  });
+  setCity(bsZone);
+}
+(function() {
+  function initCities() {
+    document.querySelectorAll('#tab-geneva [data-zone-count]').forEach(function(s) {
+      s.textContent = bsLocsZone(s.getAttribute('data-zone-count')).length;
+    });
+    setCity(bsZone);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initCities); } else { initCities(); }
+})();
+
+/* Clic sur une ligne de la liste : la carte zoome sur le canton de la machine, puis ouvre sa bulle */
+function openPopupByIndex(i) {
+  if (GENEVA_LOCATIONS[i] && bsZoneOf(GENEVA_LOCATIONS[i]) !== bsZone) setCity(bsZoneOf(GENEVA_LOCATIONS[i]));
+  const mapSection = document.getElementById('where');
+  if (mapSection) {
+    mapSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  // la bulle s'ouvre une fois le défilement terminé
+  setTimeout(function() {
+    if (!gMapRef || !gMarkersRef[i]) return;
+    google.maps.event.trigger(gMarkersRef[i], 'click');
+    gMapRef.panTo(gMarkersRef[i].getPosition());
+  }, 600);
+}

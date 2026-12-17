@@ -6,8 +6,10 @@ page: presse
 <html lang="nl">
 <head>
 {% include head.html %}
-<title>Perskamer | BoosterStop</title>
-<meta name="description" content="Persinformatie over BoosterStop, het netwerk van kaartautomaten in België en Genève. Feiten, cijfers en perscontact.">
+{%- capture pg_titre -%}Perskamer: feiten, cijfers en perscontact | BoosterStop{%- endcapture -%}
+{%- capture pg_desc -%}Persinformatie over BoosterStop, het netwerk van kaartautomaten in België en Genève. Feiten, cijfers en perscontact.{%- endcapture %}
+<title>{{ pg_titre }}</title>
+<meta name="description" content="{{ pg_desc }}">
 {% include hreflang.html %}
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -18,6 +20,7 @@ page: presse
 <meta property="og:locale" content="en_CH">
 <meta property="og:image" content="https://boosterstop.com/front%20transparent.png">
 <link rel="stylesheet" href="/assets/presse.css?v={{ site.time | date: '%s' }}">
+{% include ld-page.html titre=pg_titre desc=pg_desc fil="f_presse" %}
 </head>
 <body>
 {% include nav.html %}

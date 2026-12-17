@@ -25,10 +25,10 @@
 <meta property="og:title" content="{{ tx.og_title }}">
 <meta property="og:description" content="{{ tx.og_description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta property="og:image" content="{{ site.url }}/logo.png">
 <meta property="og:locale" content="{{ lang_info.locale }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/newsletter.css?v={{ site.time | date: '%s' }}">
+{% include ld-page.html titre=tx.title desc=tx.description fil="nav_newsletter" %}
 </head>
 <body>
 

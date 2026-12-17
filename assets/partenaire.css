@@ -22,6 +22,8 @@
   .p-faits li { display: flex; align-items: center; gap: 10px; }
   .p-faits li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); flex-shrink: 0; }
   .p-hero-img { display: flex; justify-content: center; }
+  /* <picture> (AVIF, WebP, PNG) : sans boîte propre, la mise en page reste celle de l'image */
+  .p-hero-img picture { display: contents; }
   .p-hero-img img { width: 100%; max-width: 290px; height: auto; filter: drop-shadow(0 30px 70px rgba(0,0,0,0.85)); }
 
   /* SECTIONS */

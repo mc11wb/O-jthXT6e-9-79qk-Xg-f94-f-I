@@ -1,0 +1,157 @@
+{%- comment -%}
+  STOCK LIVE, ONGLET SUISSE : la carte, le sélecteur de canton et le choix de
+  la machine. Commun aux quatre pages stock.html (aucun texte propre à une
+  langue ici, hors l'info-bulle des points numérotés, lue dans _data/suisse.yml).
+  À placer dans le <script> de la page, après MACHINES (_includes/stock-ch-data.html)
+  et après « let currentMachine, machineData, machineLoaded, stockMapRef, stockMarkers ».
+{%- endcomment -%}
+{%- assign sc_t = site.data.suisse.commun[page.lang] | default: site.data.suisse.commun.en -%}
+{%- assign sc_lang = page.lang | default: "en" -%}
+const STOCK_CANTONS = { {%- for c in site.data.cantons -%}{{ c.id | jsonify }}: {{ c.nom[sc_lang] | default: c.nom.en | jsonify }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} };
+/* ---------- MAP ---------- */
+{% include ch-carte.html %}
+let stockCarte = null;      // cadrage et regroupement des points (_includes/ch-carte.html)
+function initStockMap() {
+  const darkStyles = [
+    { elementType: 'geometry', stylers: [{ color: '#111111' }] },
+    { elementType: 'labels', stylers: [{ visibility: 'off' }] },
+    { featureType: 'administrative.locality', elementType: 'labels.text', stylers: [{ visibility: 'on' }] },
+    { featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [{ color: '#777777' }] },
+    { featureType: 'administrative.locality', elementType: 'labels.text.stroke', stylers: [{ color: '#111111' }] },
+    { featureType: 'road.arterial', elementType: 'geometry', stylers: [{ color: '#1e1e1e' }] },
+    { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#252525' }] },
+    { featureType: 'road.local', elementType: 'geometry', stylers: [{ color: '#181818' }] },
+    { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0a0a0a' }] },
+    { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+    { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+    { featureType: 'landscape', elementType: 'geometry', stylers: [{ color: '#111111' }] },
+    { featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{ color: '#2a2a2a' }] }
+  ];
+  // vue de départ : toute la Suisse romande (le cadrage exact est fait par fitStockMap)
+  stockMapRef = new google.maps.Map(document.getElementById('stockMap'), {
+    zoom: 8, center: { lat: 46.6, lng: 6.62 },
+    disableDefaultUI: true, gestureHandling: 'cooperative', styles: darkStyles
+  });
+  MACHINES.forEach(function(m, i) {
+    const marker = new google.maps.Marker({
+      position: { lat: m.lat, lng: m.lng },
+      map: stockMapRef,
+      icon: markerIcon(i === currentMachine)
+    });
+    marker.addListener('click', function() { selectMachine(i); });
+    stockMarkers.push(marker);
+  });
+  /* Machines trop proches pour être distinguées (vue d'ensemble) : un point numéroté,
+     rouge s'il contient la machine affichée. Un clic zoome sur leur canton, puis sur elles. */
+  stockCarte = bsCarteSuisse({
+    map: stockMapRef,
+    el: document.getElementById('stockMap'),
+    barre: document.querySelector('#panel-ch .map-cities'),
+    locs: MACHINES,
+    markers: stockMarkers,
+    icone: function(ids) {
+      const actif = ids.indexOf(currentMachine) > -1;
+      return { path: google.maps.SymbolPath.CIRCLE, scale: 15, fillColor: actif ? '#E8183C' : '#FFD000', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 2 };
+    },
+    etiquette: function(ids) {
+      return { text: String(ids.length), color: ids.indexOf(currentMachine) > -1 ? '#ffffff' : '#120F2A', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', fontWeight: '700' };
+    },
+    titre: function(ids) {
+      const z = stockZoneOf(ids[0]);
+      const meme = ids.every(function(i) { return stockZoneOf(i) === z; });
+      return (meme && STOCK_CANTONS[z] ? {{ sc_t.carte_groupe | jsonify }}.replace('%canton%', STOCK_CANTONS[z]) : {{ sc_t.carte_groupe_n | jsonify }}).replace('%n%', ids.length);
+    },
+    clic: function(ids) {
+      if (stockZone === 'all') { setStockCity(stockZoneOf(ids[0])); return; }
+      // déjà dans le canton : zoom sur ces machines ; le cadrage du canton revient au prochain choix
+      stockCarte.cadrer(ids.map(function(i) { return MACHINES[i]; }));
+      stockVueLocale = true;
+    }
+  });
+  // zoom à deux doigts ou à la molette : les points se séparent ou se regroupent selon l'échelle
+  stockMapRef.addListener('zoom_changed', function() { stockCarte.regrouper(); });
+  fitStockMap();
+}
+/* Cadrage : « all » (par défaut) montre toutes les machines suisses sur une carte,
+   comme la carte belge ; sinon la carte zoome sur le canton de la machine affichée. */
+let stockZone = 'all';
+let stockVueLocale = false;     // vrai après un zoom sur un groupe de points
+function fitStockMap() {
+  if (!stockCarte) return;
+  stockVueLocale = false;
+  stockCarte.cadrer(MACHINES.filter(function(m, i) { return stockZone === 'all' || stockZoneOf(i) === stockZone; }));
+}
+function markerIcon(active) {
+  return {
+    path: google.maps.SymbolPath.CIRCLE,
+    scale: active ? 12 : 9,
+    fillColor: active ? '#E8183C' : '#FFD000',
+    fillOpacity: 1,
+    strokeColor: '#ffffff',
+    strokeWeight: active ? 2 : 1.5
+  };
+}
+function updateMarkerStyles() {
+  stockMarkers.forEach(function(mk, i) { mk.setIcon(markerIcon(i === currentMachine)); });
+  if (stockCarte) stockCarte.regrouper();
+}
+function selectBeMachine(btn) {
+  document.querySelectorAll('#panel-be .machine-tab').forEach(function(t) { t.classList.remove('active'); });
+  btn.classList.add('active');
+}
+
+/* ---------- Sélecteur de canton ----------
+   « Toutes » : tous les onglets et la carte d'ensemble, sans changer de machine.
+   Un canton : ses onglets, la carte zoomée dessus, et une de ses machines affichée. */
+let lastGeMachine = 0;
+function stockZoneOf(i) { return (MACHINES[i] && MACHINES[i].zone) || 'ge'; }
+function setStockCity(zone) {
+  if (zone === 'all') { stockZone = 'all'; updateCityUI(); fitStockMap(); return; }
+  if (stockZone === zone) return;
+  // la machine affichée reste si elle est dans ce canton ; sinon la dernière vue à Genève, ou la première du canton
+  const i = stockZoneOf(currentMachine) === zone ? currentMachine
+    : (zone === 'ge' ? lastGeMachine : MACHINES.findIndex(function(m, k) { return stockZoneOf(k) === zone; }));
+  if (i >= 0) selectMachine(i, false);
+}
+function updateCityUI() {
+  const zone = stockZone;
+  if (stockZoneOf(currentMachine) === 'ge') lastGeMachine = currentMachine;
+  document.querySelectorAll('#panel-ch .map-city').forEach(function(b) {
+    const on = b.getAttribute('data-zone') === zone;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('#panel-ch [data-zone-count]').forEach(function(s) {
+    const z = s.getAttribute('data-zone-count');
+    s.textContent = MACHINES.filter(function(m, k) { return z === 'all' || stockZoneOf(k) === z; }).length;
+  });
+  document.querySelectorAll('#panel-ch .machine-tab').forEach(function(t, i) { t.hidden = zone !== 'all' && stockZoneOf(i) !== zone; });
+}
+function updateMachineTabs() {
+  updateCityUI();
+  document.querySelectorAll('#panel-ch .machine-tab').forEach(function(t, i) {
+    t.classList.toggle('active', i === currentMachine);
+  });
+  /* l'onglet choisi reste visible dans la rangée qui défile (mobile) */
+  var row = document.getElementById('machineTabs'), tab = row && row.children[currentMachine];
+  if (tab) row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+}
+function selectMachine(i, scroll) {
+  const avant = stockZone;
+  currentMachine = i;
+  stockZone = stockZoneOf(i);     // choisir une machine zoome sur son canton
+  document.getElementById('smcName').textContent = MACHINES[i].name;
+  document.getElementById('smcAddr').textContent = MACHINES[i].addr;
+  var smcH = document.getElementById('smcHours'); if (smcH) smcH.textContent = MACHINES[i].hours || '';
+  document.getElementById('smcNote').textContent = MACHINES[i].note || '';
+  updateMachineTabs();
+  updateMarkerStyles();
+  if (stockZone !== avant || stockVueLocale) fitStockMap();
+  renderFloors();
+  if (!machineLoaded[i]) ensureMachine(i);     // machine pas encore lue : elle passe devant les autres
+  try { history.replaceState(null, '', '?machine=' + MACHINES[i].slug); } catch (e) {}
+  if (scroll !== false) {
+    const mv = document.getElementById('machineView');
+    if (mv) mv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
