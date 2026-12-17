@@ -82,17 +82,25 @@
     <div class="lp-hero-txt">
       <p class="lp-lead">{{ t.hero_jeux }} {{ t.hero_reseau | replace: "%n%", rs_ch.size }}{% if rs_ch_avenir.size > 0 %}{{ t.hero_reseau_plus | replace: "%total%", lp_total | replace: "%jour%", rs_avenir_jour }}{% endif %}.</p>
       <a class="lp-push" href="#machines" data-ev="cta" data-z="machine">{{ t.cta_machine }}</a>
-      <a class="lp-btn lp-btn-o lp-hero-2" href="{{ lp_base }}stock.html" data-ev="stock" data-z="hero">{{ t.cta_stock }}</a>
     </div>
     <div class="lp-hero-img">
       <picture><source srcset="/assets/hero-machine-400.avif 400w, /assets/hero-machine.avif 605w" sizes="(max-width: 500px) 30vw, (max-width: 899px) 150px, 320px" type="image/avif"><source srcset="/assets/hero-machine-400.webp 400w, /assets/hero-machine.webp 605w" sizes="(max-width: 500px) 30vw, (max-width: 899px) 150px, 320px" type="image/webp"><img src="/assets/hero-machine-400.webp" alt="{{ t.machine_alt }}" width="400" height="595" fetchpriority="high" decoding="async"></picture>
     </div>
   </div>
+  <div class="lp-hero-bas">
+    {%- comment %} Offre de la newsletter suisse, dès le haut de page : mène au formulaire {% endcomment %}
+    <a class="lp-offre" href="#newsletter" data-ev="cta" data-z="newsletter">
+      <span class="lp-offre-n" aria-hidden="true">-{{ lp_rem }}</span>
+      <span class="lp-offre-t"><strong><span class="lp-vh">-{{ lp_rem }} : </span>{{ t.hero_offre }}</strong><small>{{ t.hero_offre_sub }}</small></span>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
+    <a class="lp-btn lp-btn-o lp-hero-2" href="{{ lp_base }}stock.html" data-ev="stock" data-z="hero">{{ t.cta_stock }}</a>
   <ul class="lp-atouts">
-    {%- for a in t.atouts %}
-    <li>{{ a }}</li>
-    {%- endfor %}
-  </ul>
+      {%- for a in t.atouts %}
+      <li>{{ a }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
 </section>
 
 <!-- OÙ SONT LES MACHINES -->
@@ -143,6 +151,7 @@
 {%- comment -%}
   EN STOCK : relevé quotidien (_data/stock.json), les produits présents dans le plus de machines suisses.
      Le prix est celui du relevé ; « dès » quand il diffère d'une machine à l'autre.
+     Seuls les produits de la liste « meilleures_ventes » (_data/landing.yml) sont affichés, dans son ordre.
      Le bloc disparaît si le relevé a plus de trois jours : on n'affiche pas un stock périmé.
 {%- endcomment %}
 {%- assign lp_vide = "" | split: "" -%}
@@ -162,14 +171,13 @@
   {%- assign lp_age = site.time | date: "%s" | minus: lp_t0 -%}
 {%- endif -%}
 {%- if lp_nm > 0 and lp_age < 259200 %}
-{%- assign lp_grp = lp_noms | group_by_exp: "x", "x" | sort: "size" | reverse -%}
-{%- assign lp_sd = site.data.stock.maj | date: "%d/%m" -%}{%- assign lp_sh = site.data.stock.maj | date: "%H:%M" %}
-<section class="lp-sec lp-stock" id="stock">
-  <h2 class="lp-h2">{{ t.stock_titre }}</h2>
-  <p class="lp-sub">{{ t.stock_releve | replace: "%d%", lp_sd | replace: "%h%", lp_sh | replace: "%n%", lp_nm }}</p>
-  <ul class="lp-rail">
-    {%- for g in lp_grp limit: 6 %}
-    {%- assign lp_ps = lp_prod | where: "nom", g.name -%}
+{%- assign lp_grp = lp_noms | group_by_exp: "x", "x" -%}
+{%- assign lp_k = 0 -%}
+{%- capture lp_rail -%}
+  {%- for nm in site.data.landing.meilleures_ventes -%}
+    {%- assign g = lp_grp | where: "name", nm | first -%}
+    {%- if g and lp_k < 6 -%}
+    {%- assign lp_ps = lp_prod | where: "nom", nm -%}
     {%- assign lp_min = 0 -%}{%- assign lp_minS = "" -%}{%- assign lp_multi = false -%}
     {%- for p in lp_ps -%}
       {%- if p.prix -%}
@@ -180,11 +188,21 @@
         {%- endif -%}
       {%- endif -%}
     {%- endfor %}
-    <li><span class="lp-rail-n"><bdi>{{ g.name | escape }}</bdi><small>{% if g.size == 1 %}{{ t.stock_dans_1 }}{% else %}{{ t.stock_dans_n | replace: "%n%", g.size }}{% endif %}</small></span>{% if lp_minS != "" %}<span class="lp-prix">{% if lp_multi %}<small>{{ t.stock_des }}</small> {% endif %}CHF {{ lp_minS }}</span>{% endif %}</li>
-    {%- endfor %}
+    <li><span class="lp-rail-n"><bdi>{{ nm | escape }}</bdi><small>{% if g.size == 1 %}{{ t.stock_dans_1 }}{% else %}{{ t.stock_dans_n | replace: "%n%", g.size }}{% endif %}</small></span>{% if lp_minS != "" %}<span class="lp-prix">{% if lp_multi %}<small>{{ t.stock_des }}</small> {% endif %}CHF {{ lp_minS }}</span>{% endif %}</li>
+    {%- assign lp_k = lp_k | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if lp_k > 0 %}
+{%- assign lp_sd = site.data.stock.maj | date: "%d/%m" -%}{%- assign lp_sh = site.data.stock.maj | date: "%H:%M" %}
+<section class="lp-sec lp-stock" id="stock">
+  <h2 class="lp-h2">{{ t.stock_titre }}</h2>
+  <p class="lp-sub">{{ t.stock_releve | replace: "%d%", lp_sd | replace: "%h%", lp_sh }}</p>
+  <ul class="lp-rail">{{ lp_rail }}
   </ul>
   <a class="lp-btn lp-btn-o" href="{{ lp_base }}stock.html" data-ev="stock" data-z="releve">{{ t.stock_cta }}</a>
 </section>
+{%- endif %}
 {%- endif %}
 
 {%- comment -%}

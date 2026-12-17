@@ -28,27 +28,46 @@
 
 # Jeux affichés en raccourcis : clés de _data/licences.yml (chacune a sa page
 # cartes-<clé>-geneve.html).
-jeux: [pokemon, one-piece, magic, yu-gi-oh, lorcana, dragon-ball, riftbound, naruto]
+jeux: [pokemon, one-piece, dragon-ball, magic, yu-gi-oh, lorcana, riftbound]
 
 # « Prochaines sorties » : la prochaine sortie datée et confirmée de chacun de
 # ces jeux, lue dans _data/sorties.yml, de la plus proche à la plus lointaine.
 sorties_jeux: [pokemon, one-piece, magic, lorcana]
+
+# « Meilleures ventes » : les noms exacts des produits, tels qu'ils sont écrits dans
+# les machines (et dans _data/stock.json), du plus vendu au moins vendu. La page
+# affiche les 6 premiers qui sont en stock au dernier relevé, avec leur prix.
+# Un nom qui ne correspond à aucun produit en stock est simplement ignoré.
+# Liste du 17 décembre 2026, d'après l'export des ventes (unités vendues).
+meilleures_ventes:
+  - "🇰🇷30ᵉ Anniversaire Booster Pokémon"
+  - "🇨🇳 30ᵉ Anniversaire Booster Pokémon"
+  - "🇫🇷Pokemon Mystery Graded"
+  - "🇯🇵Pokemon Mystery Graded"
+  - "🇯🇵OP18 Booster One Piece"
+  - "🇫🇷B32 Booster Dragon Ball Super Masters"
+  - "🇯🇵 OP17 Booster The World's Strongest Warriors"
+  - "🇯🇵 Clay Burst Pokemon Booster"
+  - "🇫🇷 B28 Booster Dragon Ball Super"
+  - "🇯🇵One Piece Mystery Graded"
 
 suisse:
   fr:
     title: "BoosterStop en Suisse romande : trouvez votre distributeur"
     description: "Boosters Pokémon, One Piece et Dragon Ball scellés d'usine, en distributeur à Genève et en Suisse romande. Carte des machines, stock en direct, code -10%."
     og_title: "Des boosters en distributeur, près de chez vous"
-    og_description: "Pokémon, One Piece, Dragon Ball, Naruto et plus, scellés d'usine. Trouvez la machine la plus proche et voyez son stock en direct."
+    og_description: "Pokémon, One Piece, Dragon Ball et plus, scellés d'usine. Trouvez la machine la plus proche et voyez son stock en direct."
     # --- haut de page ---
     passer: Aller aux machines
     langue_autre: English
     h1: ["Des boosters", "en distributeur,", "près de chez vous."]
-    hero_jeux: "Pokémon, One Piece, Dragon Ball, Naruto, Magic et plus, scellés d'usine."
+    hero_jeux: "Pokémon, One Piece, Dragon Ball, Magic et plus, scellés d'usine."
     hero_reseau: "%n% machines en Suisse romande"
     hero_reseau_plus: ", %total% dès le %jour%"
     cta_machine: Trouver ma machine
     cta_stock: Voir le stock en direct
+    hero_offre: "Votre code par email"
+    hero_offre_sub: "Valable dans nos machines suisses"
     atouts: ["Scellés d'usine", "Stock visible en direct", "Espèces, TWINT, carte"]
     machine_alt: "Distributeur BoosterStop : des rangées de boosters scellés derrière la vitre"
     # --- où sont les machines ---
@@ -73,8 +92,8 @@ suisse:
     fiche_aria: Machine choisie
     liste_aria: Les machines
     # --- stock du matin ---
-    stock_titre: En stock dans les machines
-    stock_releve: "Relevé du %d% à %h% dans %n% machines. Le stock bouge dans la journée : Stock Live le montre en direct."
+    stock_titre: Les meilleures ventes
+    stock_releve: "En stock au relevé du %d% à %h%. Le stock bouge dans la journée : Stock Live le montre en direct."
     stock_des: dès
     stock_dans_1: dans 1 machine
     stock_dans_n: "dans %n% machines"
@@ -108,7 +127,7 @@ suisse:
     faq_titre: Questions fréquentes
     faq:
       - q: "Quels jeux trouve-t-on dans les machines ?"
-        r: "Pokémon, One Piece, Dragon Ball Super, Riftbound, Magic: The Gathering, Disney Lorcana, Yu-Gi-Oh!, Naruto et plus. La sélection change selon les sorties et la demande."
+        r: "Pokémon, One Piece, Dragon Ball Super, Riftbound, Magic: The Gathering, Disney Lorcana, Yu-Gi-Oh! et plus. La sélection change selon les sorties et la demande."
       - q: "Comment payer ?"
         r: "En espèces, avec monnaie rendue en pièces et en billets, par TWINT, ou sans contact par carte et smartphone."
       - q: "Quels sont les horaires ?"
@@ -126,15 +145,17 @@ suisse:
     title: "BoosterStop in western Switzerland: find your vending machine"
     description: "Factory-sealed Pokémon, One Piece, Dragon Ball boosters and more, from vending machines in Geneva and western Switzerland. Machine map, live stock, 10% code."
     og_title: "Boosters from a vending machine, close to you"
-    og_description: "Pokémon, One Piece, Dragon Ball, Naruto and more, factory sealed. Find your nearest machine and see what is in it right now."
+    og_description: "Pokémon, One Piece, Dragon Ball and more, factory sealed. Find your nearest machine and see what is in it right now."
     passer: Skip to the machines
     langue_autre: Français
     h1: ["Boosters from", "a vending machine,", "close to you."]
-    hero_jeux: "Pokémon, One Piece, Dragon Ball, Naruto, Magic and more, factory sealed."
+    hero_jeux: "Pokémon, One Piece, Dragon Ball, Magic and more, factory sealed."
     hero_reseau: "%n% machines in western Switzerland"
     hero_reseau_plus: ", %total% from %jour%"
     cta_machine: Find my machine
     cta_stock: See live stock
+    hero_offre: "Your code by email"
+    hero_offre_sub: "Valid in our Swiss machines"
     atouts: ["Factory sealed", "Stock visible live", "Cash, TWINT, card"]
     machine_alt: "BoosterStop vending machine: rows of sealed boosters behind the glass"
     ou_titre: Where the machines are
@@ -157,8 +178,8 @@ suisse:
     fiche_vide: "Pick a machine in the list or on the map: address, hours, directions and stock."
     fiche_aria: Selected machine
     liste_aria: The machines
-    stock_titre: In stock in the machines
-    stock_releve: "Checked on %d% at %h% in %n% machines. Stock moves during the day: Stock Live shows it in real time."
+    stock_titre: Best sellers
+    stock_releve: "In stock at the %d% %h% check. Stock moves during the day: Stock Live shows it in real time."
     stock_des: from
     stock_dans_1: in 1 machine
     stock_dans_n: "in %n% machines"
@@ -187,7 +208,7 @@ suisse:
     faq_titre: Frequent questions
     faq:
       - q: "Which games are in the machines?"
-        r: "Pokémon, One Piece, Dragon Ball Super, Riftbound, Magic: The Gathering, Disney Lorcana, Yu-Gi-Oh!, Naruto and more. The selection changes with releases and demand."
+        r: "Pokémon, One Piece, Dragon Ball Super, Riftbound, Magic: The Gathering, Disney Lorcana, Yu-Gi-Oh! and more. The selection changes with releases and demand."
       - q: "How do I pay?"
         r: "In cash, with change given in coins and notes, with TWINT, or contactless by card and phone."
       - q: "What are the opening hours?"
