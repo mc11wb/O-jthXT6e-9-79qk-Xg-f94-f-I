@@ -1,0 +1,662 @@
+{%- comment -%}
+  LANDING « SUISSE » : page d'arrivée des publicités sur les réseaux sociaux
+  (Instagram, TikTok), pensée d'abord pour le téléphone.
+  Pages : fr/suisse.html et suisse.html (front matter seulement).
+  Textes : _data/landing.yml. Style : assets/landing.css.
+
+  Tout le contenu vient des données du site, rien n'est recopié ici :
+    machines, adresses, horaires, état ouvert / fermé   _data/machines.yml
+                                                        (_includes/machine.html, ch-ouverture.html)
+    carte                                               _includes/ch-carte.html, ch-villes.html
+    stock du matin                                      _data/stock.json
+    newsletter (offre, consentement, formulaire, liste) _data/newsletter.yml, pays « ch »
+    prochaines sorties                                  _data/sorties.yml
+  Ajouter une machine suisse dans machines.yml suffit donc à la faire
+  apparaître ici, sur la carte, dans la liste et dans les compteurs.
+
+  Liens de campagne (voir README, « Landing Suisse ») :
+    ?canton=ge|vd|fr|ne    ouvre la carte sur ce canton
+    ?machine=<id>          ouvre la fiche de cette machine (id de machines.yml)
+    ?utm_source=…          les paramètres utm_ sont joints à l'inscription newsletter
+
+  La page n'est pas indexée (noindex) et n'est pas dans le sitemap : elle sert
+  aux campagnes. Elle garde le bandeau cookies et la mesure d'audience du site.
+{%- endcomment -%}
+{%- assign lg = page.lang | default: "en" -%}
+{%- assign t = site.data.landing.suisse[lg] | default: site.data.landing.suisse.en -%}
+{%- assign tc = site.data.suisse.commun[lg] | default: site.data.suisse.commun.en -%}
+{%- assign ti = site.data.i18n[lg] | default: site.data.i18n.en -%}
+{%- assign lp_li = site.data.langues | where: "code", lg | first -%}
+{%- capture lp_base -%}/{{ lp_li.dossier | default: "" }}{%- endcapture -%}
+{%- assign lp_nl = site.data.newsletter.pays | where: "id", "ch" | first -%}
+{%- assign lp_nt = site.data.newsletter.textes[lg] | default: site.data.newsletter.textes.en -%}
+{%- assign lp_rem = lp_nl.remise | append: "%" -%}
+<!DOCTYPE html>
+<html lang="{{ lg }}">
+<head>
+{% include head.html %}
+{%- assign lp_ms = site.data.machines | where: "pays", "ch" -%}
+{%- assign lp_total = rs_ch.size | plus: rs_ch_avenir.size -%}
+<title>{{ t.title }}</title>
+<meta name="description" content="{{ t.description }}">
+{% include hreflang.html %}
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#120F2A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BoosterStop">
+<meta property="og:title" content="{{ t.og_title }}">
+<meta property="og:description" content="{{ t.og_description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:locale" content="{{ lp_li.locale | default: 'en_US' }}">
+<meta name="twitter:title" content="{{ t.og_title }}">
+<meta name="twitter:description" content="{{ t.og_description }}">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/hero-machine-400.avif 400w, /assets/hero-machine.avif 605w" imagesizes="(max-width: 500px) 30vw, (max-width: 899px) 150px, 320px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/landing.css?v={{ site.time | date: '%s' }}">
+</head>
+<body class="lp">
+<a class="lp-skip" href="#machines">{{ t.passer }}</a>
+
+<header class="lp-top">
+  <a class="lp-logo" href="{{ lp_base }}"><picture><source srcset="/assets/logo.webp" type="image/webp"><img src="/logo.png" alt="BoosterStop" width="225" height="28"></picture></a>
+  <span class="swiss-badge" role="img" title="Made in Switzerland" aria-label="Made in Switzerland"><span class="sb-flag" aria-hidden="true">🇨🇭</span><span class="sb-text">Made in Switzerland</span></span>
+  <div class="lp-top-liens">
+    <a class="lp-top-l" href="#machines">{{ t.barre_machines }}</a>
+    <a class="lp-top-l" href="{{ lp_base }}stock.html" data-ev="stock" data-z="haut">{{ tc.stock_direct }}</a>
+    <a class="lp-top-l" href="#newsletter">{{ t.barre_code | replace: "%remise%", lp_rem }}</a>
+    {%- capture lp_urls -%}|{{ site.pages | map: "url" | join: "|" }}|{%- endcapture -%}
+    {%- for l in site.data.langues -%}
+      {%- capture lp_u -%}/{{ l.dossier | default: "" }}suisse.html{%- endcapture -%}
+      {%- capture lp_p -%}|{{ lp_u }}|{%- endcapture -%}
+      {%- if l.code != lg and lp_urls contains lp_p %}
+    <a class="lp-lang" href="{{ lp_u }}" hreflang="{{ l.code }}" lang="{{ l.code }}" title="{{ l.nom }}">{{ l.code | upcase }}</a>
+      {%- endif -%}
+    {%- endfor %}
+  </div>
+</header>
+
+<main>
+<!-- HAUT DE PAGE -->
+<section class="lp-hero">
+  <h1 class="lp-h1">{% for l in t.h1 %}<span>{{ l }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}</h1>
+  <div class="lp-hero-row">
+    <div class="lp-hero-txt">
+      <p class="lp-lead">{{ t.hero_jeux }} {{ t.hero_reseau | replace: "%n%", rs_ch.size }}{% if rs_ch_avenir.size > 0 %}{{ t.hero_reseau_plus | replace: "%total%", lp_total | replace: "%jour%", rs_avenir_jour }}{% endif %}.</p>
+      <a class="lp-push" href="#machines" data-ev="cta" data-z="machine">{{ t.cta_machine }}</a>
+      <a class="lp-btn lp-btn-o lp-hero-2" href="{{ lp_base }}stock.html" data-ev="stock" data-z="hero">{{ t.cta_stock }}</a>
+    </div>
+    <div class="lp-hero-img">
+      <picture><source srcset="/assets/hero-machine-400.avif 400w, /assets/hero-machine.avif 605w" sizes="(max-width: 500px) 30vw, (max-width: 899px) 150px, 320px" type="image/avif"><source srcset="/assets/hero-machine-400.webp 400w, /assets/hero-machine.webp 605w" sizes="(max-width: 500px) 30vw, (max-width: 899px) 150px, 320px" type="image/webp"><img src="/assets/hero-machine-400.webp" alt="{{ t.machine_alt }}" width="400" height="595" fetchpriority="high" decoding="async"></picture>
+    </div>
+  </div>
+  <ul class="lp-atouts">
+    {%- for a in t.atouts %}
+    <li>{{ a }}</li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<!-- OÙ SONT LES MACHINES -->
+<section class="lp-sec lp-loc" id="machines">
+  <h2 class="lp-h2">{{ t.ou_titre }}</h2>
+  <p class="lp-sub">{{ t.ou_service | replace: "%n%", rs_ch.size }}{% if rs_prochaines.size > 0 %} {% include reseau-phrase.html p="annonce" %}{% endif %}</p>
+  <div class="lp-loc-grille">
+    <div class="lp-loc-carte">
+      <div class="lp-outils">
+        <button type="button" class="lp-autour" id="lpAutour"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/><circle cx="12" cy="12" r="7.5"/></svg><span>{{ t.autour }}</span></button>
+        {% include ch-villes.html fn="lpCanton" %}
+      </div>
+      <p class="lp-autour-msg" id="lpAutourMsg" role="status" aria-live="polite"></p>
+      <div class="lp-map-wrap">
+        <div class="lp-map" id="lpMap" role="region" aria-label="{{ t.carte_aria }}"></div>
+        <p class="lp-map-msg" id="lpMapMsg">{{ t.carte_attente }}</p>
+      </div>
+      <ul class="lp-leg">
+        <li data-etat="open"><span class="lp-dot"></span>{{ t.leg_ouvert }} <b data-n="open"></b></li>
+        <li data-etat="shut"><span class="lp-dot"></span>{{ t.leg_ferme }} <b data-n="shut"></b></li>
+        {%- if rs_ch_avenir.size > 0 %}
+        <li data-etat="soon"><span class="lp-dot"></span>{{ t.leg_bientot }} <b data-n="soon"></b></li>
+        {%- endif %}
+      </ul>
+    </div>
+    <div class="lp-loc-liste">
+      <div class="lp-fiche" id="lpFiche" role="region" aria-live="polite" aria-label="{{ t.fiche_aria }}">
+        <p class="lp-fiche-vide">{{ t.fiche_vide }}</p>
+      </div>
+      <div class="lp-tiles" id="lpTiles" role="group" aria-label="{{ t.liste_aria }}">
+        {%- assign lp_garde = mx.id -%}
+        {%- for m in lp_ms %}
+        {%- include machine.html id=m.id -%}
+        {%- if m.hote == "la-poste" -%}{%- assign lp_hote = "La Poste" -%}{%- elsif m.hote == "king-jouet" -%}{%- assign lp_hote = "King Jouet" -%}{%- else -%}{%- assign lp_hote = "" -%}{%- endif %}
+        <a class="lp-tile" href="{{ lp_base }}{{ m.fichier }}" data-id="{{ m.id }}" data-canton="{{ m.canton }}">
+          <span class="lp-tile-n">{{ mx_lieu }}</span>
+          <span class="lp-tile-h">{{ lp_hote }}</span>
+          <span class="lp-tile-s"><span class="lp-dot"></span><span class="lp-tile-st">&nbsp;</span><span class="lp-tile-d"></span></span>
+        </a>
+        {%- endfor %}
+        {%- if lp_garde %}{% include machine.html id=lp_garde %}{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lp-duo">
+{%- comment -%}
+  EN STOCK : relevé quotidien (_data/stock.json), les produits présents dans le plus de machines suisses.
+     Le prix est celui du relevé ; « dès » quand il diffère d'une machine à l'autre.
+     Le bloc disparaît si le relevé a plus de trois jours : on n'affiche pas un stock périmé.
+{%- endcomment %}
+{%- assign lp_vide = "" | split: "" -%}
+{%- assign lp_prod = lp_vide -%}{%- assign lp_noms = lp_vide -%}{%- assign lp_nm = 0 -%}
+{%- for m in rs_ch -%}
+  {%- assign lp_s = site.data.stock.machines[m.id] -%}
+  {%- if lp_s and lp_s.ok and lp_s.produits and lp_s.produits.size > 0 -%}
+    {%- assign lp_u = lp_s.produits | map: "nom" | uniq -%}
+    {%- assign lp_noms = lp_noms | concat: lp_u -%}
+    {%- assign lp_prod = lp_prod | concat: lp_s.produits -%}
+    {%- assign lp_nm = lp_nm | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign lp_age = 999999 -%}
+{%- if site.data.stock.maj -%}
+  {%- assign lp_t0 = site.data.stock.maj | date: "%s" | plus: 0 -%}
+  {%- assign lp_age = site.time | date: "%s" | minus: lp_t0 -%}
+{%- endif -%}
+{%- if lp_nm > 0 and lp_age < 259200 %}
+{%- assign lp_grp = lp_noms | group_by_exp: "x", "x" | sort: "size" | reverse -%}
+{%- assign lp_sd = site.data.stock.maj | date: "%d/%m" -%}{%- assign lp_sh = site.data.stock.maj | date: "%H:%M" %}
+<section class="lp-sec lp-stock" id="stock">
+  <h2 class="lp-h2">{{ t.stock_titre }}</h2>
+  <p class="lp-sub">{{ t.stock_releve | replace: "%d%", lp_sd | replace: "%h%", lp_sh | replace: "%n%", lp_nm }}</p>
+  <ul class="lp-rail">
+    {%- for g in lp_grp limit: 6 %}
+    {%- assign lp_ps = lp_prod | where: "nom", g.name -%}
+    {%- assign lp_min = 0 -%}{%- assign lp_minS = "" -%}{%- assign lp_multi = false -%}
+    {%- for p in lp_ps -%}
+      {%- if p.prix -%}
+        {%- assign lp_v = p.prix | times: 100 | round -%}
+        {%- if lp_minS == "" -%}{%- assign lp_min = lp_v -%}{%- assign lp_minS = p.prix -%}
+        {%- elsif lp_v != lp_min -%}{%- assign lp_multi = true -%}
+          {%- if lp_v < lp_min -%}{%- assign lp_min = lp_v -%}{%- assign lp_minS = p.prix -%}{%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor %}
+    <li><span class="lp-rail-n"><bdi>{{ g.name | escape }}</bdi><small>{% if g.size == 1 %}{{ t.stock_dans_1 }}{% else %}{{ t.stock_dans_n | replace: "%n%", g.size }}{% endif %}</small></span>{% if lp_minS != "" %}<span class="lp-prix">{% if lp_multi %}<small>{{ t.stock_des }}</small> {% endif %}CHF {{ lp_minS }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  <a class="lp-btn lp-btn-o" href="{{ lp_base }}stock.html" data-ev="stock" data-z="releve">{{ t.stock_cta }}</a>
+</section>
+{%- endif %}
+
+{%- comment -%}
+  NEWSLETTER : l'offre, le consentement, le formulaire et la liste sont ceux de la newsletter suisse (_data/newsletter.yml)
+{%- endcomment %}
+<section class="lp-sec lp-nl" id="newsletter">
+  <p class="lp-nl-num" aria-hidden="true">-{{ lp_rem }}</p>
+  <h2 class="lp-h2">{{ t.nl_titre | replace: "%remise%", lp_rem }}</h2>
+  <p class="lp-sub">{{ lp_nl.offre[lg] | default: lp_nl.offre.en | replace: "%remise%", lp_rem }}</p>
+  <form class="lp-form" id="lpForm" novalidate>
+    <label class="lp-label" for="lpEmail">{{ lp_nt.email_label }}</label>
+    <input class="lp-input" id="lpEmail" name="email" type="email" autocomplete="email" inputmode="email" enterkeyhint="send" placeholder="{{ lp_nt.email_ph }}" required>
+    {%- comment %} Le texte affiché ici est celui qui est enregistré avec l'inscription (consent_texte) : ne rien y ajouter. {% endcomment %}
+    <label class="lp-consent" id="lpConsentRow"><input type="checkbox" id="lpConsent"><span>{{ lp_nt.consent | replace: "%dans%", lp_nl.dans[lg] }}</span></label>
+    <p class="lp-form-err" id="lpErr" role="alert" hidden></p>
+    <button type="submit" class="lp-btn lp-btn-y" id="lpEnvoi">{{ t.nl_bouton | replace: "%remise%", lp_rem }}</button>
+    <a class="lp-form-conf" href="{{ lp_base }}privacy.html">{{ t.nl_confid }}</a>
+  </form>
+  <p class="lp-form-ok" id="lpOk" role="status" hidden></p>
+</section>
+</div>
+
+<div class="lp-duo">
+<!-- COMMENT ÇA MARCHE -->
+<section class="lp-sec lp-etapes">
+  <h2 class="lp-h2">{{ t.etapes_titre }}</h2>
+  <ol class="lp-pas">
+    {%- for e in t.etapes %}
+    <li><strong>{{ e.t }}</strong><span>{{ e.d }}</span></li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<!-- POURQUOI -->
+<section class="lp-sec lp-pourquoi">
+  <h2 class="lp-h2">{{ t.scelle_titre }}</h2>
+  <p class="lp-sub">{{ t.scelle }}</p>
+  <h3 class="lp-h3">{{ t.jeux_titre }}</h3>
+  <ul class="lp-jeux">
+    {%- for j in site.data.landing.jeux %}
+    <li><a href="{{ lp_base }}cartes-{{ j }}-geneve.html">{{ site.data.sorties.licences[j][lg] | default: site.data.licences[j][lg] | default: site.data.licences[j].en }}</a></li>
+    {%- endfor %}
+    <li><a class="lp-jeux-tous" href="{{ lp_base }}licences-geneve.html">{{ t.jeux_tous }}</a></li>
+  </ul>
+  <h3 class="lp-h3">{{ t.langues_titre }}</h3>
+  <p class="lp-sub">{{ t.langues }}</p>
+  <h3 class="lp-h3">{{ t.hotes_titre }}</h3>
+  <p class="lp-sub">{{ t.hotes | replace: "%poste%", rs_poste.size | replace: "%kj%", rs_kj.size }}</p>
+  <ul class="lp-hotes">
+    <li><img src="/assets/partenaires/la-poste.svg" alt="{% if lg == 'fr' %}La Poste Suisse{% else %}Swiss Post{% endif %}" width="500" height="191" loading="lazy" decoding="async"></li>
+    <li><img src="/assets/partenaires/king-jouet.png" alt="King Jouet" width="702" height="168" loading="lazy" decoding="async"></li>
+  </ul>
+</section>
+</div>
+
+<div class="lp-duo">
+{%- comment -%}
+  PROCHAINES SORTIES : la prochaine sortie datée et confirmée de chaque jeu de « sorties_jeux » (_data/landing.yml), lue dans _data/sorties.yml
+{%- endcomment %}
+{%- assign lp_auj = site.time | date: "%Y%m%d" | plus: 0 -%}
+{%- assign lp_so = site.data.sorties.liste | sort: "date" -%}
+{%- assign lp_k = 0 -%}{%- assign lp_pris = "|" -%}
+{%- capture lp_sorties -%}
+  {%- for s in lp_so -%}
+    {%- assign lp_d = s.date | date: "%Y%m%d" | plus: 0 -%}
+    {%- capture lp_cle -%}|{{ s.licence }}|{%- endcapture -%}
+    {%- if lp_d >= lp_auj and site.data.landing.sorties_jeux contains s.licence and s.type != "produit" and s.confirme != false and s.precision == nil -%}
+      {%- unless lp_pris contains lp_cle %}
+    <li><span class="lp-so-d">{% include sortie-date.html s=s %}</span><span class="lp-so-t"><strong>{{ s.titre[lg] | default: s.titre.en }}</strong><small>{{ site.data.sorties.licences[s.licence][lg] | default: site.data.licences[s.licence][lg] | default: s.licence }}</small></span></li>
+        {%- assign lp_k = lp_k | plus: 1 -%}{%- capture lp_pris -%}{{ lp_pris }}{{ s.licence }}|{%- endcapture -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if lp_k > 0 %}
+<section class="lp-sec lp-sorties">
+  <h2 class="lp-h2">{{ t.sorties_titre }}</h2>
+  <ul class="lp-so">{{ lp_sorties }}
+  </ul>
+  <a class="lp-btn lp-btn-o" href="{{ lp_base }}sorties-tcg-geneve.html">{{ t.sorties_cta }}</a>
+</section>
+{%- endif %}
+
+<!-- QUESTIONS FRÉQUENTES -->
+<section class="lp-sec lp-faq">
+  <h2 class="lp-h2">{{ t.faq_titre }}</h2>
+  {%- for f in t.faq %}
+  <details class="lp-q">
+    <summary>{{ f.q }}</summary>
+    <p>{{ f.r }}</p>
+  </details>
+  {%- endfor %}
+</section>
+</div>
+</main>
+
+<footer class="lp-pied">
+  <div class="lp-pied-liens">
+    <a href="{{ lp_base }}">{{ t.pied_site }}</a>
+    <a href="mailto:contact@boosterstop.com">{{ t.pied_contact }}</a>
+    <a href="{{ lp_base }}privacy.html">{{ ti.f_privacy }}</a>
+    <a href="https://www.instagram.com/boosterstoptcg/" target="_blank" rel="noopener me">Instagram</a>
+    <a href="https://www.tiktok.com/@boosterstop_tcg" target="_blank" rel="noopener me">TikTok</a>
+  </div>
+  <p>© {{ site.time | date: "%Y" }} BoosterStop. 247 Distribution SNC, {% if lg == "fr" %}Genève, Suisse{% else %}Geneva, Switzerland{% endif %}.</p>
+</footer>
+
+<!-- BARRE D'ACTIONS (téléphone) -->
+<div class="lp-barre" id="lpBarre" role="navigation" aria-label="{{ t.barre_aria }}">
+  <a href="#machines" data-ev="barre" data-z="machines"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>{{ t.barre_machines }}</span></a>
+  <a href="{{ lp_base }}stock.html" data-ev="stock" data-z="barre"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg><span>{{ t.barre_stock }}</span></a>
+  <a class="lp-barre-code" href="#newsletter" data-ev="barre" data-z="newsletter"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>{{ t.barre_code | replace: "%remise%", lp_rem }}</span></a>
+</div>
+
+<!-- BANNIÈRE COOKIES (la même que sur tout le site, voir _includes/footer.html) -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <div class="cookie-text"><strong>🍪</strong> {{ ti.cookie_txt }} <a href="{{ lp_base }}privacy.html">{{ ti.cookie_plus }}</a>.</div>
+  <div class="cookie-actions">
+    <button class="cookie-btn decline" onclick="setCookieConsent(false)">{{ ti.cookie_ess }}</button>
+    <button class="cookie-btn accept" onclick="setCookieConsent(true)">{{ ti.cookie_ok }}</button>
+  </div>
+</div>
+<script src="/assets/site.js?v={{ site.time | date: '%s' }}"></script>
+
+{% include ch-ouverture.html %}
+<script>
+{% include ch-carte.html %}
+(function () {
+  'use strict';
+  /* ---------- textes et données, écrits depuis _data ---------- */
+  var T = {
+    e: { open: {{ t.e_ouvert | jsonify }}, shut: {{ t.e_ferme | jsonify }}, ferie: {{ t.e_ferie | jsonify }}, soon: {{ t.e_bientot | replace: "%jour%", rs_avenir_jour | jsonify }} },
+    itin: {{ tc.itineraire | jsonify }}, stock: {{ tc.voir_stock | jsonify }}, stockBientot: {{ tc.stock_bientot | jsonify }}, page: {{ tc.voir_page | jsonify }},
+    stockUrl: {{ lp_base | append: "stock.html" | jsonify }},
+    autourCours: {{ t.autour_cours | jsonify }}, autourOk: {{ t.autour_ok | jsonify }}, autourKo: {{ t.autour_ko | jsonify }}, prive: {{ t.autour_prive | jsonify }},
+    carteKo: {{ t.carte_ko | jsonify }},
+    groupe: {{ tc.carte_groupe | jsonify }}, groupeN: {{ tc.carte_groupe_n | jsonify }},
+    dec: {% if lg == "en" %}"."{% else %}","{% endif %},
+    errEmail: {{ lp_nt.err_email | jsonify }}, errConsent: {{ lp_nt.err_consent | jsonify }}, errEnvoi: {{ lp_nt.err_envoi | jsonify }},
+    envoi: {{ lp_nt.envoi | jsonify }}, retry: {{ lp_nt.retry | jsonify }},
+    succes: {{ lp_nl.succes[lg] | default: lp_nl.succes.en | replace: "%remise%", lp_rem | jsonify }},
+    consent: {{ lp_nt.consent | replace: "%dans%", lp_nl.dans[lg] | jsonify }}
+  };
+  var CANTONS = { {%- for c in site.data.cantons -%}{{ c.id | jsonify }}: {{ c.nom[lg] | default: c.nom.en | jsonify }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} };
+  var NL = { endpoint: {{ lp_nl.endpoint | jsonify }}, liste: {{ lp_nl.liste | jsonify }}, statut: {{ lp_nl.statut | jsonify }}, langue: {{ lg | jsonify }} };
+  /* c canton, n nom, l lieu, a adresse, t mention « provisoire », ho horaires, u page de la machine,
+     s stock en direct connecté, g fiche Google de la machine */
+  {%- assign lp_garde = mx.id %}
+  var M = [
+  {%- for m in lp_ms %}{% include machine.html id=m.id %}
+    {%- capture lp_h -%}{% if mx_ouv %}{% include horaires.html o=mx_ouv style="bulle" %}{% endif %}{%- endcapture %}
+    { id: {{ m.id | jsonify }}, c: {{ m.canton | jsonify }}, n: {{ mx_nom | jsonify }}, l: {{ mx_lieu | jsonify }}, a: {{ mx_adresse | jsonify }}, t: {{ mx_bref | jsonify }}, lat: {{ mx_lat }}, lng: {{ mx_lng }}, ho: {{ lp_h | strip | jsonify }}, u: {{ lp_base | append: m.fichier | jsonify }}, s: {% if m.live and m.worker != nil %}true{% else %}false{% endif %}, g: {% if mx_temp %}""{% else %}{{ m.google_place_id | default: "" | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ];
+  {%- if lp_garde %}{% include machine.html id=lp_garde %}{% endif %}
+
+  var byId = {}, tileOf = {};
+  M.forEach(function (m, i) { m.i = i; byId[m.id] = m; });
+  function $(id) { return document.getElementById(id); }
+  var tiles = [].slice.call(document.querySelectorAll('.lp-tile'));
+  tiles.forEach(function (el) { tileOf[el.getAttribute('data-id')] = el; });
+  var canton = 'all', choisi = null;
+  var carte = null, cadre = null, points = [], pret = false;
+
+  /* Mesure d'audience : un événement GA4 par geste utile (voir README, « Landing Suisse ») */
+  function ev(nom, p) { try { if (typeof gtag === 'function') gtag('event', nom, p || {}); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ---------- ouvert, fermé, bientôt (état calculé par ch-ouverture.html) ---------- */
+  function etat(id) { return window.bsChEtat ? window.bsChEtat(id) : null; }
+  function icone(m, sel) {
+    var e = etat(m.id), P = google.maps.SymbolPath.CIRCLE;
+    if (sel) return { path: P, scale: 12, fillColor: '#E8183C', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 2.5 };
+    if (e === 'soon') return { path: P, scale: 9, fillColor: '#120F2A', fillOpacity: 1, strokeColor: '#FFD000', strokeWeight: 2.5 };
+    return { path: P, scale: 10, fillColor: e === 'open' ? '#22C55E' : '#FFD000', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 1.5 };
+  }
+  function majEtats() {
+    var n = { open: 0, shut: 0, soon: 0 };
+    tiles.forEach(function (el) {
+      var e = etat(el.getAttribute('data-id'));
+      el.setAttribute('data-etat', e || '');
+      el.querySelector('.lp-tile-st').textContent = e ? T.e[e] : '';
+      if (e) n[e === 'ferie' ? 'shut' : e]++;
+    });
+    /* la légende de la carte compte les machines ouvertes, fermées et à venir */
+    [].forEach.call(document.querySelectorAll('.lp-leg [data-n]'), function (b) { b.textContent = n[b.getAttribute('data-n')]; });
+    if (choisi) fiche();
+    if (pret) points.forEach(function (p, i) { p.setIcon(icone(M[i], M[i].id === choisi)); });
+  }
+  window.bsChAfter = majEtats;
+
+  /* ---------- itinéraire : Plans sur iPhone, Google Maps ailleurs ---------- */
+  var UA = navigator.userAgent || '';
+  var IOS = /iPhone|iPad|iPod/.test(UA), TEL = IOS || /Android/.test(UA);
+  function itin(m) {
+    if (IOS) return 'https://maps.apple.com/?daddr=' + m.lat + ',' + m.lng;
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + m.lat + '%2C' + m.lng + (m.g ? '&destination_place_id=' + encodeURIComponent(m.g) : '');
+  }
+
+  /* ---------- la fiche de la machine choisie ---------- */
+  function fmt(km) {
+    if (km < 1) return Math.max(50, Math.round(km * 20) * 50) + ' m';
+    return String(km < 10 ? Math.round(km * 10) / 10 : Math.round(km)).replace('.', T.dec) + ' km';
+  }
+  function fiche() {
+    var m = byId[choisi], e = etat(m.id), el = $('lpFiche');
+    var txt = window.bsChTexte ? window.bsChTexte(m.id) : '';
+    var h = '<h3 class="lp-fiche-n">' + esc(m.n) + '</h3>'
+      + '<p class="lp-fiche-a">' + esc(m.a) + (m.t ? '<br><span class="lp-fiche-t">' + esc(m.t) + '</span>' : '') + '</p>'
+      + '<p class="lp-fiche-e" data-etat="' + (e || '') + '"><span class="lp-dot"></span><span>' + esc(txt) + '</span>' + (typeof m.d === 'number' ? '<span class="lp-fiche-d">' + fmt(m.d) + '</span>' : '') + '</p>'
+      + (m.ho ? '<p class="lp-fiche-h">' + m.ho + '</p>' : '')
+      + '<div class="lp-fiche-b"><a class="lp-btn ' + (e === 'soon' ? 'lp-btn-o' : 'lp-btn-r') + '" href="' + itin(m) + '"' + (TEL ? '' : ' target="_blank"') + ' rel="noopener" data-ev="itineraire" data-m="' + m.id + '">' + esc(T.itin) + '</a>'
+      + (m.s && e !== 'soon' ? '<a class="lp-btn lp-btn-o" href="' + T.stockUrl + '?machine=' + encodeURIComponent(m.id) + '" data-ev="stock" data-z="fiche" data-m="' + m.id + '">' + esc(T.stock) + '</a>' : '<span class="lp-fiche-sb">' + esc(T.stockBientot) + '</span>')
+      + '</div><a class="lp-fiche-l" href="' + m.u + '">' + esc(T.page) + '</a>';
+    el.innerHTML = h;
+    el.classList.add('on');
+  }
+  function vider() {
+    choisi = null;
+    var el = $('lpFiche');
+    el.classList.remove('on');
+    el.innerHTML = '<p class="lp-fiche-vide">' + esc({{ t.fiche_vide | jsonify }}) + '</p>';
+    tiles.forEach(function (x) { x.removeAttribute('aria-current'); });
+    if (pret) points.forEach(function (p, i) { p.setIcon(icone(M[i], false)); p.setZIndex(1); });
+  }
+
+  /* ---------- cantons ---------- */
+  function locsDe(c) { return M.filter(function (m) { return c === 'all' || m.c === c; }); }
+  function setCanton(c) {
+    canton = c;
+    [].forEach.call(document.querySelectorAll('.lp-loc .map-city'), function (b) {
+      var on = b.getAttribute('data-zone') === c;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    tiles.forEach(function (el) { el.hidden = !(c === 'all' || el.getAttribute('data-canton') === c); });
+    if (cadre) cadre.cadrer(locsDe(c));
+  }
+  /* bouton de canton (ch-villes.html) : un canton à une seule machine ouvre sa fiche */
+  window.lpCanton = function (c) {
+    if (!CANTONS[c] && c !== 'all') return;
+    setCanton(c);
+    var l = locsDe(c);
+    if (c !== 'all' && l.length === 1) choisir(l[0].id, { auto: true });
+    else if (choisi && c !== 'all' && byId[choisi].c !== c) vider();
+    ev('lp_canton', { canton: c });
+  };
+
+  /* La fiche vient de se remplir : si elle n'est pas entièrement à l'écran, la page défile pour la
+     montrer, avec la carte au-dessus quand l'écran est assez haut. Mesuré une fois la mise en page
+     stabilisée (la fiche a grandi, des tuiles ont pu disparaître). */
+  function montrerFiche() {
+    var raf = window.requestAnimationFrame || function (f) { setTimeout(f, 16); };
+    raf(function () { raf(function () {
+      var vh = window.innerHeight || 0, large = window.matchMedia('(min-width: 900px)').matches;
+      var bas = large ? 16 : 74;                       /* la barre d'actions du téléphone */
+      var f = $('lpFiche').getBoundingClientRect();
+      if (f.top >= 8 && f.bottom <= vh - bas) return;
+      var y0 = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var haut = (large ? f.top : document.querySelector('.lp-map-wrap').getBoundingClientRect().top) + y0 - 8;
+      var y = Math.min(Math.max(haut, f.bottom + y0 - (vh - bas)), f.top + y0 - 8);
+      var doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try { window.scrollTo({ top: y, behavior: doux ? 'smooth' : 'auto' }); } catch (e) { window.scrollTo(0, y); }
+    }); });
+  }
+
+  /* ---------- choisir une machine : tuile, point de la carte, « autour de moi », lien de campagne ---------- */
+  function choisir(id, o) {
+    var m = byId[id];
+    if (!m) return;
+    o = o || {};
+    choisi = id;
+    if (canton !== m.c) setCanton(m.c);
+    tiles.forEach(function (x) { if (x.getAttribute('data-id') === id) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+    fiche();
+    if (pret) {
+      /* encore dans un point numéroté au zoom du canton : la carte se rapproche de cette machine */
+      if (!points[m.i].getVisible()) cadre.cadrer([m]);
+      points.forEach(function (p, i) { p.setIcon(icone(M[i], i === m.i)); p.setZIndex(i === m.i ? 600 : 1); });
+    }
+    if (o.defiler) montrerFiche();
+    if (!o.auto) ev('lp_machine', { machine: id, origine: o.origine || 'liste' });
+  }
+  tiles.forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      choisir(el.getAttribute('data-id'), { defiler: true, origine: 'liste' });
+    });
+  });
+
+  /* ---------- autour de moi : la position sert au tri, elle ne quitte pas l'appareil ---------- */
+  function distance(a, b) {
+    var r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  }
+  $('lpAutour').addEventListener('click', function () {
+    var b = this, msg = $('lpAutourMsg');
+    function fin(texte, resultat) { b.disabled = false; b.classList.remove('cours'); msg.textContent = texte; ev('lp_autour', { resultat: resultat }); }
+    if (!navigator.geolocation) { fin(T.autourKo, 'absent'); return; }
+    b.disabled = true; b.classList.add('cours');
+    msg.textContent = T.autourCours + ' ' + T.prive;
+    navigator.geolocation.getCurrentPosition(function (p) {
+      var ici = { lat: p.coords.latitude, lng: p.coords.longitude };
+      if (!isFinite(ici.lat) || !isFinite(ici.lng)) { fin(T.autourKo, 'echec'); return; }
+      M.forEach(function (m) { m.d = distance(ici, m); });
+      var tri = M.slice().sort(function (x, y) { return x.d - y.d; });
+      var box = $('lpTiles');
+      tri.forEach(function (m) { var el = tileOf[m.id]; el.querySelector('.lp-tile-d').textContent = fmt(m.d); box.appendChild(el); });
+      /* la plus proche parmi les machines déjà en service : on n'envoie personne vers une machine à venir */
+      var service = tri.filter(function (m) { return etat(m.id) !== 'soon'; });
+      var proche = service[0] || tri[0];
+      choisir(proche.id, { auto: true, defiler: true });
+      fin(T.autourOk.replace('%nom%', proche.n).replace('%dist%', fmt(proche.d)), 'ok');
+    }, function (err) {
+      fin(T.autourKo, err && err.code === 1 ? 'refus' : 'echec');
+    }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 600000 });
+  });
+
+  /* ---------- carte Google : chargée au premier geste du visiteur, quand la section approche ----------
+     La page s'affiche donc sans attendre le script de carte, et un visiteur qui repart
+     aussitôt ne le télécharge pas. Sans carte, la liste et les fiches fonctionnent quand même. */
+  var STYLES = [
+    { elementType: 'geometry', stylers: [{ color: '#111111' }] },
+    { elementType: 'labels', stylers: [{ visibility: 'off' }] },
+    { featureType: 'administrative.locality', elementType: 'labels.text', stylers: [{ visibility: 'on' }] },
+    { featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [{ color: '#777777' }] },
+    { featureType: 'administrative.locality', elementType: 'labels.text.stroke', stylers: [{ color: '#111111' }] },
+    { featureType: 'road.arterial', elementType: 'geometry', stylers: [{ color: '#1e1e1e' }] },
+    { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#252525' }] },
+    { featureType: 'road.local', elementType: 'geometry', stylers: [{ color: '#181818' }] },
+    { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0a0a0a' }] },
+    { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+    { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+    { featureType: 'landscape', elementType: 'geometry', stylers: [{ color: '#111111' }] },
+    { featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{ color: '#2a2a2a' }] }
+  ];
+  function carteKo() { var x = $('lpMapMsg'); x.textContent = T.carteKo; x.hidden = false; x.classList.add('ko'); }
+  window.gm_authFailure = carteKo;
+  window.lpCarte = function () {
+    var el = $('lpMap');
+    carte = new google.maps.Map(el, { zoom: 8, center: { lat: 46.6, lng: 6.62 }, disableDefaultUI: true, gestureHandling: 'none', keyboardShortcuts: false, backgroundColor: '#111111', styles: STYLES });
+    M.forEach(function (m, i) {
+      var p = new google.maps.Marker({ position: { lat: m.lat, lng: m.lng }, map: carte, icon: icone(m, false), title: m.n });
+      p.addListener('click', function () { choisir(m.id, { origine: 'carte' }); });
+      points[i] = p;
+    });
+    cadre = bsCarteSuisse({
+      map: carte, el: el, barre: null, locs: M, markers: points,
+      icone: function () { return { path: google.maps.SymbolPath.CIRCLE, scale: 15, fillColor: '#E8183C', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 2 }; },
+      etiquette: function (ids) { return { text: String(ids.length), color: '#ffffff', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', fontWeight: '700' }; },
+      titre: function (ids) {
+        var z = M[ids[0]].c, meme = ids.every(function (i) { return M[i].c === z; });
+        return (meme && CANTONS[z] ? T.groupe.replace('%canton%', CANTONS[z]) : T.groupeN).replace('%n%', ids.length);
+      },
+      clic: function (ids) {
+        if (canton === 'all') { window.lpCanton(M[ids[0]].c); return; }
+        cadre.cadrer(ids.map(function (i) { return M[i]; }));
+      }
+    });
+    pret = true;
+    google.maps.event.addListenerOnce(carte, 'tilesloaded', function () { $('lpMapMsg').hidden = true; });
+    setCanton(canton);
+    if (choisi) choisir(choisi, { auto: true });
+    var tm = null;
+    window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(function () { cadre.cadrer(choisi && !points[byId[choisi].i].getVisible() ? [byId[choisi]] : locsDe(canton)); }, 200); });
+  };
+  var charge = false;
+  function chargerCarte() {
+    if (charge) return;
+    charge = true;
+    var s = document.createElement('script');
+    /* language : les noms de lieux de la carte dans la langue de la page, quelle que soit celle du téléphone */
+    s.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyC-uxCBr3OvNOAgHTklOsATNImLuPrmn0g&language={{ lg }}&region=CH&callback=lpCarte';
+    s.async = true;
+    s.onerror = carteKo;
+    document.head.appendChild(s);
+  }
+  function armer() {
+    var zone = $('machines');
+    if (!('IntersectionObserver' in window)) { chargerCarte(); return; }
+    var io = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) { if (es[i].isIntersecting) { io.disconnect(); chargerCarte(); break; } }
+    }, { rootMargin: '500px 0px' });
+    io.observe(zone);
+  }
+  var GESTES = ['scroll', 'touchstart', 'pointerdown', 'keydown'], arme = false;
+  function geste() {
+    if (arme) return;
+    arme = true;
+    GESTES.forEach(function (n) { window.removeEventListener(n, geste, { passive: true }); });
+    armer();
+  }
+  GESTES.forEach(function (n) { window.addEventListener(n, geste, { passive: true }); });
+
+  /* ---------- liens de campagne : ?canton=vd, ?machine=<id>, utm_ ---------- */
+  var q;
+  try { q = new URLSearchParams(location.search); } catch (e) { q = { get: function () { return null; } }; }
+  var ALIAS = { geneve: 'ge', geneva: 'ge', vaud: 'vd', lausanne: 'vd', fribourg: 'fr', neuchatel: 'ne' };
+  var qm = q.get('machine'), qc = (q.get('canton') || '').toLowerCase();
+  qc = ALIAS[qc] || qc;
+  if (qm && byId[qm]) choisir(qm, { auto: true });
+  else if (CANTONS[qc] && locsDe(qc).length) { setCanton(qc); if (locsDe(qc).length === 1) choisir(locsDe(qc)[0].id, { auto: true }); }
+  /* les paramètres de campagne du lien sont gardés le temps de la visite, pour l'inscription newsletter */
+  var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'], utm = {};
+  UTM.forEach(function (k) { var v = q.get(k); if (v) utm[k] = String(v).slice(0, 80); });
+  try {
+    if (Object.keys(utm).length) sessionStorage.setItem('bs_utm', JSON.stringify(utm));
+    else {
+      var garde = JSON.parse(sessionStorage.getItem('bs_utm') || '{}') || {};
+      UTM.forEach(function (k) { if (typeof garde[k] === 'string' && garde[k]) utm[k] = garde[k].slice(0, 80); });
+    }
+  } catch (e) {}
+
+  /* ---------- clics suivis : boutons marqués data-ev ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-ev]') : null;
+    if (!a) return;
+    var p = {};
+    if (a.getAttribute('data-m')) p.machine = a.getAttribute('data-m');
+    if (a.getAttribute('data-z')) p.zone = a.getAttribute('data-z');
+    ev('lp_' + a.getAttribute('data-ev'), p);
+  });
+
+  /* ---------- newsletter : même envoi que la page Newsletter, pays Suisse ---------- */
+  var form = $('lpForm'), email = $('lpEmail'), consent = $('lpConsent'), err = $('lpErr'), btn = $('lpEnvoi'), ok = $('lpOk');
+  function echec(msg, el) { err.textContent = msg; err.hidden = false; if (el) el.focus(); }
+  email.addEventListener('input', function () { email.classList.remove('err'); err.hidden = true; });
+  consent.addEventListener('change', function () { $('lpConsentRow').classList.remove('err'); err.hidden = true; });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var mail = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { email.classList.add('err'); return echec(T.errEmail, email); }
+    if (!consent.checked) { $('lpConsentRow').classList.add('err'); return echec(T.errConsent, consent); }
+    err.hidden = true;
+    btn.disabled = true; btn.textContent = T.envoi;
+    var corps = {
+      email: mail, pays: 'CH', liste: NL.liste, statut_pays: NL.statut, langue: NL.langue, tcgs: 'All TCGs',
+      consent: 'Yes, opted in to marketing emails (CH)', consent_texte: T.consent, consent_timestamp: new Date().toISOString(),
+      source: 'landing-suisse', _subject: '[BoosterStop CH] Newsletter CH - All TCGs'
+    };
+    Object.keys(utm).forEach(function (k) { corps[k] = utm[k]; });
+    function rate() { btn.disabled = false; btn.textContent = T.retry; echec(T.errEnvoi); }
+    fetch(NL.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(corps) })
+      .then(function (res) {
+        if (!res.ok) { rate(); return; }
+        form.hidden = true;
+        document.body.classList.remove('lp-saisie');     /* le formulaire disparaît : la barre d'actions revient */
+        ok.textContent = T.succes; ok.hidden = false;
+        if (typeof gtag === 'function') gtag('event', 'sign_up', { method: 'newsletter', pays: 'CH', source: 'landing-suisse' });
+      })
+      .catch(rate);
+  });
+  /* ---------- barre d'actions du téléphone ----------
+     Elle apparaît quand le bouton principal du haut a quitté l'écran (inutile de le doubler
+     tant qu'il est visible) et s'efface pendant la saisie de l'email : le clavier ouvert,
+     elle couvrirait le formulaire. */
+  var push = document.querySelector('.lp-push');
+  if (push && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var x = es[es.length - 1];
+      document.body.classList.toggle('lp-barre-on', !x.isIntersecting && x.boundingClientRect.top < 0);
+    }).observe(push);
+  } else {
+    document.body.classList.add('lp-barre-on');
+  }
+  form.addEventListener('focusin', function () { document.body.classList.add('lp-saisie'); });
+  form.addEventListener('focusout', function () { document.body.classList.remove('lp-saisie'); });
+
+  majEtats();
+})();
+</script>
+</body>
+</html>

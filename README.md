@@ -130,7 +130,7 @@ Exemple en cours : en novembre 2026, la machine de La Poste de Thônex est insta
 
 ## Feuilles de style
 
-- Le CSS de chaque famille de pages est dans `assets/` et non plus recopié dans les pages : `accueil.css`, `stock.css`, `licence.css` (les pages `cartes-…`), `machine.css` (pages machines suisses et belges, page Distributeurs), `catalogue.css` (`licences-geneve`), `expansion.css`, `installer.css`, `rachat.css`, `presse.css`, `privacy.css`, `sorties.css`, `lieu.css`, `partenaire.css`, `newsletter.css`. Le navigateur les garde en cache d'une page à l'autre.
+- Le CSS de chaque famille de pages est dans `assets/` et non plus recopié dans les pages : `accueil.css`, `stock.css`, `licence.css` (les pages `cartes-…`), `machine.css` (pages machines suisses et belges, page Distributeurs), `catalogue.css` (`licences-geneve`), `expansion.css`, `installer.css`, `rachat.css`, `presse.css`, `privacy.css`, `sorties.css`, `lieu.css`, `partenaire.css`, `newsletter.css`, `landing.css` (landing Suisse). Le navigateur les garde en cache d'une page à l'autre.
 - Le lien porte `?v={{ site.time | date: '%s' }}` : chaque publication renouvelle le cache, rien à faire à la main.
 - Modifier l'apparence d'une famille = éditer son fichier. Un style propre à une seule page peut rester dans un `<style>` de cette page, après le lien.
 - Jamais de `<style>` dans le corps d'une page ou d'un include : le navigateur le lit après avoir affiché le haut de la page, et la mise en page saute (c'était le cas de Stock Live sur téléphone). Tout va dans le fichier de `assets/`.
@@ -210,6 +210,20 @@ Exemple en cours : en novembre 2026, la machine de La Poste de Thônex est insta
 - Après l'inscription, un bloc **facultatif** « Personnalisez votre newsletter » demande prénom, distributeur habituel (liste lue dans `_data/machines.yml` selon le pays, masquée s'il n'y en a pas) et anniversaire (jour et mois, jamais l'année). Il part au même endpoint avec `type: profil`, la même adresse email, `distributeur` (id de machines.yml), `distributeur_nom` et `anniversaire` au format JJ-MM. L'inscription elle-même ne demande toujours que pays, jeux, email et consentement.
 - Dans Brevo : attributs PRENOM, DISTRIBUTEUR et ANNIVERSAIRE (texte JJ-MM) à mettre à jour sur le contact existant (même email).
 - Ajouter un pays = une entrée dans `pays:` de `_data/newsletter.yml`, avec sa couleur dans le gabarit (`[data-pays="xx"]`).
+
+## Landing Suisse (publicités sur les réseaux sociaux)
+
+- Pages `fr/suisse.html` (adresse `boosterstop.com/fr/suisse`) et `suisse.html` (`boosterstop.com/suisse`, en anglais) : elles ne contiennent que leur front matter. Gabarit `_layouts/landing-suisse.html`, textes `_data/landing.yml`, style `assets/landing.css`.
+- Écrite pour le téléphone : pas de menu du site, un bouton principal (« Trouver ma machine »), puis une barre d'actions en bas d'écran (Machines, Stock, Code) qui apparaît quand ce bouton a quitté l'écran et s'efface pendant la saisie de l'email.
+- **Rien n'est recopié** : machines, adresses, horaires, ouvert / fermé et mise en service viennent de `_data/machines.yml` ; l'offre, le texte de consentement, le formulaire et la liste sont ceux de la newsletter suisse (`_data/newsletter.yml`) ; le bloc « En stock » lit le relevé quotidien (`_data/stock.json`) ; « Prochaines sorties » lit `_data/sorties.yml`. Ajouter une machine suisse dans `machines.yml` suffit à la faire apparaître ici.
+- **Liens de campagne** : `?canton=ge` (ou `vd`, `fr`, `ne`) ouvre la carte sur ce canton ; `?machine=<id>` ouvre la fiche d'une machine (id de `machines.yml`, ex. `king-jouet-lausanne`) ; les paramètres `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` et `utm_term` sont joints à l'inscription newsletter, avec `source: landing-suisse`. Exemple : `https://boosterstop.com/fr/suisse?canton=vd&utm_source=instagram&utm_medium=paid&utm_campaign=vaud-janvier`.
+- **Mesure** (GA4, selon le choix du visiteur dans le bandeau cookies) : `lp_cta`, `lp_autour` (`resultat` : ok, refus, echec, absent), `lp_canton`, `lp_machine`, `lp_itineraire`, `lp_stock`, `lp_barre`, et `sign_up` avec `source: landing-suisse`. Tout passe par la fonction `ev()` du gabarit : c'est le seul endroit à compléter le jour où un pixel Meta ou TikTok est installé (le bandeau cookies devra alors le couvrir).
+- La carte Google n'est téléchargée qu'au premier geste du visiteur (défilement, toucher) : la page s'affiche sans l'attendre. Si la carte ne se charge pas, la liste et les fiches fonctionnent quand même.
+- « Autour de moi » : la position reste dans le navigateur, elle n'est ni envoyée ni mesurée (voir la page Confidentialité). La machine proposée est la plus proche **parmi celles en service**.
+- Le bloc « En stock » disparaît si le relevé a plus de trois jours.
+- La page est en `noindex` et absente de `sitemap.xml` : c'est une page de campagne, proche de l'accueil. Pour la faire référencer, changer la balise robots du gabarit et l'ajouter au sitemap.
+- Les jeux en raccourcis et ceux de « Prochaines sorties » sont les listes `jeux` et `sorties_jeux`, en tête de `_data/landing.yml`.
+- Ajouter une langue : un bloc de textes dans `_data/landing.yml` et un fichier `<dossier>/suisse.html` avec le même front matter.
 
 ## Relevé du stock (SEO)
 

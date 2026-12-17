@@ -1,0 +1,202 @@
+# ============================================================
+# LANDING « SUISSE » : la page d'arrivée des publicités sur les
+# réseaux sociaux (Instagram, TikTok), pensée pour le téléphone.
+#
+# Gabarit : _layouts/landing-suisse.html
+# Pages   : fr/suisse.html (français), suisse.html (anglais).
+#           Elles ne contiennent que leur front matter.
+# Style   : assets/landing.css
+#
+# Rien n'est écrit ici en double avec le reste du site :
+#   machines, adresses, horaires   _data/machines.yml
+#   offre et texte de la newsletter _data/newsletter.yml (pays « ch »)
+#   stock relevé chaque matin       _data/stock.json (relevé quotidien)
+#   prochaines sorties              _data/sorties.yml
+#   libellés communs (Itinéraire, Voir le stock…)  _data/suisse.yml
+# Ce fichier ne porte que les textes propres à la landing.
+#
+# Emplacements : %n% machines en service, %total% avec celles à venir,
+# %jour% (« 1er janvier »), %d% et %h% (date et heure du relevé),
+# %remise% (« 10% »), %nom%, %dist%, %canton%.
+#
+# En français, l'espace avant « ? » et « : » est une espace insécable, pour que
+# la ponctuation ne passe pas seule à la ligne sur un téléphone.
+#
+# Ajouter une langue : copier le bloc « en », le traduire, puis créer
+# <dossier>/suisse.html avec le même front matter et « lang ».
+# ============================================================
+
+# Jeux affichés en raccourcis : clés de _data/licences.yml (chacune a sa page
+# cartes-<clé>-geneve.html).
+jeux: [pokemon, one-piece, magic, yu-gi-oh, lorcana, dragon-ball, riftbound, naruto]
+
+# « Prochaines sorties » : la prochaine sortie datée et confirmée de chacun de
+# ces jeux, lue dans _data/sorties.yml, de la plus proche à la plus lointaine.
+sorties_jeux: [pokemon, one-piece, magic, lorcana]
+
+suisse:
+  fr:
+    title: "BoosterStop en Suisse romande : trouvez votre distributeur"
+    description: "Boosters Pokémon, One Piece et Dragon Ball scellés d'usine, en distributeur à Genève et en Suisse romande. Carte des machines, stock en direct, code -10%."
+    og_title: "Des boosters en distributeur, près de chez vous"
+    og_description: "Pokémon, One Piece, Dragon Ball, Naruto et plus, scellés d'usine. Trouvez la machine la plus proche et voyez son stock en direct."
+    # --- haut de page ---
+    passer: Aller aux machines
+    langue_autre: English
+    h1: ["Des boosters", "en distributeur,", "près de chez vous."]
+    hero_jeux: "Pokémon, One Piece, Dragon Ball, Naruto, Magic et plus, scellés d'usine."
+    hero_reseau: "%n% machines en Suisse romande"
+    hero_reseau_plus: ", %total% dès le %jour%"
+    cta_machine: Trouver ma machine
+    cta_stock: Voir le stock en direct
+    atouts: ["Scellés d'usine", "Stock visible en direct", "Espèces, TWINT, carte"]
+    machine_alt: "Distributeur BoosterStop : des rangées de boosters scellés derrière la vitre"
+    # --- où sont les machines ---
+    ou_titre: Où sont les machines
+    ou_service: "%n% machines en service aujourd'hui."
+    autour: Autour de moi
+    autour_cours: Recherche en cours…
+    autour_ok: "La plus proche : %nom%, à %dist%."
+    autour_ko: "Localisation indisponible. Choisissez votre canton."
+    autour_prive: "Votre position reste sur votre appareil."
+    carte_attente: Chargement de la carte…
+    carte_ko: "La carte ne s'affiche pas. La liste ci-dessous est complète."
+    carte_aria: Carte des distributeurs BoosterStop en Suisse romande
+    leg_ouvert: Ouvert
+    leg_ferme: Fermé
+    leg_bientot: Bientôt
+    e_ouvert: Ouvert
+    e_ferme: Fermé
+    e_ferie: Jour férié
+    e_bientot: "Dès le %jour%"
+    fiche_vide: "Choisissez une machine dans la liste ou sur la carte : adresse, horaires, itinéraire et stock."
+    fiche_aria: Machine choisie
+    liste_aria: Les machines
+    # --- stock du matin ---
+    stock_titre: En stock dans les machines
+    stock_releve: "Relevé du %d% à %h% dans %n% machines. Le stock bouge dans la journée : Stock Live le montre en direct."
+    stock_des: dès
+    stock_dans_1: dans 1 machine
+    stock_dans_n: "dans %n% machines"
+    stock_cta: Voir tout le stock en direct
+    # --- newsletter ---
+    nl_titre: "Votre code de bienvenue, par email"
+    nl_bouton: "Recevoir mon code de %remise%"
+    nl_confid: Politique de confidentialité
+    # --- comment ça marche ---
+    etapes_titre: Comment ça marche
+    etapes:
+      - t: Trouvez la machine
+        d: "Dans des filiales La Poste et des magasins King Jouet, aux horaires du lieu."
+      - t: Vérifiez le stock
+        d: "Chaque machine connectée affiche son inventaire en direct. Vous savez ce qu'il reste avant de partir."
+      - t: Payez et repartez
+        d: "Espèces avec monnaie rendue, TWINT, carte ou smartphone sans contact. Le produit sort tout de suite."
+    # --- pourquoi ---
+    scelle_titre: "Scellé d'usine, jamais trié"
+    scelle: "Tous les produits viennent de distributeurs officiels et restent scellés. Nous ne pesons pas les paquets, nous ne les fouillons pas et nous ne les trions pas."
+    langues_titre: Des cartes dans votre langue
+    langues: "Français, anglais, japonais, chinois, coréen et plus, selon les sets."
+    jeux_titre: Les jeux dans les machines
+    jeux_tous: Toutes les licences
+    hotes_titre: Où elles sont installées
+    hotes: "%poste% filiales La Poste et %kj% magasins King Jouet."
+    # --- sorties ---
+    sorties_titre: Prochaines sorties
+    sorties_cta: Tout le calendrier des sorties
+    # --- questions ---
+    faq_titre: Questions fréquentes
+    faq:
+      - q: "Quels jeux trouve-t-on dans les machines ?"
+        r: "Pokémon, One Piece, Dragon Ball Super, Riftbound, Magic: The Gathering, Disney Lorcana, Yu-Gi-Oh!, Naruto et plus. La sélection change selon les sorties et la demande."
+      - q: "Comment payer ?"
+        r: "En espèces, avec monnaie rendue en pièces et en billets, par TWINT, ou sans contact par carte et smartphone."
+      - q: "Quels sont les horaires ?"
+        r: "Chaque machine suit les horaires du lieu qui l'accueille, filiale La Poste ou magasin King Jouet. Ils sont indiqués pour chaque machine dans la liste plus haut."
+      - q: "Et si le produit que je cherche manque ?"
+        r: "Sur la page Stock Live, vous pouvez demander un réassort ou un nouveau produit. Nous adaptons la sélection à vos demandes."
+    # --- bas de page ---
+    pied_site: Tout le site BoosterStop
+    pied_contact: Contact
+    barre_aria: Raccourcis
+    barre_machines: Machines
+    barre_stock: Stock
+    barre_code: "Code -%remise%"
+  en:
+    title: "BoosterStop in western Switzerland: find your vending machine"
+    description: "Factory-sealed Pokémon, One Piece, Dragon Ball boosters and more, from vending machines in Geneva and western Switzerland. Machine map, live stock, 10% code."
+    og_title: "Boosters from a vending machine, close to you"
+    og_description: "Pokémon, One Piece, Dragon Ball, Naruto and more, factory sealed. Find your nearest machine and see what is in it right now."
+    passer: Skip to the machines
+    langue_autre: Français
+    h1: ["Boosters from", "a vending machine,", "close to you."]
+    hero_jeux: "Pokémon, One Piece, Dragon Ball, Naruto, Magic and more, factory sealed."
+    hero_reseau: "%n% machines in western Switzerland"
+    hero_reseau_plus: ", %total% from %jour%"
+    cta_machine: Find my machine
+    cta_stock: See live stock
+    atouts: ["Factory sealed", "Stock visible live", "Cash, TWINT, card"]
+    machine_alt: "BoosterStop vending machine: rows of sealed boosters behind the glass"
+    ou_titre: Where the machines are
+    ou_service: "%n% machines in service today."
+    autour: Near me
+    autour_cours: Locating…
+    autour_ok: "Nearest: %nom%, %dist% away."
+    autour_ko: "Location unavailable. Pick your canton."
+    autour_prive: "Your location stays on your device."
+    carte_attente: Loading the map…
+    carte_ko: "The map is not loading. The list below is complete."
+    carte_aria: Map of BoosterStop vending machines in western Switzerland
+    leg_ouvert: Open
+    leg_ferme: Closed
+    leg_bientot: Soon
+    e_ouvert: Open
+    e_ferme: Closed
+    e_ferie: Public holiday
+    e_bientot: "From %jour%"
+    fiche_vide: "Pick a machine in the list or on the map: address, hours, directions and stock."
+    fiche_aria: Selected machine
+    liste_aria: The machines
+    stock_titre: In stock in the machines
+    stock_releve: "Checked on %d% at %h% in %n% machines. Stock moves during the day: Stock Live shows it in real time."
+    stock_des: from
+    stock_dans_1: in 1 machine
+    stock_dans_n: "in %n% machines"
+    stock_cta: See all live stock
+    nl_titre: "Your welcome code, by email"
+    nl_bouton: "Get my %remise% code"
+    nl_confid: Privacy policy
+    etapes_titre: How it works
+    etapes:
+      - t: Find the machine
+        d: "Inside Swiss Post branches and King Jouet stores, open during the venue's hours."
+      - t: Check the stock
+        d: "Every connected machine shows its inventory live. You know what is left before you leave."
+      - t: Pay and go
+        d: "Cash with change given, TWINT, contactless card or phone. The product drops straight away."
+    scelle_titre: "Factory sealed, never sorted"
+    scelle: "Every product comes from official distributors and stays sealed. We do not weigh packs, search them or sort them."
+    langues_titre: Cards in your language
+    langues: "French, English, Japanese, Chinese, Korean and more, depending on the set."
+    jeux_titre: The games in the machines
+    jeux_tous: All licences
+    hotes_titre: Where they are installed
+    hotes: "%poste% Swiss Post branches and %kj% King Jouet stores."
+    sorties_titre: Next releases
+    sorties_cta: The full release calendar
+    faq_titre: Frequent questions
+    faq:
+      - q: "Which games are in the machines?"
+        r: "Pokémon, One Piece, Dragon Ball Super, Riftbound, Magic: The Gathering, Disney Lorcana, Yu-Gi-Oh!, Naruto and more. The selection changes with releases and demand."
+      - q: "How do I pay?"
+        r: "In cash, with change given in coins and notes, with TWINT, or contactless by card and phone."
+      - q: "What are the opening hours?"
+        r: "Each machine follows the hours of the venue hosting it, a Swiss Post branch or a King Jouet store. They are shown for each machine in the list above."
+      - q: "What if the product I want is missing?"
+        r: "On the Stock Live page you can request a restock or a new product. We adapt the selection to your requests."
+    pied_site: The full BoosterStop site
+    pied_contact: Contact
+    barre_aria: Shortcuts
+    barre_machines: Machines
+    barre_stock: Stock
+    barre_code: "%remise% code"
