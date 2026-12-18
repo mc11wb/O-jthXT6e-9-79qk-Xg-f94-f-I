@@ -241,10 +241,12 @@ button { font: inherit; color: inherit; }
 .lp-jeux { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .lp-jeux a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 13px; border: 1px solid var(--lp-line-2); border-radius: 4px; font-size: 14.5px; font-weight: 500; text-decoration: none; }
 .lp-jeux a:hover { border-color: var(--lp-text); }
+.lp-jeux span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 13px; border: 1px solid var(--lp-line); border-radius: 4px; font-size: 14.5px; font-weight: 500; }
 .lp-jeux a.lp-jeux-tous { border-style: dashed; color: var(--lp-muted); }
 .lp-hotes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .lp-hotes li { display: flex; align-items: center; justify-content: center; height: 72px; padding: 12px 16px; border-radius: 4px; background: #fff; }
 .lp-hotes img { max-height: 40px; width: auto; }
+.lp-hotes img.lp-hote-haut { max-height: 52px; }
 
 /* ---------- prochaines sorties, questions ---------- */
 .lp-sorties { background: var(--lp-panel); border-top: 1px solid var(--lp-line); border-bottom: 1px solid var(--lp-line); }

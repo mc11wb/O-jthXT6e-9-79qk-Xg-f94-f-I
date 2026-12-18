@@ -1,15 +1,17 @@
 # ============================================================
-# LANDING « SUISSE » : la page d'arrivée des publicités sur les
-# réseaux sociaux (Instagram, TikTok), pensée pour le téléphone.
+# LANDINGS « SUISSE » ET « BELGIQUE » : les pages d'arrivée des
+# publicités sur les réseaux sociaux (Instagram, TikTok), pensées
+# pour le téléphone.
 #
-# Gabarit : _layouts/landing-suisse.html
-# Pages   : fr/suisse.html (français), suisse.html (anglais).
-#           Elles ne contiennent que leur front matter.
+# Gabarit : _layouts/landing.html (le même pour les deux pays)
+# Pages   : fr/suisse.html, suisse.html (anglais) ;
+#           fr/belgique.html, nl/belgique.html, belgique.html (anglais).
+#           Elles ne contiennent que leur front matter (pays: ch ou be).
 # Style   : assets/landing.css
 #
 # Rien n'est écrit ici en double avec le reste du site :
 #   machines, adresses, horaires   _data/machines.yml
-#   offre et texte de la newsletter _data/newsletter.yml (pays « ch »)
+#   offre et texte de la newsletter _data/newsletter.yml (pays « ch », « be »)
 #   stock relevé chaque matin       _data/stock.json (relevé quotidien)
 #   prochaines sorties              _data/sorties.yml
 #   libellés communs (Itinéraire, Voir le stock…)  _data/suisse.yml
@@ -26,9 +28,11 @@
 # <dossier>/suisse.html avec le même front matter et « lang ».
 # ============================================================
 
-# Jeux affichés en raccourcis : clés de _data/licences.yml (chacune a sa page
-# cartes-<clé>-geneve.html).
-jeux: [pokemon, one-piece, dragon-ball, magic, yu-gi-oh, lorcana, riftbound]
+# Jeux affichés en raccourcis, par pays : clés de _data/licences.yml. En Suisse,
+# chaque jeu mène à sa page cartes-<clé>-geneve.html.
+jeux:
+  ch: [pokemon, one-piece, dragon-ball, magic, yu-gi-oh, lorcana, riftbound]
+  be: [pokemon, one-piece, magic]
 
 # « Prochaines sorties » : la prochaine sortie datée et confirmée de chacun de
 # ces jeux, lue dans _data/sorties.yml, de la plus proche à la plus lointaine.
@@ -40,16 +44,28 @@ sorties_jeux: [pokemon, one-piece, magic, lorcana]
 # Un nom qui ne correspond à aucun produit en stock est simplement ignoré.
 # Liste du 17 décembre 2026, d'après l'export des ventes (unités vendues).
 meilleures_ventes:
-  - "🇰🇷30ᵉ Anniversaire Booster Pokémon"
-  - "🇨🇳 30ᵉ Anniversaire Booster Pokémon"
-  - "🇫🇷Pokemon Mystery Graded"
-  - "🇯🇵Pokemon Mystery Graded"
-  - "🇯🇵OP18 Booster One Piece"
-  - "🇫🇷B32 Booster Dragon Ball Super Masters"
-  - "🇯🇵 OP17 Booster The World's Strongest Warriors"
-  - "🇯🇵 Clay Burst Pokemon Booster"
-  - "🇫🇷 B28 Booster Dragon Ball Super"
-  - "🇯🇵One Piece Mystery Graded"
+  ch:
+    - "🇰🇷30ᵉ Anniversaire Booster Pokémon"
+    - "🇨🇳 30ᵉ Anniversaire Booster Pokémon"
+    - "🇫🇷Pokemon Mystery Graded"
+    - "🇯🇵Pokemon Mystery Graded"
+    - "🇯🇵OP18 Booster One Piece"
+    - "🇫🇷B32 Booster Dragon Ball Super Masters"
+    - "🇯🇵 OP17 Booster The World's Strongest Warriors"
+    - "🇯🇵 Clay Burst Pokemon Booster"
+    - "🇫🇷 B28 Booster Dragon Ball Super"
+    - "🇯🇵One Piece Mystery Graded"
+  # Belgique : liste provisoire, calquée sur le classement suisse en attendant un export
+  # des ventes belges (les noms des produits ne sont pas les mêmes dans les deux pays).
+  be:
+    - "🇨🇳 30ᵉ Anniversaire Booster Pokémon"
+    - "🇫🇷 Mystery Graded"
+    - "🇯🇵OP18 Booster"
+    - "🇯🇵 OP17 Booster The World's Strongest Warriors"
+    - "🇯🇵 Storm Emeralda Mega Evolution Pokémon"
+    - "🇯🇵 Abyss Eye Booster Pokemon"
+    - "🇯🇵 M1S Mega Symphonia"
+    - "🇫🇷 Aventure Ensemble Booster Français"
 
 suisse:
   fr:
@@ -213,6 +229,245 @@ suisse:
         r: "Each machine follows the hours of the venue hosting it, a Swiss Post branch or a King Jouet store. They are shown for each machine in the list above."
       - q: "What if the product I want is missing?"
         r: "On the Stock Live page you can request a restock or a new product. We adapt the selection to your requests."
+    pied_site: The full BoosterStop site
+    pied_contact: Contact
+    barre_aria: Shortcuts
+    barre_machines: Machines
+    barre_stock: Stock
+    barre_code: "%remise% code"
+
+# ============================================================
+# BELGIQUE : mêmes clés que « suisse », pour fr/belgique.html, nl/belgique.html
+# et belgique.html (anglais). %villes% = la liste des communes des machines.
+# ============================================================
+belgique:
+  fr:
+    title: "BoosterStop en Belgique : trouvez votre distributeur de cartes"
+    description: "Boosters Pokémon, One Piece et Magic scellés d'usine, en distributeur dans des Carrefour en Belgique. Carte des machines, stock en direct, code -10%."
+    og_title: "Des boosters en distributeur, chez Carrefour"
+    og_description: "Pokémon, One Piece, Magic et plus, scellés d'usine. Trouvez la machine la plus proche et voyez son stock en direct."
+    passer: Aller aux machines
+    h1: ["Des boosters", "en distributeur,", "chez Carrefour."]
+    hero_jeux: "Pokémon, One Piece, Magic et plus, scellés d'usine."
+    hero_reseau: "%n% machines chez Carrefour, à Bruxelles, en Flandre et en Wallonie"
+    hero_reseau_plus: ", %total% dès le %jour%"
+    cta_machine: Trouver ma machine
+    cta_stock: Voir le stock en direct
+    hero_offre: "Votre code par email"
+    hero_offre_sub: "Valable dans nos machines belges"
+    atouts: ["Scellés d'usine", "Stock visible en direct", "Chez Carrefour"]
+    machine_alt: "Distributeur BoosterStop : des rangées de boosters scellés derrière la vitre"
+    ou_titre: Où sont les machines
+    ou_service: "%n% machines en service, dans des magasins Carrefour."
+    autour: Autour de moi
+    autour_cours: "Recherche en cours…"
+    autour_ok: "La plus proche : %nom%, à %dist%."
+    autour_ko: "Localisation indisponible. Choisissez votre région."
+    autour_prive: "Votre position reste sur votre appareil."
+    carte_attente: "Chargement de la carte…"
+    carte_ko: "La carte ne s'affiche pas. La liste ci-dessous est complète."
+    carte_aria: Carte des distributeurs BoosterStop en Belgique
+    zones_aria: Choisir une région
+    zones_toutes: Toutes
+    leg_ouvert: Ouvert
+    leg_ferme: Fermé
+    leg_bientot: Bientôt
+    e_ouvert: Ouvert
+    e_ferme: Fermé
+    e_ferie: Jour férié
+    e_bientot: Bientôt
+    fiche_vide: "Choisissez une machine dans la liste ou sur la carte : adresse, horaires, itinéraire et stock."
+    fiche_aria: Machine choisie
+    liste_aria: Les machines
+    stock_titre: Dans les machines en ce moment
+    stock_releve: "En stock au relevé du %d% à %h%. Le stock bouge dans la journée : Stock Live le montre en direct."
+    stock_des: dès
+    stock_dans_1: dans 1 machine
+    stock_dans_n: "dans %n% machines"
+    stock_cta: Voir tout le stock en direct
+    nl_titre: "Votre code de bienvenue, par email"
+    nl_confid: Politique de confidentialité
+    etapes_titre: Comment ça marche
+    etapes:
+      - t: Trouvez la machine
+        d: "Dans des magasins Carrefour, à Bruxelles, en Flandre et en Wallonie, aux heures d'ouverture du magasin."
+      - t: Vérifiez le stock
+        d: "Chaque machine connectée affiche son inventaire en direct. Vous savez ce qu'il reste avant de partir."
+      - t: Payez et repartez
+        d: "Le paiement se fait à la machine. Le produit sort tout de suite, scellé."
+    scelle_titre: "Scellé d'origine, officiel"
+    scelle: "Tous les produits viennent des distributeurs officiels de chaque licence et restent dans leur emballage d'origine scellé."
+    jeux_titre: Les jeux dans les machines
+    jeux_tous: Toutes les licences
+    hotes_titre: Où elles sont installées
+    hotes: "%n% magasins Carrefour, à Bruxelles, en Flandre et en Wallonie."
+    sorties_titre: Prochaines sorties
+    faq_titre: Questions fréquentes
+    faq:
+      - q: "Où trouver une machine ?"
+        r: "Dans %n% magasins Carrefour : %villes%."
+      - q: "Les produits sont-ils officiels ?"
+        r: "Oui. Tout est scellé d'origine et acheté aux distributeurs officiels de chaque licence."
+      - q: "Quels sont les horaires ?"
+        r: "Les machines sont accessibles pendant les heures d'ouverture du magasin Carrefour. La fiche de chaque machine indique ses horaires et si elle est ouverte maintenant. Ils peuvent changer les jours fériés."
+      - q: "Peut-on voir le stock avant de venir ?"
+        r: "Oui. Stock Live affiche l'inventaire de chaque machine connectée, en direct."
+    pied_site: Tout le site BoosterStop
+    pied_contact: Contact
+    barre_aria: Raccourcis
+    barre_machines: Machines
+    barre_stock: Stock
+    barre_code: "Code -%remise%"
+
+  nl:
+    title: "BoosterStop in België: vind jouw kaartautomaat"
+    description: "Fabrieksverzegelde boosters van Pokémon, One Piece en Magic, uit de automaat in Carrefour-winkels in België. Kaart, live voorraad en welkomstcode van 10%."
+    og_title: "Boosters uit de automaat, bij Carrefour"
+    og_description: "Pokémon, One Piece, Magic en meer, fabrieksverzegeld. Vind de dichtstbijzijnde automaat en bekijk de live voorraad."
+    passer: Naar de automaten
+    h1: ["Boosters uit", "de automaat,", "bij Carrefour."]
+    hero_jeux: "Pokémon, One Piece, Magic en meer, fabrieksverzegeld."
+    hero_reseau: "%n% automaten bij Carrefour, in Brussel, Vlaanderen en Wallonië"
+    hero_reseau_plus: ", %total% vanaf %jour%"
+    cta_machine: Vind mijn automaat
+    cta_stock: Bekijk de live voorraad
+    hero_offre: "Jouw code per e-mail"
+    hero_offre_sub: "Geldig in onze Belgische automaten"
+    atouts: ["Fabrieksverzegeld", "Live voorraad", "Bij Carrefour"]
+    machine_alt: "BoosterStop-automaat: rijen verzegelde boosters achter het glas"
+    ou_titre: Waar staan de automaten
+    ou_service: "%n% automaten in gebruik, in Carrefour-winkels."
+    autour: In mijn buurt
+    autour_cours: "Bezig met zoeken…"
+    autour_ok: "Dichtstbij: %nom%, op %dist%."
+    autour_ko: "Locatie niet beschikbaar. Kies je regio."
+    autour_prive: "Je locatie blijft op je toestel."
+    carte_attente: "Kaart wordt geladen…"
+    carte_ko: "De kaart wordt niet getoond. De lijst hieronder is volledig."
+    carte_aria: Kaart van de BoosterStop-automaten in België
+    zones_aria: Kies een regio
+    zones_toutes: Alle
+    leg_ouvert: Open
+    leg_ferme: Gesloten
+    leg_bientot: Binnenkort
+    e_ouvert: Open
+    e_ferme: Gesloten
+    e_ferie: Feestdag
+    e_bientot: Binnenkort
+    fiche_vide: "Kies een automaat in de lijst of op de kaart: adres, openingsuren, route en voorraad."
+    fiche_aria: Gekozen automaat
+    liste_aria: De automaten
+    stock_titre: Nu in de automaten
+    stock_releve: "Op voorraad bij de controle van %d% om %h%. De voorraad verandert in de loop van de dag: Live voorraad toont het in realtime."
+    stock_des: vanaf
+    stock_dans_1: in 1 automaat
+    stock_dans_n: "in %n% automaten"
+    stock_cta: Bekijk de volledige live voorraad
+    nl_titre: "Jouw welkomstcode, per e-mail"
+    nl_confid: Privacybeleid
+    etapes_titre: Hoe het werkt
+    etapes:
+      - t: Vind de automaat
+        d: "In Carrefour-winkels in Brussel, Vlaanderen en Wallonië, tijdens de openingsuren van de winkel."
+      - t: Bekijk de voorraad
+        d: "Elke verbonden automaat toont zijn voorraad live. Je weet wat er nog is voor je vertrekt."
+      - t: Betaal en neem mee
+        d: "Je betaalt aan de automaat. Het product komt er meteen uit, verzegeld."
+    scelle_titre: "Origineel verzegeld, officieel"
+    scelle: "Alle producten komen van de officiële distributeurs van elke licentie en blijven in hun originele verzegelde verpakking."
+    jeux_titre: De games in de automaten
+    jeux_tous: Alle licenties
+    hotes_titre: Waar ze staan
+    hotes: "%n% Carrefour-winkels, in Brussel, Vlaanderen en Wallonië."
+    sorties_titre: Volgende releases
+    faq_titre: Veelgestelde vragen
+    faq:
+      - q: "Waar vind ik een automaat?"
+        r: "In %n% Carrefour-winkels: %villes%."
+      - q: "Zijn de producten officieel?"
+        r: "Ja. Alles is fabrieksverzegeld en gekocht bij de officiële distributeurs van elke licentie."
+      - q: "Wat zijn de openingsuren?"
+        r: "De automaten zijn toegankelijk tijdens de openingsuren van de Carrefour-winkel. Bij elke automaat staan de uren en of hij nu open is. Op feestdagen kunnen ze afwijken."
+      - q: "Kan ik de voorraad bekijken voor ik kom?"
+        r: "Ja. Live voorraad toont de voorraad van elke verbonden automaat in realtime."
+    pied_site: De hele BoosterStop-site
+    pied_contact: Contact
+    barre_aria: Snelkoppelingen
+    barre_machines: Automaten
+    barre_stock: Voorraad
+    barre_code: "Code -%remise%"
+
+  en:
+    title: "BoosterStop in Belgium: find your card vending machine"
+    description: "Factory-sealed Pokémon, One Piece and Magic boosters from vending machines inside Carrefour stores in Belgium. Machine map, live stock, 10% welcome code."
+    og_title: "Boosters from a vending machine, at Carrefour"
+    og_description: "Pokémon, One Piece, Magic and more, factory sealed. Find your nearest machine and see what is in it right now."
+    passer: Skip to the machines
+    h1: ["Boosters from", "a vending machine,", "at Carrefour."]
+    hero_jeux: "Pokémon, One Piece, Magic and more, factory sealed."
+    hero_reseau: "%n% machines inside Carrefour stores, in Brussels, Flanders and Wallonia"
+    hero_reseau_plus: ", %total% from %jour%"
+    cta_machine: Find my machine
+    cta_stock: See live stock
+    hero_offre: "Your code by email"
+    hero_offre_sub: "Valid in our Belgian machines"
+    atouts: ["Factory sealed", "Live stock online", "Inside Carrefour"]
+    machine_alt: "BoosterStop vending machine: rows of sealed booster packs behind the glass"
+    ou_titre: Where the machines are
+    ou_service: "%n% machines in service, inside Carrefour stores."
+    autour: Near me
+    autour_cours: "Looking…"
+    autour_ok: "Nearest: %nom%, %dist% away."
+    autour_ko: "Location unavailable. Pick your region."
+    autour_prive: "Your location stays on your device."
+    carte_attente: "Loading the map…"
+    carte_ko: "The map cannot be displayed. The list below is complete."
+    carte_aria: Map of BoosterStop vending machines in Belgium
+    zones_aria: Choose a region
+    zones_toutes: All
+    leg_ouvert: Open
+    leg_ferme: Closed
+    leg_bientot: Soon
+    e_ouvert: Open
+    e_ferme: Closed
+    e_ferie: Public holiday
+    e_bientot: Soon
+    fiche_vide: "Pick a machine in the list or on the map: address, hours, directions and stock."
+    fiche_aria: Selected machine
+    liste_aria: The machines
+    stock_titre: In the machines right now
+    stock_releve: "In stock at the %d% %h% check. Stock moves during the day: Stock Live shows it in real time."
+    stock_des: from
+    stock_dans_1: in 1 machine
+    stock_dans_n: "in %n% machines"
+    stock_cta: See all live stock
+    nl_titre: "Your welcome code, by email"
+    nl_confid: Privacy policy
+    etapes_titre: How it works
+    etapes:
+      - t: Find the machine
+        d: "Inside Carrefour stores in Brussels, Flanders and Wallonia, during the store's opening hours."
+      - t: Check the stock
+        d: "Every connected machine shows its inventory live. You know what is left before you leave."
+      - t: Pay and go
+        d: "You pay at the machine. The product drops straight away, sealed."
+    scelle_titre: "Sealed and official"
+    scelle: "Every product comes from each license's official distributors and stays in its original sealed packaging."
+    jeux_titre: Games in the machines
+    jeux_tous: All licences
+    hotes_titre: Where they are installed
+    hotes: "%n% Carrefour stores, in Brussels, Flanders and Wallonia."
+    sorties_titre: Next releases
+    faq_titre: Frequently asked questions
+    faq:
+      - q: "Where can I find a machine?"
+        r: "Inside %n% Carrefour stores: %villes%."
+      - q: "Are the products official?"
+        r: "Yes. Everything is factory-sealed and bought from each license's official distributors."
+      - q: "What are the opening hours?"
+        r: "The machines are accessible during the Carrefour store's opening hours. Each machine's card shows its hours and whether it is open right now. They can change on public holidays."
+      - q: "Can I check the stock before I go?"
+        r: "Yes. Stock Live shows the inventory of every connected machine in real time."
     pied_site: The full BoosterStop site
     pied_contact: Contact
     barre_aria: Shortcuts
