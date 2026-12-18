@@ -619,6 +619,7 @@
   /* ---------- newsletter : le formulaire et le script sont ceux de la page Newsletter
      (_includes/newsletter-form.html, newsletter-script.html). La landing y joint sa source
      et les paramètres de campagne du lien. ---------- */
+  window.bsNlOrigine = 'LANDING';     /* objet des emails reçus : « [BoosterStop CH] [LANDING] Newsletter CH - … » */
   window.bsNlExtra = function () {
     var o = { source: 'landing-suisse' };
     Object.keys(utm).forEach(function (k) { o[k] = utm[k]; });

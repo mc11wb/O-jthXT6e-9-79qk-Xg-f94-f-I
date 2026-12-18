@@ -7,7 +7,11 @@
   Une page peut définir window.bsNlExtra = function () { return {…}; } : ces
   champs sont joints à l'inscription (la landing y met sa source et les
   paramètres de campagne). S'il y a un champ « source », il accompagne aussi
-  l'événement sign_up.
+  l'événement sign_up et l'envoi du profil.
+  Une page peut aussi définir window.bsNlOrigine = 'LANDING' : l'objet des
+  emails reçus commence alors par « [BoosterStop CH] [LANDING] », pour
+  distinguer ces inscriptions de celles de la page Newsletter (QR code des
+  machines, menu du site), dont l'objet ne change pas.
 {%- endcomment -%}
 {%- assign nd = site.data.newsletter -%}
 {%- assign tx = nd.textes[page.lang] | default: nd.textes.en -%}
@@ -79,6 +83,10 @@ var NL_PAYS = {
   var profil = document.getElementById('nlProfil');
 
   function $(id){ return document.getElementById(id); }
+  /* Origine de l'inscription. Une page peut définir window.bsNlOrigine = 'LANDING' :
+     ce mot est écrit entre crochets dans l'objet des emails reçus. */
+  function nlTag(){ var o = window.bsNlOrigine; return (typeof o === 'string' && o) ? '[' + o + '] ' : ''; }
+  function nlSource(){ try{ var x = typeof window.bsNlExtra === 'function' ? window.bsNlExtra() : null; return (x && x.source) || undefined; }catch(e){ return undefined; } }
 
   function choose(id, fromUser){
     var p = NL_PAYS[id];
@@ -206,6 +214,8 @@ var NL_PAYS = {
     var extra = {};
     try{ if(typeof window.bsNlExtra === 'function') extra = window.bsNlExtra() || {}; }catch(e2){ extra = {}; }
     Object.keys(extra).forEach(function(k){ if(!(k in corps)) corps[k] = extra[k]; });
+    /* l'objet de l'email dit d'où vient l'inscription : « [LANDING] » pour la landing, rien pour la page Newsletter */
+    corps._subject = '[BoosterStop ' + code + '] ' + nlTag() + 'Newsletter ' + code + ' - ' + tcgs.join(', ');
     try{
       var res = await fetch(p.endpoint, {
         method: 'POST',
@@ -300,7 +310,8 @@ var NL_PAYS = {
           distributeur: machine,
           distributeur_nom: mNom,
           anniversaire: anniv,
-          _subject: '[BoosterStop ' + code + '] Profil newsletter ' + code
+          source: nlSource(),
+          _subject: '[BoosterStop ' + code + '] ' + nlTag() + 'Profil newsletter ' + code
         })
       });
       if(res.ok){
